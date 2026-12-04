@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check an AI bank statement to Excel conversion (6 checks) · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/check-ai-bank-statement-conversion.html">
+<meta name="description" content="If you use ChatGPT, Claude or another AI to read PDF bank statements into Excel, the balance check alone is not enough. Six spreadsheet checks, with formulas, that catch skipped rows, wrong dates and duplicates.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance">
+<meta property="og:description" content="If you use ChatGPT, Claude or another AI to read PDF bank statements into Excel, the balance check alone is not enough. Six spreadsheet checks, with formulas, that catch skipped rows, wrong dates and duplicates.">
+<meta property="og:url" content="https://datatrends.tech/guides/check-ai-bank-statement-conversion.html">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance", "description": "If you use ChatGPT, Claude or another AI to read PDF bank statements into Excel, the balance check alone is not enough. Six spreadsheet checks, with formulas, that catch skipped rows, wrong dates and duplicates.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/index.html#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/check-ai-bank-statement-conversion.html", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can ChatGPT or Claude convert a PDF bank statement to Excel accurately?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes, on clear statements. In our tests on synthetic statements, two Claude models read every row correctly. But AI tools can skip rows at page breaks, misread digits on poor scans, swap money in and out, or duplicate a row, so every conversion needs checking in a spreadsheet."}}, {"@type": "Question", "name": "Is the balance check enough to catch AI errors?", "acceptedAnswer": {"@type": "Answer", "text": "No. It catches most wrong amounts, but not a wrong date, a wrong description, or a skipped row plus a duplicated row of the same amount. Add a running-balance check, a date-in-period check, a duplicate check and a row count."}}, {"@type": "Question", "name": "Is it safe to upload client bank statements to an AI tool?", "acceptedAnswer": {"@type": "Answer", "text": "Only to a tool your firm has approved for client data, on a business plan with a data processing agreement, or after proper redaction. Never to a personal account."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/" aria-current="page">Guides</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · AI for bookkeeping firms</p><h1>How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance</h1><p class="lede">The opening balance plus money in minus money out equals the closing balance. Good. That check still lets through a wrong date, a wrong payee, and a skipped row that cancels out a duplicated one.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-04">4 December 2026</time> · 6 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> after an AI tool reads a bank statement into a table, check it in a spreadsheet, never by asking the AI. Do six checks: (1) opening + in − out = closing, (2) a running balance on every row, (3) every date inside the statement period, (4) possible duplicates flagged, (5) row count per page, (6) a look at every unclear row plus five random descriptions. The first two catch wrong amounts and most skipped rows; the rest catch the errors that still balance.</p></div>
+
+<p>Reading PDF bank statements into a spreadsheet is one of the most common ways small bookkeeping firms try AI. It is also the riskiest. A statement is long, repetitive, full of numbers, and often a poor scan, which is exactly where AI reading tools slip.</p>
+<p>The usual advice is "check the balance". It's a good start. It is not enough.</p>
+
+<p class="small">Before you upload anything: client bank statements should only go into an AI tool your firm has approved for client data (check your client agreements and local rules), or be redacted properly first. A black box drawn over a PDF often hides nothing. More in the free checklist below.</p>
+
+<h2>What our tests showed, and what they didn't</h2>
+<p>For <a href="https://booktrend.gumroad.com/l/bookkeepers-ai-playbook?utm_source=datatrends.tech&amp;utm_medium=guide&amp;utm_campaign=check-ai-bank-statement-conversion">our bookkeeping AI guide</a>, we made three synthetic bank statements: a clean US statement (30 rows), an average UK one with no year printed on the rows (22 rows), and a difficult Australian one, blurred, tilted and with a single amount column (25 rows). We gave each to two Claude models twice, in fresh sessions, with the prompt below, and scored every amount, date, balance and row count against the truth.</p>
+<p>All 8 runs had zero errors in amounts, balances, dates and row counts (we did not score the descriptions). That is the risk: a tool that is right most of the time trains you to stop checking. Our tests used made-up statements and one family of AI models. Real scans are messier, other tools behave differently, and the error you don't check for is the one that reaches the client's books.</p>
+
+<h2>The prompt we used (lightly shortened)</h2>
+<pre><code>Read the bank statement I upload and produce a table with these columns:
+Date (YYYY-MM-DD), Date as printed, Description, Money out, Money in, Balance (if shown).
+
+Rules:
+- Copy amounts exactly as printed. Do not round.
+- This statement is from [country], where dates are written [DD/MM/YYYY].
+  If the year is not printed on a row, use the statement period: [March 2026].
+- Keep every transaction, in the same order as the statement.
+- If a row is hard to read, still include it and write CHECK in the Description.
+- At the end, write the opening and closing balance exactly as printed.
+- Do not do any arithmetic. I will add up the columns myself.</code></pre>
+<p>Two lines matter most. "Do not do any arithmetic" keeps sums in the spreadsheet, where they are reliable. "Write CHECK" gives the model a way to say it is unsure instead of guessing.</p>
+
+<aside class="callout guide-cta"><p><b>Free: the Client-Data AI Safety Checklist.</b> One page for bookkeeping and accounting firms: which AI plan to use, what never to paste, and how to handle client documents.</p><p class="btn-row"><a class="btn btn-primary" href="https://preview.mailerlite.io/forms/2838072/205665639486981354/share?utm_source=datatrends.tech&utm_medium=guide&utm_campaign=check-ai-bank-statement-conversion">Get the free checklist</a></p></aside>
+
+<h2>The six checks</h2>
+<p>Paste the table into Excel or Google Sheets with these columns: A Date, B Description, C Money out, D Money in, E Balance (as printed). Put the opening balance in <code>F1</code> and the first transaction in row 2. Make sure column A holds real dates, not text, or the date check below won't work.</p>
+
+<h3>1. The balance check</h3>
+<p>In a spare cell: <code>=ROUND(F1 + SUM(D2:D200) - SUM(C2:C200) - [closing balance], 2)</code>. It should be exactly 0. This catches most misread amounts and money in and out swapped. It does <i>not</i> tell you where the error is.</p>
+
+<h3>2. A running balance on every row</h3>
+<p>In <code>F2</code>: <code>=F1 + D2 - C2</code>, filled down. In <code>G2</code>: <code>=IF(E2="", "", ROUND(F2 - E2, 2))</code>. Every number in column G should be 0 (this needs a statement that prints a running balance). The first row that isn't is where the error starts: a misread digit, a skipped row just above it, or a swapped column.</p>
+
+<h3>3. Every date inside the statement period</h3>
+<p>This catches a wrong year, or a day and month swapped so the date lands outside the period (03/04 read as 4 March instead of 3 April), which leaves every balance correct but puts the transaction in the wrong month. Put the period start and end in two cells, say <code>J1</code> and <code>J2</code>, and in <code>H2</code>: <code>=IF(OR(A2&lt;$J$1, A2&gt;$J$2), "OUT OF PERIOD", "")</code>. Also check the dates run in order; a date that jumps backwards is worth a look.</p>
+
+<h3>4. Possible duplicates</h3>
+<p>A row read twice and a row skipped, of the same amount, cancel out in check 1 (check 2 usually spots it if the statement prints balances). In <code>I2</code>: <code>=IF(COUNTIFS(A:A, A2, C:C, C2&amp;"", D:D, D2&amp;"") &gt; 1, "CHECK DUPLICATE", "")</code>. The <code>&amp;""</code> makes blank amount cells match each other. Real duplicates exist (two coffees on the same day), so this is a flag to look at, never a reason to delete a row.</p>
+
+<h3>5. Row count per page</h3>
+<p>Count the transactions on each page of the PDF and compare with the table. Page breaks are where AI tools most often skip or repeat a row. If check 2 found nothing and the count matches, you can be fairly confident nothing is missing.</p>
+
+<h3>6. The rows the checks can't see</h3>
+<p>No formula can tell you a payee name is wrong. Look at every row marked CHECK, and spot-check five random descriptions against the statement. On a faded or handwritten statement, run the conversion twice in fresh chats and compare the two tables; rows that differ between runs are the ones to read by eye.</p>
+
+<table class="data">
+<thead><tr><th>Error</th><th>Caught by</th></tr></thead>
+<tbody>
+<tr><td>Misread amount (3 read as 8)</td><td>1, 2</td></tr>
+<tr><td>Money in and money out swapped</td><td>1, 2</td></tr>
+<tr><td>Skipped row</td><td>1, 2, 5</td></tr>
+<tr><td>Skipped row + duplicated row of the same amount</td><td>4; also 2 if balances are printed, 5 if on different pages</td></tr>
+<tr><td>Wrong date or wrong month</td><td>3</td></tr>
+<tr><td>Wrong payee or description</td><td>6</td></tr>
+</tbody></table>
+<p class="small">Thanks to a reader on LinkedIn who pointed out that a wrong date or payee still balances. Checks 3 and 4 are there because of that comment.</p>
+
+<h2>Before you use AI for this at all</h2>
+<p>Ask the client for a CSV or OFX export from their online banking first. It is faster than any AI reading and needs far less checking (still run check 1). Use AI on PDFs only when there is no export.</p>
+
+<aside class="callout guide-cta"><p><b>The Bookkeeper's AI Playbook</b> gives you 12 tested AI workflows for a small firm (bank statements, receipts, client emails, month-end notes and more), each with a copy-ready prompt and a quick check like the one on this page. 22 pages, PDF, US$47.</p><p class="btn-row"><a class="btn btn-primary" href="https://booktrend.gumroad.com/l/bookkeepers-ai-playbook?utm_source=datatrends.tech&utm_medium=guide&utm_campaign=check-ai-bank-statement-conversion">See the Playbook</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>Should I ask the AI to check its own work?</h3>
+<p>It can help find unclear rows, but it is not a check. Language models are unreliable at long sums, and a model re-reading its own table tends to agree with itself. Do the arithmetic in the spreadsheet.</p>
+<h3>Does this work for credit card statements?</h3>
+<p>Yes, with the signs reversed: charges increase the balance and payments reduce it. Adjust the running-balance formula to match how the statement prints it.</p>
+<h3>Which AI tool is best for reading statements?</h3>
+<p>We have only tested Claude models, on synthetic documents, so we won't rank tools. Whichever you use, the six checks are the same, and they are what makes the result safe to rely on.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="chatbot-quoting-old-prices.html">Why your chatbot quotes last year&#x27;s price, and a 15-minute test to catch it</a></li><li><a href="chatbot-says-contact-us-instead-of-answering.html">Why your chatbot keeps saying &quot;please contact us&quot;, and how to fix it</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../index.html#services">AI Accuracy Check</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>

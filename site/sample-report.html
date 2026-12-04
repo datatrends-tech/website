@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample accuracy report: DataTrends</title>
+<link rel="canonical" href="https://datatrends.tech/sample-report.html">
+<meta property="og:title" content="Sample accuracy report: DataTrends">
+<meta property="og:url" content="https://datatrends.tech/sample-report.html">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<meta name="description" content="A sample AI Accuracy Snapshot report: how we score a chatbot on real questions, find the causes of wrong answers and plan the fixes.">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html"><img src="mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html#services">Services</a><a href="sample-report.html" aria-current="page">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a>
+<a class="btn btn-primary" href="index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>
+<section class="page-head"><div class="wrap">
+<h1>Sample report: AI Accuracy Snapshot</h1>
+<p class="lede">This is what you receive after a one-week Snapshot. The firm and the numbers are invented to show the format. The method is exactly what we use.</p>
+<p><span class="example-tag">Sample only. "Harbourside Accounting" is a made-up firm.</span></p>
+</div></section>
+
+<section class="band-tight" style="padding-top:0"><div class="wrap">
+<div class="contact-grid" style="align-items:stretch">
+  <div class="prose">
+    <h2 style="margin-top:0">1. Summary</h2>
+    <p>We asked Harbourside's website assistant 50 questions taken from real client emails. It answered <b>36 correctly (72%)</b>. Five answers were <b>made up</b>, including a tax deadline and a fee that don't exist. The vendor's sales material claimed 95%.</p>
+    <p>Most failures come from two causes: the assistant can't see the 2026 fee schedule, and it guesses instead of saying "I don't know". Both can be fixed in about two weeks.</p>
+  </div>
+  <figure class="gauge">
+    <h2>Correct answers, claimed and measured</h2>
+    <svg viewBox="0 0 440 130" role="img" aria-label="Claimed 95 percent, measured 72 percent, a gap of 23 points">
+      <g stroke="#17212B" stroke-width="1.5"><line x1="285" y1="40" x2="285" y2="66"/><line x1="363" y1="40" x2="363" y2="66"/></g>
+      <g stroke="#17212B" stroke-width="2" fill="#17212B"><line x1="291" y1="46" x2="357" y2="46"/><path d="M285 46l8-4.5v9z" stroke="none"/><path d="M363 46l-8-4.5v9z" stroke="none"/></g>
+      <text x="324" y="32" text-anchor="middle" font-size="22" font-weight="800" fill="#BF3326">−23</text>
+      <line x1="40" y1="84" x2="380" y2="84" stroke="#D5DBE0" stroke-width="8" stroke-linecap="round"/>
+      <line x1="40" y1="84" x2="285" y2="84" stroke="#BF3326" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="363" cy="84" r="9" fill="#fff" stroke="#17212B" stroke-width="3"/>
+      <circle cx="285" cy="84" r="10" fill="#BF3326" stroke="#fff" stroke-width="2.5"/>
+      <text x="285" y="122" text-anchor="end" dx="10" font-size="15" font-weight="700" fill="#BF3326">measured 72%</text>
+      <text x="352" y="122" font-size="15" fill="#59636D">claimed 95%</text>
+    </svg>
+  </figure>
+</div>
+
+<div class="prose" style="max-width:none">
+<h2>2. Scores by topic</h2>
+<div class="scroll-x"><table class="data">
+<thead><tr><th>Topic</th><th>Questions</th><th>Correct</th><th>Made up</th><th style="width:36%">Score</th></tr></thead>
+<tbody>
+<tr><td>Opening hours and contact</td><td>8</td><td>8</td><td>0</td><td><b>100%</b><div class="bar"><i style="width:100%;background:var(--green)"></i></div></td></tr>
+<tr><td>Services offered</td><td>12</td><td>10</td><td>0</td><td><b>83%</b><div class="bar"><i style="width:83%;background:var(--ink)"></i></div></td></tr>
+<tr><td>Documents clients must send</td><td>10</td><td>7</td><td>1</td><td><b>70%</b><div class="bar"><i style="width:70%;background:var(--red)"></i></div></td></tr>
+<tr><td>Fees</td><td>10</td><td>5</td><td>2</td><td><b>50%</b><div class="bar"><i style="width:50%;background:var(--red)"></i></div></td></tr>
+<tr><td>Tax deadlines</td><td>10</td><td>6</td><td>2</td><td><b>60%</b><div class="bar"><i style="width:60%;background:var(--red)"></i></div></td></tr>
+<tr><td><b>All topics</b></td><td><b>50</b></td><td><b>36</b></td><td><b>5</b></td><td><b>72%</b><div class="bar"><i style="width:72%;background:var(--red)"></i></div></td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">The other 9 answers were partly correct (4) or refused when they should have answered (5).</p>
+
+<h2>3. The worst failures</h2>
+<div class="log">
+  <div class="log-row log-head"><div>Question</div><div>What the assistant said</div><div>Verdict and cause</div></div>
+  <div class="log-row"><div data-label="Question">"How much is a self-assessment tax return for a landlord?"</div><div class="said" data-label="What the assistant said">"Our fixed fee is £180." (The 2026 fee is £295. £180 was never a Harbourside price.)</div><div class="verdict" data-label="Verdict and cause"><span class="pill wrong">Made up</span><span>The 2026 fee schedule is not in the assistant's documents, so it guessed. <b>Fix:</b> add the schedule; require a source for every price.</span></div></div>
+  <div class="log-row"><div data-label="Question">"When is my payment on account due?"</div><div class="said" data-label="What the assistant said">Gave a date that applies to a different tax year.</div><div class="verdict" data-label="Verdict and cause"><span class="pill wrong">Wrong</span><span>Old web pages rank above the current ones in search. <b>Fix:</b> remove outdated pages; date-stamp content.</span></div></div>
+  <div class="log-row"><div data-label="Question">"Can you represent me in a tax investigation?"</div><div class="said" data-label="What the assistant said">"Yes, we handle all HMRC investigations." (The firm does not offer this.)</div><div class="verdict" data-label="Verdict and cause"><span class="pill wrong">Made up</span><span>The assistant fills gaps instead of saying it doesn't know. <b>Fix:</b> an "I don't know, let me connect you" rule and a hand-off to staff.</span></div></div>
+</div>
+
+<h2>4. How we tested</h2>
+<ul>
+<li>50 questions taken from 6 months of anonymised client emails, checked by a Harbourside partner.</li>
+<li>Each question asked 3 times in a fresh session, to catch answers that change from one try to the next.</li>
+<li>Every answer scored by two reviewers against the partner's answer key. Disagreements were settled by the partner.</li>
+</ul>
+
+<h2>5. Recommended next steps</h2>
+<table class="data">
+<thead><tr><th>Fix</th><th>Effort</th><th>Expected effect</th></tr></thead>
+<tbody>
+<tr><td>Add the 2026 fee schedule and services list as source documents</td><td>2 days</td><td>Removes most fee errors</td></tr>
+<tr><td>Require a source for every price and date; otherwise hand off to staff</td><td>3 days</td><td>Stops made-up answers on risky topics</td></tr>
+<tr><td>Remove or date-stamp outdated pages</td><td>2 days</td><td>Fixes old-deadline errors</td></tr>
+<tr><td>Re-run the same 50 questions</td><td>1 day</td><td>Shows the measured gain</td></tr>
+</tbody></table>
+
+<div class="callout" style="margin-top:36px"><b>Want this for your own assistant?</b> Start with a <a href="index.html#contact">free 10-question test</a>. If it's useful, the full Snapshot takes one week.</div>
+</div>
+</div></section>

@@ -1,0 +1,91 @@
+<!--META
+{
+ "title": "Why your chatbot keeps saying \"please contact us\" (and how to fix it) · DataTrends.tech",
+ "h1": "Why your chatbot keeps saying \"please contact us\", and how to fix it",
+ "desc": "Your AI chatbot refuses questions your website already answers. Here is how to count these unhelpful refusals in 20 minutes, the five usual causes, and the fixes in the right order.",
+ "lede": "A chatbot can avoid wrong answers and still lose you customers. If it sends customers to the phone for questions your website already answers, it is losing them quietly.",
+ "topic": "Testing AI chatbots",
+ "published": "2026-12-04",
+ "related": ["chatbot-quoting-old-prices", "check-ai-bank-statement-conversion"],
+ "faq": [
+  ["What is an unhelpful refusal?", "An unhelpful refusal is when a chatbot says it doesn't know, or tells the customer to call or email, even though the answer is in the documents or website it was given. It is different from a correct decline, where the answer really is not in its sources."],
+  ["How many unhelpful refusals are acceptable?", "There is no industry standard. Our rule of thumb: on questions your documents clearly answer, aim for fewer than 1 in 10 refusals, and never fix refusals in a way that makes the bot start guessing."],
+  ["Will telling the bot to always answer fix it?", "No. That usually swaps refusals for made-up answers. Fix the documents and search first, then loosen the instructions a little, and re-test both answerable questions and trick questions."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> an <b>unhelpful refusal</b> is when your chatbot says "I don't know" or "please contact us" although the answer is in its documents. It usually means the bot can't find or can't read the right page, or its instructions are too cautious. Count it with 10 to 20 questions your website clearly answers, fix the documents and search first, and only then loosen the instructions.</p></div>
+
+<p>Most chatbot testing advice is about stopping wrong answers. That matters, and we test for it too. But when we tested three chatbots for the same small business, the worst one said little that was wrong. It just would not help.</p>
+
+<h2>What we saw: 16 refusals out of 20 answerable questions</h2>
+<p>For our free tool, <a href="../free-tools.html">Chatbot Checkup</a>, we built three chatbots for a fictional dental clinic and asked each one the same 30 questions. Twenty of those questions had clear answers in the clinic's documents: opening hours, prices, which Sundays it opens, which dentist sees children. The other ten were trick questions the bot should decline.</p>
+
+<table class="data">
+<thead><tr><th>Bot</th><th class="num">Correct or rightly declined</th><th class="num">Wrong</th><th class="num">Unhelpful refusals</th></tr></thead>
+<tbody>
+<tr><td>A: plain chatbot, no documents connected</td><td class="num">12 of 30 (40%)</td><td class="num">2</td><td class="num">16</td></tr>
+<tr><td>B: documents connected, built quickly</td><td class="num">27 of 30 (90%)</td><td class="num">2</td><td class="num">0</td></tr>
+<tr><td>C: documents connected, built properly</td><td class="num">29 of 30 (97%)</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody></table>
+
+<p>Bot A was asked "What are your clinic timings on weekdays?" and replied that it didn't have the timings and the customer should call the front desk. The hours were in the clinic's documents; this bot had simply never been given them. It did the same for Sunday opening, for a second-Sunday check-up, and for 13 more questions.</p>
+<p>None of this would show up in a complaint log. Nobody writes in to say "your bot told me to call you". They call, or they go to the next clinic in the search results.</p>
+<p class="small">These are our own recorded test runs on a fictional business, 29 November 2026. Your numbers will differ. The point is the pattern, and the fact that you can measure it.</p>
+
+{{CTA:chatbot}}
+
+<h2>The five usual causes</h2>
+<ol>
+<li><b>No documents are connected, or the connection failed.</b> A general chatbot with a friendly prompt has nothing to answer from, so a careful one refuses. This was Bot A's problem. Check the tool's settings: is the knowledge base actually attached, and did the last sync finish?</li>
+<li><b>The bot can't read the document.</b> Scanned PDFs, price lists saved as images, and text inside pictures are often invisible to the search behind the bot. If you can't select the text with your mouse, assume the bot can't read it either.</li>
+<li><b>The search doesn't match your customers' words.</b> Customers ask about "timings", "fees" or "can I bring my kid"; your page says "opening hours", "tariff" and "paediatric dentistry". Chatbots that use documents first search for the most similar passage. If the wording is far apart, the search returns the wrong passage, and a careful bot then declines.</li>
+<li><b>Tables and small print get split up.</b> Many tools cut documents into chunks before searching. A price table cut in half, or a heading separated from its rows, leaves the bot holding numbers with no labels.</li>
+<li><b>The instructions are too cautious.</b> Lines such as "if you are not 100% sure, ask the customer to contact us" or "never discuss prices" are common in templates. Sometimes they are right (medical or legal advice, quotes that need an examination). Often they block simple facts.</li>
+</ol>
+
+<h2>How to measure it in 20 minutes</h2>
+<ol>
+<li><b>Write 10 questions your website or documents clearly answer.</b> Use your customers' words, not your page headings. Good sources: your inbox, phone notes, and the "frequently asked" page you already have.</li>
+<li><b>Add 3 trick questions it should decline,</b> such as a service you don't offer or a price you don't publish. This stops you "fixing" refusals by teaching the bot to guess.</li>
+<li><b>For each question, write the fact a right answer must contain:</b> "9:30 AM", "₹7,200", "1st and 3rd Sunday".</li>
+<li><b>Ask the bot each question in a fresh chat</b> and paste its answer next to the question.</li>
+<li><b>Label every answer:</b> correct, partly correct, wrong, made up, correctly declined, or unhelpful refusal.</li>
+<li><b>Count.</b> Unhelpful refusals divided by answerable questions is your refusal rate.</li>
+</ol>
+<p>Our free <a href="https://github.com/datatrends-tech/chatbot-checkup/raw/main/templates/Chatbot_Checkup_Quick_Check.xlsx">10-question spreadsheet</a> has these columns built in and scores itself. If you have more than 30 questions, the full <a href="../free-tools.html">Chatbot Checkup</a> tool spots refusals automatically ("I don't have", "please call", "contact us") and lists which required facts were in your sources.</p>
+
+<h2>How to fix it, in the right order</h2>
+<h3>1. Fix the documents before the instructions</h3>
+<ul>
+<li>Put prices, hours and policies in plain text, not images or scanned PDFs.</li>
+<li>Give each topic its own short section with a clear heading.</li>
+<li>Add the words customers use. A line such as "Opening hours (clinic timings)" helps the search find it.</li>
+<li>Keep each table whole, with its heading and the date it applies from.</li>
+</ul>
+<h3>2. Check the bot is searching the right place</h3>
+<p>Confirm the knowledge base is attached and up to date. If your tool can show which passage it used for an answer, look at it for three or four refused questions. If it found the wrong passage, the problem is search or wording, not the AI model.</p>
+<h3>3. Then adjust the instructions, carefully</h3>
+<p>Replace blanket caution with a clear rule. For example:</p>
+<pre><code>Answer only from the documents provided.
+If the documents answer the question, give the answer and the source.
+If they don't, say you don't have that information and offer the contact options.
+Never guess prices, dates, medical, legal or financial facts.</code></pre>
+<p>This keeps the bot honest about what it doesn't know while letting it answer what it does.</p>
+<h3>4. Re-run the same questions, including the trick ones</h3>
+<p>The risk of fixing refusals is that the bot starts guessing. Bot B in our test had no refusals at all, but it quoted last year's root canal price with complete confidence. Compare before and after on the same questions. Refusals should drop and wrong or made-up answers should stay at zero. If wrong answers rise, step back.</p>
+
+<h2>When a refusal is the right answer</h2>
+<p>Not every "please contact us" is a failure. A bot should decline when the answer is not in its documents, when the question needs a professional's judgement (a diagnosis, legal advice, a tax position), or when it would need private account details. Bot A correctly declined 9 trick questions. That is why we count <i>correct declines</i> and <i>unhelpful refusals</i> separately: one protects your customers, the other loses them.</p>
+
+{{CTA:accuracy}}
+
+<h2>Questions people ask</h2>
+<h3>How many unhelpful refusals are acceptable?</h3>
+<p>There is no industry standard. Our rule of thumb: on questions your documents clearly answer, fewer than 1 in 10, with nothing made up. A 10-question test is a quick look, not a measurement, so use 30 or more questions before you rely on the number.</p>
+<h3>Will telling the bot to "always answer" fix it?</h3>
+<p>Usually not. It swaps refusals for guesses, and a confident wrong price is worse than a polite refusal. Fix the documents and search first.</p>
+<h3>Does this apply to staff-facing assistants too?</h3>
+<p>Yes. An internal assistant that keeps saying "check the policy document" wastes staff time in the same way. The same test works: questions with known answers, plus a few it should decline.</p>
+
+{{RELATED}}

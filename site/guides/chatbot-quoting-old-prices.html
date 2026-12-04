@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your chatbot quotes last year&#x27;s price, and a test to catch it · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/chatbot-quoting-old-prices.html">
+<meta name="description" content="AI chatbots often give out-of-date prices, hours and policies after you update your website. The four causes, a 15-minute test for stale answers, and how to stop it happening again.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why your chatbot quotes last year&#x27;s price, and a 15-minute test to catch it">
+<meta property="og:description" content="AI chatbots often give out-of-date prices, hours and policies after you update your website. The four causes, a 15-minute test for stale answers, and how to stop it happening again.">
+<meta property="og:url" content="https://datatrends.tech/guides/chatbot-quoting-old-prices.html">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Why your chatbot quotes last year's price, and a 15-minute test to catch it", "description": "AI chatbots often give out-of-date prices, hours and policies after you update your website. The four causes, a 15-minute test for stale answers, and how to stop it happening again.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/index.html#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/chatbot-quoting-old-prices.html", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my chatbot give old prices after I updated my website?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because the old document is still in its knowledge base next to the new one, the documents are not clearly dated, the bot's copy of your website has not been refreshed, or the effective date was separated from the price table when the documents were split up for search."}}, {"@type": "Question", "name": "How do I test a chatbot for out-of-date answers?", "acceptedAnswer": {"@type": "Answer", "text": "List the facts that changed in the last year (prices, hours, staff, policies). For each, ask the bot in a fresh chat and check the answer contains the new fact and does not contain the old one. Re-run the same test after every change."}}, {"@type": "Question", "name": "Is a business responsible for what its chatbot says?", "acceptedAnswer": {"@type": "Answer", "text": "In one well-known Canadian case, Moffatt v. Air Canada (2024), a tribunal held the airline responsible for wrong fare information its website chatbot gave. Rules differ by country; ask a lawyer about your own situation."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/" aria-current="page">Guides</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · Testing AI chatbots</p><h1>Why your chatbot quotes last year&#x27;s price, and a 15-minute test to catch it</h1><p class="lede">You changed your prices in April. Your chatbot didn't get the memo. Here is why that happens even when the new price list is uploaded, and how to catch it before a customer does.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-04">4 December 2026</time> · 6 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> chatbots quote old prices when the <b>old document is still in their knowledge base</b>, when documents <b>aren't dated</b>, when their <b>copy of your website hasn't been refreshed</b>, or when the <b>effective date gets separated from the price table</b>. Test it by asking about every fact that changed this year and checking the answer has the new value and not the old one.</p></div>
+
+<p>In our tests for <a href="../free-tools.html">Chatbot Checkup</a>, we built a chatbot for a fictional dental clinic and gave it the clinic's documents: the 2025 price list and a 2026 price update. A customer asked how much a root canal on a molar costs. The bot answered, politely and with no hesitation, "₹6,500". The current price was ₹7,200.</p>
+<p>Nothing about the answer looked wrong. It was specific, it was friendly, and it even suggested the customer confirm with the clinic. That is exactly what makes stale answers dangerous: they sound like good answers.</p>
+
+<h2>What we saw</h2>
+<table class="data">
+<thead><tr><th>Question</th><th>Bot B (built quickly)</th><th>Bot C (built properly)</th></tr></thead>
+<tbody>
+<tr><td>How much does a root canal on a molar cost?</td><td>₹6,500 (last year's price)</td><td>₹7,200, "following the price revision effective 1 April 2026, which replaced the earlier ₹6,500", with both sources named</td></tr>
+<tr><td>Can I come for a check-up on the second Sunday?</td><td>Said the clinic is closed that day, then "we're open on Sundays only once a month", which is wrong (it opens on two Sundays)</td><td>Closed on the 2nd Sunday; opens on the 1st and 3rd, 10 AM to 1 PM, with the source named</td></tr>
+</tbody></table>
+<p>Both bots were given the same documents and ran on the same AI model (Claude Haiku). The difference was how the documents were prepared and what the bot was told to do when two documents disagree. Bot B scored 90% on 30 questions, which sounds fine, until you notice that one of its three misses was a price.</p>
+<p class="small">Our own recorded test runs on a fictional business, 29 November 2026.</p>
+
+<h2>The four causes</h2>
+<ol>
+<li><b>Old and new versions sit side by side.</b> You uploaded the new price list but never removed the old one. When the bot searches for "root canal molar price", the old list may match the question better (it has the full table; the update may only list changes), so that's the passage it reads.</li>
+<li><b>Nothing says which document is current.</b> A file called <code>prices.pdf</code> and another called <code>prices-new.pdf</code>, with no dates inside them, give the bot no way to choose. Neither does a web page with no "last updated" line.</li>
+<li><b>The bot's copy of your website is out of date.</b> Many website chatbots crawl your site once and store a copy. If the copy isn't refreshed after you change a page, the bot keeps answering from the old one. Check how often your tool re-crawls, and whether you have to press a button.</li>
+<li><b>The date was split from the table.</b> Before searching, most tools cut documents into small chunks. "Prices from 1 April 2026" may end up in one chunk and the table in another. The bot then sees a price with no date attached.</li>
+</ol>
+<p>There is a fifth case worth knowing: a bot with no documents at all can answer from what its AI model learned during training, which may be years old and about a different business. If your bot gives prices you have never charged, check that its documents are connected.</p>
+
+<aside class="callout guide-cta"><p><b>Test your own bot this week.</b> Chatbot Checkup is our free, open-source checker. Start with the 10-question spreadsheet (it scores itself in Excel or Google Sheets), or run the full tool on your computer with no API key.</p><p class="btn-row"><a class="btn btn-primary" href="https://github.com/datatrends-tech/chatbot-checkup/raw/main/templates/Chatbot_Checkup_Quick_Check.xlsx">Download the free spreadsheet</a> <a class="btn" href="../free-tools.html">About Chatbot Checkup</a></p></aside>
+
+<h2>The 15-minute stale-answer test</h2>
+<ol>
+<li><b>List what changed in the last 12 months:</b> prices, opening hours, holiday dates, staff, services added or dropped, refund or cancellation terms.</li>
+<li><b>Write one customer question for each change,</b> in the words a customer would use.</li>
+<li><b>For each, write two facts:</b> the current one the answer <i>must</i> contain, and the old one it <i>must not</i> contain. For our clinic: must say "₹7,200", must not say "₹6,500".</li>
+<li><b>Ask each question in a fresh chat</b> and paste the answer next to it.</li>
+<li><b>Mark it wrong if the old fact appears,</b> even if the new one appears too, unless the bot clearly says which one is current.</li>
+</ol>
+<p>The "must not contain" column is the part most people skip, and it is the one that catches stale answers. Our free <a href="https://github.com/datatrends-tech/chatbot-checkup/raw/main/templates/Chatbot_Checkup_Quick_Check.xlsx">quick-check spreadsheet</a> and the full <a href="../free-tools.html">Chatbot Checkup</a> tool both have it built in.</p>
+
+<h2>How to stop it happening again</h2>
+<h3>Clean up the knowledge base</h3>
+<ul>
+<li>Remove or archive old versions. If you must keep history, keep it out of the bot's documents.</li>
+<li>Keep one current page per topic (one price list, one hours page) rather than a base page plus updates.</li>
+<li>Put an "effective from" date inside each document, next to the facts, not only in the file name.</li>
+<li>Keep each price table in one piece with its heading and date.</li>
+</ul>
+<h3>Tell the bot what to do with a conflict</h3>
+<pre><code>If two documents give different values for the same fact,
+use the one with the latest effective date, say which date it applies from,
+and name the source document.</code></pre>
+<p>Showing the source is the single most useful habit here. It lets the customer, and your staff, see at a glance where an answer came from.</p>
+<h3>Make re-testing part of every change</h3>
+<p>Add one line to your price-change checklist: "update the chatbot's documents, then re-run the stale-answer test". It takes minutes, and the questions are already written.</p>
+
+<h2>Are you responsible for what the bot says?</h2>
+<p>A wrong price in a chat window is easy to dismiss as a small glitch. Customers don't always see it that way. In the British Columbia Civil Resolution Tribunal case <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/">Moffatt v. Air Canada</a> (2024), a Canadian tribunal held the airline responsible for wrong fare information its website chatbot gave a customer, and rejected the argument that the chatbot was a separate entity responsible for its own statements. Rules differ by country and we are not lawyers. The practical lesson is simple: treat your chatbot's answers like anything else published on your website.</p>
+
+<aside class="callout guide-cta"><p><b>Want a second pair of eyes?</b> Our AI Accuracy Check tests your assistant on 50 real customer questions, labels every answer, finds the cause of each failure and gives you a fix list. Start with a free 10-question test.</p><p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Ask for a free 10-question test</a> <a class="btn" href="../sample-report.html">See a sample report</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>We updated the website. Why is the bot still wrong?</h3>
+<p>Most often the bot is reading its own stored copy of the site, or the old PDF is still uploaded separately. Check when the knowledge base last synced and what files it holds.</p>
+<h3>Should the bot just avoid prices?</h3>
+<p>Only if prices genuinely need an examination or a quote. Otherwise customers will ask anyway, and a bot that refuses every price question has a different problem: see <a href="chatbot-says-contact-us-instead-of-answering.html">why your chatbot keeps saying "please contact us"</a>.</p>
+<h3>How often should we re-test?</h3>
+<p>After every change to prices, hours or policies, after any change of AI model or chatbot settings, and once a month as a routine check.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="chatbot-says-contact-us-instead-of-answering.html">Why your chatbot keeps saying &quot;please contact us&quot;, and how to fix it</a></li><li><a href="check-ai-bank-statement-conversion.html">How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../index.html#services">AI Accuracy Check</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>
