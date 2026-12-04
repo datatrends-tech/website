@@ -42,7 +42,7 @@ for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ..
 W=pathlib.Path('../site')
 W.joinpath('robots.txt').write_text("User-agent: *\nAllow: /\n\nSitemap: https://datatrends.tech/sitemap.xml\n")
 import datetime; today=datetime.date.today().isoformat()
-urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','sample-report.html','trust.html','free-tools.html','books','privacy.html'])
+urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','sample-report.html','trust.html','free-tools.html','statement-converter.html','books','privacy.html'])
 W.joinpath('sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 W.joinpath('llms.txt').write_text("""# DataTrends
 > DataTrends (datatrends.tech) is run by Dr Kanthi Kiran Sirra (PhD in AI). We test AI assistants and chatbots for accuracy before a firm's clients rely on them, and we build document automation for accounting and bookkeeping firms. Work is remote, for firms worldwide.
@@ -52,6 +52,7 @@ W.joinpath('llms.txt').write_text("""# DataTrends
 - [Sample accuracy report](https://datatrends.tech/sample-report.html): what a finished report looks like
 - [Security and trust](https://datatrends.tech/trust.html): how client data is handled
 - [Chatbot Checkup](https://datatrends.tech/free-tools.html): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
+- [Private statement converter waitlist](https://datatrends.tech/statement-converter.html): a planned in-browser PDF bank statement to Excel converter that uploads nothing; not built yet
 - [DataTrends Books](https://datatrends.tech/books): puzzle books, printables, keepsakes and free activity packs from the publishing side of DataTrends
 - [Privacy notice](https://datatrends.tech/privacy.html)
 """)

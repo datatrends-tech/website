@@ -6,9 +6,14 @@ Goal: publish ONE high-quality guide on datatrends.tech/guides/ that targets a s
 - Brand spelling "DataTrends.tech". Byline is Kanthi Kiran Sirra, PhD (PhD in AI). He is NOT an accountant, lawyer or doctor: no accounting, tax, legal or medical advice. Stay on AI accuracy, testing and data checking.
 - Every guide must contain something only we have: a small test we ran today (Claude via `claude -p`, synthetic data, cheap models first), real numbers from our earlier tests (chatbot-checkup demo reports, playbook prompt-tests), or a worked formula/prompt we verified. If no topic in the queue has such an angle today, SKIP publishing and say why in the report. Never pad, never invent numbers, quotes, studies or customers.
 - Plain British-leaning English, short sentences, no em dashes, no hype. 900 to 1,600 words. Answer box at the top, FAQ at the end (3 items, also in META "faq").
-- CTAs: use the markers {{CTA:chatbot}}, {{CTA:accuracy}}, {{CTA:checklist}}, {{CTA:playbook}} (one mid-article where readers drop off, one at the end). End with {{RELATED}}.
+- CTAs: use the markers {{CTA:chatbot}}, {{CTA:accuracy}}, {{CTA:checklist}}, {{CTA:playbook}}, {{CTA:converter}} (one mid-article where readers drop off, one at the end). End with {{RELATED}}.
 - Weekly mix: Mon/Wed chatbot testing, Tue/Thu bookkeeping AI, Fri either (kids/teachers AI from week 3, linking the $9 What Is AI pack https://booktrend.gumroad.com/l/what-is-ai-kids).
 - Commits authored as Kanthi Kiran Sirra <175076774+kanthi-datatrends@users.noreply.github.com>, with NO Claude co-author or session trailers.
+
+## Statement converter waitlist test (4 Dec 2026 to 2 Feb 2027)
+- The six "converter test" topics at the top of the Bookkeeping lane in TOPICS.md go first on Tue/Thu. Each ends with {{CTA:converter}} (waitlist page: site/statement-converter.html) and keeps one {{CTA:playbook}} or {{CTA:checklist}} mid-article.
+- We have no real bank statements. Test only on synthetic statements we make in a bank's general layout, say so in the guide, and never claim a result for a real bank's statement. Do not use bank logos. Do not name or run down a competitor's product.
+- The converter is NOT built. Never write as if it exists.
 
 ## Steps
 1. Read guides-src/TOPICS.md. Pick the top unchecked topic for today's lane. If /mnt/project-files/money-plan/datatrends-guides/gsc/ has a recent Search Console export, prefer a query with impressions but few clicks (write a new guide or improve the matching one).

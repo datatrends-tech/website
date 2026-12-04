@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planned: a bank statement converter that uploads nothing (PDF to Excel). Join the waitlist · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/statement-converter.html">
+<meta property="og:title" content="Planned: a bank statement converter that would never upload the statement">
+<meta property="og:url" content="https://datatrends.tech/statement-converter.html">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<meta name="description" content="We are deciding whether to build a PDF bank statement to Excel converter that runs in your browser, so client statements never leave your computer. One price, no subscription. Join the waitlist.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>.wl-grid{display:grid;gap:28px;grid-template-columns:1fr}@media(min-width:860px){.wl-grid{grid-template-columns:1.1fr .9fr;align-items:start}}@media(min-width:860px){.wl-forms{order:2}}.form h3{margin:0}</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html"><img src="mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html#services">Services</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a>
+<a class="btn btn-primary" href="index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="small">Not built yet. We are asking before we build.</p><h1>Planned: a bank statement converter that would never upload the statement</h1><p class="lede">PDF bank statement in, Excel or CSV out, all inside your own browser. Your client's statement would never leave your computer. One price, no subscription.</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap">
+<div class="wl-grid">
+<div class="wl-forms" style="display:grid;gap:22px">
+<form class="form" name="converter-waitlist" method="POST" action="/statement-converter-thanks.html" aria-labelledby="wl-h" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="converter-waitlist">
+<input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
+<h3 id="wl-h">Join the waitlist</h3>
+<label>Work email<input type="email" name="email" required autocomplete="email"></label>
+<label>Which banks' statements do you convert most? (optional)<input name="banks" placeholder="For example: Chase, HSBC UK"></label>
+<label>Roughly how many statements a month? (optional)
+<select name="volume"><option value="">Choose one</option><option>Fewer than 10</option><option>10 to 50</option><option>More than 50</option></select></label>
+<button class="btn btn-primary" type="submit">Join the waitlist</button>
+<p class="small">One email when it is ready, or to say we are not building it. Nothing else. See our <a href="privacy.html">privacy notice</a>.</p>
+</form>
+<form class="form" name="converter-price-interest" method="POST" action="/statement-converter-noted.html" aria-labelledby="pr-h" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="converter-price-interest">
+<input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="price" value="USD 49 once">
+<h3 id="pr-h">Would you pay US$49 once for this?</h3>
+<p class="small" style="margin:0">This button only tells us you are interested at that price. No payment is taken, no details are asked for, and you are not ordering anything.</p>
+<button class="btn" type="submit">I am interested at US$49</button>
+</form>
+</div>
+<div class="prose">
+<h2 style="margin-top:0">Why we might build it</h2>
+<p>Many online statement converters work the same way: you upload the PDF to their server, and they send back a spreadsheet. For a bookkeeper, that means a client's full bank history sits on a stranger's computer. Some firms' client agreements or policies may restrict that.</p>
+<p>A converter can run inside the browser instead. The page would load once, and after that the reading would happen on your own machine. Once it has loaded, you could switch off the internet and it would still work.</p>
+<h2>What it would do</h2>
+<ul>
+<li><b>Read PDF bank statements into Excel or CSV</b>, with date, description, money in, money out and balance in separate columns.</li>
+<li><b>Upload nothing.</b> No account, no server copy, nothing for us to lose or leak.</li>
+<li><b>Check itself.</b> Every file gets the balance check and the row checks from <a href="guides/check-ai-bank-statement-conversion.html">our six-check guide</a>, and any row it is unsure about is marked for you to look at.</li>
+<li><b>One price.</b> Pay once and convert as many pages as you like. No monthly page credits.</li>
+</ul>
+<h2>What we do not know yet</h2>
+<ul>
+<li>Typed PDF statements downloaded from online banking are the easy case. Scanned or photographed statements are much harder to read correctly inside a browser. We would start with typed PDFs and say so plainly.</li>
+<li>Every bank lays out its statement differently. We would publish the list of bank layouts we have tested, with the results.</li>
+<li>Whether enough firms want this. That is what this page is for. If fewer than 100 people have joined by early February 2027, we will most likely not build it, and we will tell everyone on the list.</li>
+</ul>
+<h2>Who is asking</h2>
+<p>DataTrends.tech is led by Kanthi Kiran Sirra, PhD in AI. We test AI tools for accuracy and write <a href="guides/">practical guides</a> for small firms. We are not accountants, and nothing here is accounting or tax advice.</p>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="index.html#services">AI Accuracy Check</a></li><li><a href="index.html#services">Client Document Autopilot</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="index.html#contact">Free 10-question test</a></li><li><a href="free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="guides/">Guides</a></li><li><a href="books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="index.html#about">About</a></li><li><a href="trust.html">Security and trust</a></li><li><a href="privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>

@@ -6,7 +6,7 @@ Usage: python3 build_guides.py <site_src_dir> <out_dir>
 
 Each guide is src/guides/<slug>.html: a JSON block between <!--META and META-->,
 then the article body (HTML). CTA blocks: {{CTA:chatbot}}, {{CTA:checklist}},
-{{CTA:playbook}}, {{CTA:accuracy}}. Related links: {{RELATED}}.
+{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}. Related links: {{RELATED}}.
 """
 import json, re, sys, pathlib, datetime, html
 
@@ -61,6 +61,10 @@ def cta(kind, slug):
                 f'(bank statements, receipts, client emails, month-end notes and more), each with a copy-ready prompt and a quick check like the one on this page. '
                 f'22 pages, PDF, US$47.</p>'
                 f'<p class="btn-row"><a class="btn btn-primary" href="{PLAYBOOK}?{u}">See the Playbook</a></p></aside>')
+    if kind == 'converter':
+        return ('<aside class="callout guide-cta"><p><b>Would you use a converter that never uploads the statement?</b> We are deciding whether to build one that runs '
+                'inside your browser, so client statements stay on your computer. One price, no subscription. It is not built yet.</p>'
+                '<p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Join the waitlist</a></p></aside>')
     raise ValueError(kind)
 
 AUTHOR = {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD",
