@@ -52,7 +52,7 @@ W.joinpath('llms.txt').write_text("""# DataTrends
 - [Sample accuracy report](https://datatrends.tech/sample-report.html): what a finished report looks like
 - [Security and trust](https://datatrends.tech/trust.html): how client data is handled
 - [Chatbot Checkup](https://datatrends.tech/free-tools.html): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
-- [Private statement converter waitlist](https://datatrends.tech/statement-converter.html): a planned in-browser PDF bank statement to Excel converter that uploads nothing; not built yet
+- [Private bank statement converter](https://datatrends.tech/statement-converter.html): free PDF bank and credit card statement to Excel/CSV converter that runs in the browser and uploads nothing, with six built-in accuracy checks (typed PDFs only)
 - [DataTrends Books](https://datatrends.tech/books): puzzle books, printables, keepsakes and free activity packs from the publishing side of DataTrends
 - [Privacy notice](https://datatrends.tech/privacy.html)
 """)

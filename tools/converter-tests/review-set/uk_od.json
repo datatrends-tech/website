@@ -1,0 +1,216 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-20",
+   "desc": "Salary Eastgate Ltd",
+   "out": null,
+   "in": 645.42,
+   "bal": 945.42
+  },
+  {
+   "date": "2026-11-21",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 7290.2,
+   "bal": 8235.62
+  },
+  {
+   "date": "2026-11-22",
+   "desc": "Pelham Fuel Stop Ref 32717.43",
+   "out": 648.09,
+   "in": null,
+   "bal": 7587.53
+  },
+  {
+   "date": "2026-11-22",
+   "desc": "Halden Hardware",
+   "out": 4775.32,
+   "in": null,
+   "bal": 2812.21
+  },
+  {
+   "date": "2026-11-22",
+   "desc": "Halden Hardware",
+   "out": 820.87,
+   "in": null,
+   "bal": 1991.34
+  },
+  {
+   "date": "2026-11-23",
+   "desc": "Northwind Grocers",
+   "out": 7947.76,
+   "in": null,
+   "bal": -5956.42
+  },
+  {
+   "date": "2026-11-24",
+   "desc": "Ashby Dental",
+   "out": 260.83,
+   "in": null,
+   "bal": -6217.25
+  },
+  {
+   "date": "2026-11-24",
+   "desc": "Fenwick Insurance",
+   "out": 6613.79,
+   "in": null,
+   "bal": -12831.04
+  },
+  {
+   "date": "2026-11-24",
+   "desc": "Halden Hardware",
+   "out": 8840.56,
+   "in": null,
+   "bal": -21671.6
+  },
+  {
+   "date": "2026-11-25",
+   "desc": "Pelham Fuel Stop",
+   "out": 1326,
+   "in": null,
+   "bal": -22997.6
+  },
+  {
+   "date": "2026-11-25",
+   "desc": "Quill & Co Books",
+   "out": 7319.56,
+   "in": null,
+   "bal": -30317.16
+  },
+  {
+   "date": "2026-11-26",
+   "desc": "Salary Eastgate Ltd",
+   "out": null,
+   "in": 534.14,
+   "bal": -29783.02
+  },
+  {
+   "date": "2026-11-27",
+   "desc": "Birch Street Bakery",
+   "out": 286.28,
+   "in": null,
+   "bal": -30069.3
+  },
+  {
+   "date": "2026-11-27",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 7777.79,
+   "bal": -22291.51
+  },
+  {
+   "date": "2026-11-28",
+   "desc": "Halden Hardware Ref 14481.93",
+   "out": 7589.67,
+   "in": null,
+   "bal": -29881.18
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Quill & Co Books",
+   "out": 651.39,
+   "in": null,
+   "bal": -30532.57
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Client payment INV Ref 23740.94",
+   "out": null,
+   "in": 7267.54,
+   "bal": -23265.03
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Ashby Dental",
+   "out": 8295.44,
+   "in": null,
+   "bal": -31560.47
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Orchard Lane Rent Ref 97039.23",
+   "out": 4219.83,
+   "in": null,
+   "bal": -35780.3
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Blue Heron Cafe Ref 66071.10",
+   "out": 6181.96,
+   "in": null,
+   "bal": -41962.26
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Marlow Pharmacy",
+   "out": 2718.02,
+   "in": null,
+   "bal": -44680.28
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 3575.72,
+   "bal": -41104.56
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Birch Street Bakery",
+   "out": 4480.36,
+   "in": null,
+   "bal": -45584.92
+  },
+  {
+   "date": "2026-11-30",
+   "desc": "Pelham Fuel Stop Ref 44494.76",
+   "out": 7971.29,
+   "in": null,
+   "bal": -53556.21
+  },
+  {
+   "date": "2026-11-30",
+   "desc": "Zephyr Streaming",
+   "out": 6169.98,
+   "in": null,
+   "bal": -59726.19
+  },
+  {
+   "date": "2026-11-30",
+   "desc": "Tarn Electric Utility",
+   "out": 6276.9,
+   "in": null,
+   "bal": -66003.09
+  },
+  {
+   "date": "2026-12-01",
+   "desc": "Halden Hardware",
+   "out": 2857.73,
+   "in": null,
+   "bal": -68860.82
+  },
+  {
+   "date": "2026-12-01",
+   "desc": "Tarn Electric Utility",
+   "out": 3915.21,
+   "in": null,
+   "bal": -72776.03
+  },
+  {
+   "date": "2026-12-01",
+   "desc": "Ashby Dental",
+   "out": 5607.27,
+   "in": null,
+   "bal": -78383.3
+  },
+  {
+   "date": "2026-12-02",
+   "desc": "Northwind Grocers",
+   "out": 3741.41,
+   "in": null,
+   "bal": -82124.71
+  }
+ ],
+ "opening": 300,
+ "closing": -82124.71
+}

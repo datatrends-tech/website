@@ -10,10 +10,12 @@ Goal: publish ONE high-quality guide on datatrends.tech/guides/ that targets a s
 - Weekly mix: Mon/Wed chatbot testing, Tue/Thu bookkeeping AI, Fri either (kids/teachers AI from week 3, linking the $9 What Is AI pack https://booktrend.gumroad.com/l/what-is-ai-kids).
 - Commits authored as Kanthi Kiran Sirra <175076774+kanthi-datatrends@users.noreply.github.com>, with NO Claude co-author or session trailers.
 
-## Statement converter waitlist test (4 Dec 2026 to 2 Feb 2027)
-- The six "converter test" topics at the top of the Bookkeeping lane in TOPICS.md go first on Tue/Thu. Each ends with {{CTA:converter}} (waitlist page: site/statement-converter.html) and keeps one {{CTA:playbook}} or {{CTA:checklist}} mid-article.
-- We have no real bank statements. Test only on synthetic statements we make in a bank's general layout, say so in the guide, and never claim a result for a real bank's statement. Do not use bank logos. Do not name or run down a competitor's product.
-- The converter is NOT built. Never write as if it exists.
+## Statement converter (live and free since 5 Dec 2026; demand test runs to 2 Feb 2027)
+- The free in-browser converter is live at site/statement-converter.html (code in site/converter/, tests in tools/converter-tests/). Its two Netlify forms (converter-waitlist, converter-price-interest) are the demand test: do not rename or remove them.
+- The six "converter test" topics at the top of the Bookkeeping lane in TOPICS.md go first on Tue/Thu. Each ends with {{CTA:converter}} and keeps one {{CTA:playbook}} or {{CTA:checklist}} mid-article.
+- We have no real bank statements. Test only on synthetic statements we make in a bank's general layout (tools/converter-tests/gen.py shows how), say so in the guide, and never claim a result for a real bank's statement. Do not use bank logos. Do not name or run down a competitor's product.
+- A guide may show the converter's result on that synthetic statement, but only what you actually ran. If it gets rows wrong, say so honestly, log it in PUBLISH_LOG.md, and do not change the converter code in the daily run.
+- The converter only reads typed PDFs. Never write that it reads scans, or that it is accounting advice.
 
 ## Steps
 1. Read guides-src/TOPICS.md. Pick the top unchecked topic for today's lane. If /mnt/project-files/money-plan/datatrends-guides/gsc/ has a recent Search Console export, prefer a query with impressions but few clicks (write a new guide or improve the matching one).

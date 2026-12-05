@@ -1,0 +1,244 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "desc": "Orchard Lane Rent",
+   "out": 1523.97,
+   "in": null,
+   "bal": 118476.53
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "Zephyr Streaming",
+   "out": 197.26,
+   "in": null,
+   "bal": 118279.27
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "Halden Hardware Ref 79898.28",
+   "out": 1567.07,
+   "in": null,
+   "bal": 116712.2
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 2401.69,
+   "bal": 119113.89
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Halden Hardware",
+   "out": 1184.51,
+   "in": null,
+   "bal": 117929.38
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Quill & Co Books Ref 53080.22",
+   "out": 761.79,
+   "in": null,
+   "bal": 117167.59
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "Lumen Broadband",
+   "out": 1633.22,
+   "in": null,
+   "bal": 115534.37
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Birch Street Bakery Ref 24817.18",
+   "out": 1583.43,
+   "in": null,
+   "bal": 113950.94
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Quill & Co Books",
+   "out": 1497.8,
+   "in": null,
+   "bal": 112453.14
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Halden Hardware",
+   "out": 1172.04,
+   "in": null,
+   "bal": 111281.1
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Quill & Co Books",
+   "out": 537.3,
+   "in": null,
+   "bal": 110743.8
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Zephyr Streaming",
+   "out": 631.97,
+   "in": null,
+   "bal": 110111.83
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 845.17,
+   "bal": 110957
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 1721.11,
+   "bal": 112678.11
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Lumen Broadband",
+   "out": 1426.12,
+   "in": null,
+   "bal": 111251.99
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 1860.65,
+   "bal": 113112.64
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Tarn Electric Utility",
+   "out": 309.26,
+   "in": null,
+   "bal": 112803.38
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Ashby Dental Ref 69098.46",
+   "out": 977.29,
+   "in": null,
+   "bal": 111826.09
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "Fenwick Insurance",
+   "out": 597.87,
+   "in": null,
+   "bal": 111228.22
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 35.28,
+   "bal": 111263.5
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "Lumen Broadband",
+   "out": 1767.38,
+   "in": null,
+   "bal": 109496.12
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "Lumen Broadband",
+   "out": 288.96,
+   "in": null,
+   "bal": 109207.16
+  },
+  {
+   "date": "2026-11-15",
+   "desc": "Tarn Electric Utility Ref 75190.95",
+   "out": 760.61,
+   "in": null,
+   "bal": 108446.55
+  },
+  {
+   "date": "2026-11-16",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 1272.65,
+   "bal": 109719.2
+  },
+  {
+   "date": "2026-11-16",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 378.96,
+   "bal": 110098.16
+  },
+  {
+   "date": "2026-11-17",
+   "desc": "Northwind Grocers",
+   "out": 1510.39,
+   "in": null,
+   "bal": 108587.77
+  },
+  {
+   "date": "2026-11-17",
+   "desc": "Orchard Lane Rent Ref 65284.21",
+   "out": 676.97,
+   "in": null,
+   "bal": 107910.8
+  },
+  {
+   "date": "2026-11-17",
+   "desc": "Birch Street Bakery",
+   "out": 741.04,
+   "in": null,
+   "bal": 107169.76
+  },
+  {
+   "date": "2026-11-18",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 6.4,
+   "bal": 107176.16
+  },
+  {
+   "date": "2026-11-19",
+   "desc": "Salary Eastgate Ltd Ref 85560.49",
+   "out": null,
+   "in": 1960.72,
+   "bal": 109136.88
+  },
+  {
+   "date": "2026-11-20",
+   "desc": "Birch Street Bakery",
+   "out": 1366.82,
+   "in": null,
+   "bal": 107770.06
+  },
+  {
+   "date": "2026-11-20",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 840.08,
+   "bal": 108610.14
+  },
+  {
+   "date": "2026-11-21",
+   "desc": "Fenwick Insurance Ref 12538.15",
+   "out": 716.43,
+   "in": null,
+   "bal": 107893.71
+  },
+  {
+   "date": "2026-11-22",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 555.94,
+   "bal": 108449.65
+  }
+ ],
+ "opening": 120000.5,
+ "closing": 108449.65
+}

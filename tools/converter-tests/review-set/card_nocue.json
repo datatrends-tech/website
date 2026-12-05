@@ -1,0 +1,175 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "desc": "MARLOW PHARMACY",
+   "out": 170.89,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "NORTHWIND GROCERS",
+   "out": 317.91,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "PELHAM FUEL STOP",
+   "out": 200.81,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "QUILL & CO BOOKS",
+   "out": 503.51,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "ASHBY DENTAL",
+   "out": 116.93,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "PAYMENT RECEIVED",
+   "out": null,
+   "in": 451.98,
+   "bal": null
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "LUMEN BROADBAND",
+   "out": 258.89,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "BLUE HERON CAFE",
+   "out": 512.44,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "BLUE HERON CAFE",
+   "out": 598.76,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "PAYMENT RECEIVED",
+   "out": null,
+   "in": 340.35,
+   "bal": null
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "PELHAM FUEL STOP",
+   "out": 253,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "LUMEN BROADBAND",
+   "out": 870.97,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "LUMEN BROADBAND",
+   "out": 134.44,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "FENWICK INSURANCE",
+   "out": 36.73,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "PAYMENT RECEIVED",
+   "out": null,
+   "in": 790.35,
+   "bal": null
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "PAYMENT RECEIVED",
+   "out": null,
+   "in": 400.2,
+   "bal": null
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "TARN ELECTRIC UTILITY",
+   "out": 608.95,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "MARLOW PHARMACY",
+   "out": 57.57,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "QUILL & CO BOOKS",
+   "out": 406.21,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "ZEPHYR STREAMING",
+   "out": 858.18,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "FENWICK INSURANCE",
+   "out": 866.88,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "TARN ELECTRIC UTILITY",
+   "out": 726.16,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "BLUE HERON CAFE",
+   "out": 829.5,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "ZEPHYR STREAMING",
+   "out": 77.66,
+   "in": null,
+   "bal": null
+  }
+ ],
+ "opening": 1200,
+ "closing": 7623.51,
+ "kind": "card"
+}

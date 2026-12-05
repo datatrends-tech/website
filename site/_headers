@@ -1,0 +1,5 @@
+# Netlify headers. The statement converter loads pdf.js as JavaScript modules (.mjs).
+/converter/*
+  X-Content-Type-Options: nosniff
+/converter/pdfjs/*.mjs
+  Content-Type: text/javascript; charset=utf-8

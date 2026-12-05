@@ -1,0 +1,174 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 6767,
+   "bal": 1256767
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 33443,
+   "bal": 1290210
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 58877,
+   "bal": 1349087
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Halden Hardware",
+   "out": 32612,
+   "in": null,
+   "bal": 1316475
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Fenwick Insurance",
+   "out": 54881,
+   "in": null,
+   "bal": 1261594
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Fenwick Insurance",
+   "out": 38274,
+   "in": null,
+   "bal": 1223320
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Blue Heron Cafe",
+   "out": 27675,
+   "in": null,
+   "bal": 1195645
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Marlow Pharmacy",
+   "out": 19497,
+   "in": null,
+   "bal": 1176148
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Northwind Grocers",
+   "out": 56170,
+   "in": null,
+   "bal": 1119978
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "Ashby Dental",
+   "out": 2644,
+   "in": null,
+   "bal": 1117334
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Tarn Electric Utility",
+   "out": 30674,
+   "in": null,
+   "bal": 1086660
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Tarn Electric Utility",
+   "out": 46921,
+   "in": null,
+   "bal": 1039739
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Salary Eastgate Ltd",
+   "out": null,
+   "in": 34203,
+   "bal": 1073942
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Tarn Electric Utility",
+   "out": 9359,
+   "in": null,
+   "bal": 1064583
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Northwind Grocers",
+   "out": 27554,
+   "in": null,
+   "bal": 1037029
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 9952,
+   "bal": 1046981
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Orchard Lane Rent",
+   "out": 47760,
+   "in": null,
+   "bal": 999221
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Orchard Lane Rent",
+   "out": 3440,
+   "in": null,
+   "bal": 995781
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 37017,
+   "bal": 1032798
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Orchard Lane Rent",
+   "out": 41947,
+   "in": null,
+   "bal": 990851
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Fenwick Insurance",
+   "out": 20087,
+   "in": null,
+   "bal": 970764
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 3263,
+   "bal": 974027
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "Northwind Grocers",
+   "out": 11949,
+   "in": null,
+   "bal": 962078
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "Quill & Co Books",
+   "out": 18067,
+   "in": null,
+   "bal": 944011
+  }
+ ],
+ "opening": 1250000,
+ "closing": 944011
+}

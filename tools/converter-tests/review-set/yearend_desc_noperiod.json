@@ -1,0 +1,190 @@
+{
+ "rows": [
+  {
+   "date": "2026-01-18",
+   "desc": "Salary Eastgate Ltd",
+   "out": null,
+   "in": 831.88,
+   "bal": 71382.29
+  },
+  {
+   "date": "2026-01-17",
+   "desc": "Blue Heron Cafe Ref 54379.70",
+   "out": 196.15,
+   "in": null,
+   "bal": 70550.41
+  },
+  {
+   "date": "2026-01-16",
+   "desc": "Northwind Grocers",
+   "out": 1939.16,
+   "in": null,
+   "bal": 70746.56
+  },
+  {
+   "date": "2026-01-16",
+   "desc": "Corvid Taxi",
+   "out": 2308.31,
+   "in": null,
+   "bal": 72685.72
+  },
+  {
+   "date": "2026-01-14",
+   "desc": "Marlow Pharmacy",
+   "out": 390.66,
+   "in": null,
+   "bal": 74994.03
+  },
+  {
+   "date": "2026-01-13",
+   "desc": "Northwind Grocers",
+   "out": 928.74,
+   "in": null,
+   "bal": 75384.69
+  },
+  {
+   "date": "2026-01-12",
+   "desc": "Tarn Electric Utility Ref 58725.23",
+   "out": 2028.8,
+   "in": null,
+   "bal": 76313.43
+  },
+  {
+   "date": "2026-01-12",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 164.87,
+   "bal": 78342.23
+  },
+  {
+   "date": "2026-01-10",
+   "desc": "Interest paid Ref 65078.59",
+   "out": null,
+   "in": 1172.65,
+   "bal": 78177.36
+  },
+  {
+   "date": "2026-01-10",
+   "desc": "Zephyr Streaming Ref 43871.46",
+   "out": 1986.03,
+   "in": null,
+   "bal": 77004.71
+  },
+  {
+   "date": "2026-01-09",
+   "desc": "Fenwick Insurance",
+   "out": 1137.47,
+   "in": null,
+   "bal": 78990.74
+  },
+  {
+   "date": "2026-01-08",
+   "desc": "Marlow Pharmacy Ref 24858.76",
+   "out": 786.14,
+   "in": null,
+   "bal": 80128.21
+  },
+  {
+   "date": "2026-01-07",
+   "desc": "Fenwick Insurance",
+   "out": 2345.04,
+   "in": null,
+   "bal": 80914.35
+  },
+  {
+   "date": "2026-01-05",
+   "desc": "Transfer from savings Ref 38022.95",
+   "out": null,
+   "in": 363.05,
+   "bal": 83259.39
+  },
+  {
+   "date": "2026-01-03",
+   "desc": "Tarn Electric Utility",
+   "out": 382.8,
+   "in": null,
+   "bal": 82896.34
+  },
+  {
+   "date": "2026-01-01",
+   "desc": "Blue Heron Cafe",
+   "out": 174.01,
+   "in": null,
+   "bal": 83279.14
+  },
+  {
+   "date": "2025-12-30",
+   "desc": "Salary Eastgate Ltd",
+   "out": null,
+   "in": 1724.18,
+   "bal": 83453.15
+  },
+  {
+   "date": "2025-12-29",
+   "desc": "Birch Street Bakery Ref 64236.42",
+   "out": 1812.82,
+   "in": null,
+   "bal": 81728.97
+  },
+  {
+   "date": "2025-12-29",
+   "desc": "Birch Street Bakery",
+   "out": 561.13,
+   "in": null,
+   "bal": 83541.79
+  },
+  {
+   "date": "2025-12-27",
+   "desc": "Quill & Co Books",
+   "out": 1927.76,
+   "in": null,
+   "bal": 84102.92
+  },
+  {
+   "date": "2025-12-27",
+   "desc": "Lumen Broadband",
+   "out": 1315.73,
+   "in": null,
+   "bal": 86030.68
+  },
+  {
+   "date": "2025-12-25",
+   "desc": "Quill & Co Books",
+   "out": 441.77,
+   "in": null,
+   "bal": 87346.41
+  },
+  {
+   "date": "2025-12-23",
+   "desc": "Quill & Co Books",
+   "out": 747.53,
+   "in": null,
+   "bal": 87788.18
+  },
+  {
+   "date": "2025-12-21",
+   "desc": "Interest paid Ref 14106.88",
+   "out": null,
+   "in": 1969.16,
+   "bal": 88535.71
+  },
+  {
+   "date": "2025-12-21",
+   "desc": "Blue Heron Cafe Ref 99369.40",
+   "out": 1316.07,
+   "in": null,
+   "bal": 86566.55
+  },
+  {
+   "date": "2025-12-20",
+   "desc": "Halden Hardware",
+   "out": 2117.38,
+   "in": null,
+   "bal": 87882.62
+  }
+ ],
+ "opening": null,
+ "closing": null,
+ "desc": true,
+ "note": "No year or balances printed: years are guessed relative to \"today\" = 2026-12-05 in run.mjs."
+}
