@@ -1,0 +1,189 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "desc": "ZEPHYR STREAMING",
+   "out": 823.09,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "ASHBY DENTAL",
+   "out": 877.15,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "ASHBY DENTAL",
+   "out": 500.02,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "BLUE HERON CAFE",
+   "out": 528.63,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "BIRCH STREET BAKERY",
+   "out": 423.33,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "PELHAM FUEL STOP",
+   "out": 653.51,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "ZEPHYR STREAMING",
+   "out": 240.34,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "CORVID TAXI",
+   "out": 407.99,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "MARLOW PHARMACY",
+   "out": 596.27,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "PAYMENT THANK YOU",
+   "out": null,
+   "in": 373.41,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "NORTHWIND GROCERS",
+   "out": 718.05,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "HALDEN HARDWARE",
+   "out": 76.65,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "BIRCH STREET BAKERY",
+   "out": 184.07,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "BLUE HERON CAFE",
+   "out": 344.86,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "ORCHARD LANE RENT",
+   "out": 325.65,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "BIRCH STREET BAKERY",
+   "out": 735.86,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "QUILL & CO BOOKS",
+   "out": 304.93,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "ASHBY DENTAL",
+   "out": 395.11,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "BIRCH STREET BAKERY",
+   "out": 340.36,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "BLUE HERON CAFE",
+   "out": 143.72,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "PAYMENT THANK YOU",
+   "out": null,
+   "in": 756.67,
+   "bal": null
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "QUILL & CO BOOKS",
+   "out": 828.82,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "MARLOW PHARMACY",
+   "out": 174.94,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-14",
+   "desc": "PAYMENT THANK YOU",
+   "out": null,
+   "in": 410.92,
+   "bal": null
+  },
+  {
+   "date": "2026-11-15",
+   "desc": "ZEPHYR STREAMING",
+   "out": 202.22,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-15",
+   "desc": "HALDEN HARDWARE",
+   "out": 172.51,
+   "in": null,
+   "bal": null
+  }
+ ],
+ "opening": 1200,
+ "closing": 9657.08,
+ "kind": "card"
+}

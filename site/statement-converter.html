@@ -3,18 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planned: a bank statement converter that uploads nothing (PDF to Excel). Join the waitlist · DataTrends.tech</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Free bank statement converter, PDF to Excel, that uploads nothing · DataTrends.tech</title>
 <link rel="canonical" href="https://datatrends.tech/statement-converter.html">
-<meta property="og:title" content="Planned: a bank statement converter that would never upload the statement">
+<meta property="og:title" content="Free bank statement converter that never uploads the statement">
 <meta property="og:url" content="https://datatrends.tech/statement-converter.html">
 <meta property="og:image" content="https://datatrends.tech/og-image.png">
-<meta name="description" content="We are deciding whether to build a PDF bank statement to Excel converter that runs in your browser, so client statements never leave your computer. One price, no subscription. Join the waitlist.">
+<meta name="description" content="Convert a PDF bank statement to Excel or CSV inside your own browser. The file never leaves your computer. Six built-in accuracy checks, including the balance check. Free, no sign-up.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>.wl-grid{display:grid;gap:28px;grid-template-columns:1fr}@media(min-width:860px){.wl-grid{grid-template-columns:1.1fr .9fr;align-items:start}}@media(min-width:860px){.wl-forms{order:2}}.form h3{margin:0}</style>
+<link rel="modulepreload" href="converter/app.js">
+<style>
+.cv{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px}
+.cv-drop{border:2px dashed var(--ink-2);border-radius:14px;padding:34px 18px;text-align:center;background:var(--canvas);cursor:pointer;display:block}
+.cv-drop.over{background:var(--sun-wash);border-color:var(--ink)}
+.cv-drop b{font-size:1.15rem;display:block;margin-bottom:6px}
+.cv-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.cv-drop:focus-within{outline:3px solid var(--cobalt);outline-offset:3px}
+.cv-private{display:flex;gap:10px;align-items:flex-start;background:var(--green-wash);border-radius:10px;padding:10px 14px;margin:0;font-size:.95rem}
+.cv-settings{font-size:.95rem}
+.cv-settings summary{cursor:pointer;font-weight:700}
+.cv-settings .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.cv-settings label{display:grid;gap:4px;font-weight:500}
+.cv-settings select,.cv input[type=text],.cv input[type=password]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cv-status{margin:0;font-weight:500;min-height:1.2em}
+.cv-status.ok{color:var(--green)}.cv-status.warn{color:#8a5a00}.cv-status.bad{color:var(--red)}
+.cv-verdict{padding:12px 16px;border-radius:10px;font-weight:700;margin:0}
+.cv-verdict.ok{background:var(--green-wash);color:var(--green)}.cv-verdict.warn{background:var(--sun-wash)}.cv-verdict.bad{background:var(--red-wash);color:var(--red)}
+.cv-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.cv-summary div{background:var(--canvas);border-radius:10px;padding:10px 12px}
+.cv-summary dt{font-size:.82rem;color:var(--mute)}.cv-summary dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}
+.cv-checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cv-check{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cv-check p{margin:4px 0 0;font-size:.93rem;color:var(--ink-2)}
+.cv-badge{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--canvas)}
+.cv-check.pass .cv-badge{background:var(--green);color:#fff}.cv-check.fail .cv-badge{background:var(--red);color:#fff}.cv-check.warn .cv-badge{background:var(--sun)}
+.cv-word{font-size:.85rem;color:var(--mute)}
+.cv-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cv-actions .btn{padding:10px 16px}
+.cv-table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+.cv-table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+.cv-table th{position:sticky;top:0;background:var(--ink);color:#fff;text-align:left;padding:8px;font-weight:700;white-space:nowrap}
+.cv-table td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+.cv-table td.num,.cv-table th.num{text-align:right;white-space:nowrap}
+.cv-table td.muted{color:var(--mute);white-space:nowrap}
+.cv-table td[contenteditable]:focus{outline:2px solid var(--cobalt);background:#fff}
+.cv-table tr.bad td{background:var(--red-wash)}.cv-table tr.look td{background:#fffbe8}
+.cv-table td.flags{font-size:.82rem;color:var(--ink-2);min-width:180px}
+.cv-del{border:0;background:none;font-size:1.2rem;cursor:pointer;color:var(--mute);padding:0 4px}
+.cv-del:hover{color:var(--red)}
+.cv-bal{display:flex;flex-wrap:wrap;gap:10px;align-items:end;font-size:.95rem}
+.cv-bal label{display:grid;gap:4px}
+.cv-bal input{width:9.5em}
+#cv-result:not([hidden]){display:grid;gap:16px}
+.wl-grid{display:grid;gap:28px;grid-template-columns:1fr}@media(min-width:860px){.wl-grid{grid-template-columns:1.1fr .9fr;align-items:start}}.form h3{margin:0}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DataTrends.tech private bank statement converter","url":"https://datatrends.tech/statement-converter.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"A recent version of Chrome, Edge, Firefox or Safari","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Converts typed PDF bank and credit card statements to Excel or CSV inside the browser, without uploading the file, and runs six accuracy checks including the balance check.","publisher":{"@type":"Organization","name":"DataTrends.tech","url":"https://datatrends.tech/"}}</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -26,49 +73,105 @@
 </nav></div>
 <div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>
 <main id="main">
-<section class="page-head"><div class="wrap"><p class="small">Not built yet. We are asking before we build.</p><h1>Planned: a bank statement converter that would never upload the statement</h1><p class="lede">PDF bank statement in, Excel or CSV out, all inside your own browser. Your client's statement would never leave your computer. One price, no subscription.</p></div></section>
+<section class="page-head"><div class="wrap"><p class="small">Free tool · No sign-up · Nothing uploaded</p><h1>Bank statement PDF to Excel, without uploading the statement</h1><p class="lede">Drop a PDF bank or credit card statement here. It is read inside your own browser, checked six ways, and turned into an Excel or CSV file. Your client's statement never leaves your computer.</p></div></section>
+
 <section class="band-tight" style="padding-top:0"><div class="wrap">
+<div class="cv" id="cv">
+<noscript><p class="cv-status bad">This converter needs JavaScript switched on. It runs only in your browser.</p></noscript>
+<label class="cv-drop" id="cv-drop"><b>Choose a PDF statement, or drop it here</b><span class="small">Typed PDFs downloaded from online banking work best. Scanned statements are not supported yet.</span><input type="file" id="cv-file" accept="application/pdf,.pdf"></label>
+<p class="cv-private"><span aria-hidden="true">🔒</span><span><b>The file stays on this computer.</b> This page has no upload code, and its security settings stop it sending your file anywhere. To see for yourself: once this page has loaded, switch off your internet and convert a statement. It still works.</span></p>
+<div id="cv-pw-box" hidden><form id="cv-pw-form" class="cv-bal"><label>PDF password<input type="password" id="cv-pw" autocomplete="off"></label><button class="btn" type="submit">Open</button></form></div>
+<p class="cv-status" id="cv-status" role="status" aria-live="polite"></p>
+<details class="cv-settings"><summary>Settings (only if the result looks wrong)</summary>
+<div class="row">
+<label>Dates are written as<select id="cv-date"><option value="auto">Work it out (default)</option><option value="DMY">Day first: 04/11/2026 = 4 November</option><option value="MDY">Month first: 11/04/2026 = 4 November</option></select></label>
+<label>Numbers are written as<select id="cv-dec"><option value="auto">Work it out (default)</option><option value=".">1,234.56</option><option value=",">1.234,56</option></select></label>
+<label>Statement type<select id="cv-kind"><option value="auto">Work it out (default)</option><option value="bank">Bank account</option><option value="card">Credit card</option></select></label>
+</div></details>
+
+<div id="cv-result" hidden>
+<p class="cv-verdict" id="cv-verdict"></p>
+<dl class="cv-summary" id="cv-summary"></dl>
+<p class="small" id="cv-read-as" style="margin:0"></p>
+<ul class="small" id="cv-warnings" hidden style="margin:0"></ul>
+<div class="cv-actions">
+<button class="btn btn-primary" type="button" id="cv-xlsx">Download Excel (.xlsx)</button>
+<button class="btn" type="button" id="cv-csv">Download CSV</button>
+<button class="btn" type="button" id="cv-copy">Copy for Google Sheets</button>
+</div>
+<h2 style="margin:6px 0 0;font-size:1.3rem">The six checks</h2>
+<ul class="cv-checks" id="cv-checks"></ul>
+<form class="cv-bal" id="cv-balances"><label>Opening balance<input type="text" id="cv-open" inputmode="decimal"></label><label>Closing balance<input type="text" id="cv-close" inputmode="decimal"></label><button class="btn" type="submit">Re-run the checks</button><span class="small">Wrong or missing? Type the balances from the statement.</span></form>
+<h2 style="margin:6px 0 0;font-size:1.3rem">Transactions</h2>
+<p class="small" style="margin:0">Red rows failed a check. Yellow rows are worth a look. Click any date, description or amount to fix it; the checks run again by themselves.</p>
+<div class="cv-table-wrap"><table class="cv-table"><thead><tr><th class="num">#</th><th>Date</th><th>As printed</th><th>Description</th><th class="num">Money out</th><th class="num">Money in</th><th class="num">Balance</th><th class="num">Page</th><th>Notes</th><th><span class="small" style="color:#fff">Delete</span></th></tr></thead><tbody id="cv-rows"></tbody></table></div>
+<details id="cv-skipped-wrap"><summary><b><span id="cv-skipped-n"></span> lines were not used as transactions</b> (check 5: make sure none of them is one)</summary><ul class="small" id="cv-skipped"></ul></details>
+<div class="cv-actions"><button class="btn" type="button" id="cv-swap">Swap money in and money out</button><button class="btn" type="button" id="cv-reset">Convert another statement</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band-tight"><div class="wrap">
 <div class="wl-grid">
+<div class="prose">
+<h2 style="margin-top:0">How it works</h2>
+<p>Most online statement converters ask you to upload the PDF to their server and send back a spreadsheet. For a bookkeeper, that puts a client's full bank history on a stranger's computer.</p>
+<p>This one runs inside the browser. The page loads once; after that, reading the PDF, finding the transactions, the checks and building the Excel file all happen on your machine, using the open-source <a href="https://github.com/mozilla/pdf.js">pdf.js</a> library from Mozilla. There is no account and no server copy, so there is nothing for us to lose or leak.</p>
+<h2>The six checks</h2>
+<p>Every file gets the checks from <a href="guides/check-ai-bank-statement-conversion.html">our guide to checking a statement conversion</a>:</p>
+<ol>
+<li><b>Balance check:</b> opening + money in − money out = closing.</li>
+<li><b>Running balance:</b> each printed balance follows from the row before. The first row that does not is where an error starts.</li>
+<li><b>Dates:</b> every date sits inside the statement period, in order.</li>
+<li><b>Possible duplicates:</b> rows with the same date and amount are flagged to look at, never deleted.</li>
+<li><b>Rows per page:</b> how many rows came from each page, plus any line with an amount that was not used.</li>
+<li><b>Rows the checks cannot see:</b> unclear rows are marked, and five random rows are picked for you to compare with the PDF.</li>
+</ol>
+<p>The Excel file starts with the same five columns as the guide (date, description, money out, money in, balance), so its formulas work on it, then adds the date as printed, the page number and notes. A second sheet holds the check results.</p>
+<h2>What it does not do</h2>
+<ul>
+<li><b>Scanned or photographed statements.</b> It reads typed PDFs, the kind you download from online banking. A scan has no text inside it to read.</li>
+<li><b>Every bank layout.</b> Banks lay out statements in many ways. When a layout is new to it, the checks will usually show it: the balance check fails or rows are marked. Never use a table whose balance check failed without fixing it.</li>
+<li><b>Accounting.</b> It copies what the statement says. It does not categorise transactions, and nothing here is accounting or tax advice.</li>
+</ul>
+<h2>Layouts we have tested</h2>
+<p>We test on made-up statements, never real client documents, built to copy common layouts. Each one below converted with every row, date and amount correct, and the checks caught a deleted row and a swapped amount we planted on purpose.</p>
+<div class="scroll-x"><table class="data"><thead><tr><th>Layout</th><th>What makes it tricky</th></tr></thead><tbody>
+<tr><td>US checking account</td><td>Month-first dates with no year, one signed amount column, two pages</td></tr>
+<tr><td>UK current account</td><td>Date printed once per day, balance only at the end of the day, two-line details, balance brought and carried forward</td></tr>
+<tr><td>Australian account</td><td>Balances with CR and DR, an overdrawn spell</td></tr>
+<tr><td>Indian savings account</td><td>Lakh digit grouping (3,06,387.93), reference and value-date columns, summary at the end</td></tr>
+<tr><td>German Girokonto</td><td>German headings, 1.234,56 number format, dates like 03.11.</td></tr>
+<tr><td>Canadian account</td><td>Newest transactions first</td></tr>
+<tr><td>Irish account</td><td>Statement runs across New Year, no period printed</td></tr>
+<tr><td>South African account</td><td>Amounts with no sign, so money in or out is worked out from the balance</td></tr>
+<tr><td>US credit card</td><td>Two dates per row, payments shown as negative, previous and new balance</td></tr>
+</tbody></table></div>
+<p>A second, independent test set of 18 statements, printed from web pages, covers French and Japanese yen statements, UK overdrafts marked OD, a three-page statement with 95 rows, a year-end statement with no year printed, and descriptions spread over several lines. All 18 convert correctly too.</p>
+<p>If your bank's statement does not convert, tell us which bank (no statement needed) in the form on this page, and we will add a test for that layout.</p>
+<h2>Who made it</h2>
+<p>DataTrends.tech is led by Kanthi Kiran Sirra, PhD in AI. We test AI tools for accuracy and write <a href="guides/">practical guides</a> for small firms. We are not accountants.</p>
+</div>
 <div class="wl-forms" style="display:grid;gap:22px">
 <form class="form" name="converter-waitlist" method="POST" action="/statement-converter-thanks.html" aria-labelledby="wl-h" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="converter-waitlist">
 <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
-<h3 id="wl-h">Join the waitlist</h3>
+<h3 id="wl-h">Get an email when it improves</h3>
 <label>Work email<input type="email" name="email" required autocomplete="email"></label>
 <label>Which banks' statements do you convert most? (optional)<input name="banks" placeholder="For example: Chase, HSBC UK"></label>
 <label>Roughly how many statements a month? (optional)
 <select name="volume"><option value="">Choose one</option><option>Fewer than 10</option><option>10 to 50</option><option>More than 50</option></select></label>
-<button class="btn btn-primary" type="submit">Join the waitlist</button>
-<p class="small">One email when it is ready, or to say we are not building it. Nothing else. See our <a href="privacy.html">privacy notice</a>.</p>
+<button class="btn btn-primary" type="submit">Keep me posted</button>
+<p class="small">We email when it learns scanned statements or new bank layouts. Nothing else. See our <a href="privacy.html">privacy notice</a>.</p>
 </form>
 <form class="form" name="converter-price-interest" method="POST" action="/statement-converter-noted.html" aria-labelledby="pr-h" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="converter-price-interest">
 <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
 <input type="hidden" name="price" value="USD 49 once">
-<h3 id="pr-h">Would you pay US$49 once for this?</h3>
-<p class="small" style="margin:0">This button only tells us you are interested at that price. No payment is taken, no details are asked for, and you are not ordering anything.</p>
+<h3 id="pr-h">Would you pay US$49 once for a Pro version?</h3>
+<p class="small" style="margin:0">Pro would convert many statements at once into one workbook, read scanned statements, and remember fixes for your clients' banks. The free version stays free. This button only tells us you are interested at that price. No payment is taken, no details are asked for, and you are not ordering anything.</p>
 <button class="btn" type="submit">I am interested at US$49</button>
 </form>
-</div>
-<div class="prose">
-<h2 style="margin-top:0">Why we might build it</h2>
-<p>Many online statement converters work the same way: you upload the PDF to their server, and they send back a spreadsheet. For a bookkeeper, that means a client's full bank history sits on a stranger's computer. Some firms' client agreements or policies may restrict that.</p>
-<p>A converter can run inside the browser instead. The page would load once, and after that the reading would happen on your own machine. Once it has loaded, you could switch off the internet and it would still work.</p>
-<h2>What it would do</h2>
-<ul>
-<li><b>Read PDF bank statements into Excel or CSV</b>, with date, description, money in, money out and balance in separate columns.</li>
-<li><b>Upload nothing.</b> No account, no server copy, nothing for us to lose or leak.</li>
-<li><b>Check itself.</b> Every file gets the balance check and the row checks from <a href="guides/check-ai-bank-statement-conversion.html">our six-check guide</a>, and any row it is unsure about is marked for you to look at.</li>
-<li><b>One price.</b> Pay once and convert as many pages as you like. No monthly page credits.</li>
-</ul>
-<h2>What we do not know yet</h2>
-<ul>
-<li>Typed PDF statements downloaded from online banking are the easy case. Scanned or photographed statements are much harder to read correctly inside a browser. We would start with typed PDFs and say so plainly.</li>
-<li>Every bank lays out its statement differently. We would publish the list of bank layouts we have tested, with the results.</li>
-<li>Whether enough firms want this. That is what this page is for. If fewer than 100 people have joined by early February 2027, we will most likely not build it, and we will tell everyone on the list.</li>
-</ul>
-<h2>Who is asking</h2>
-<p>DataTrends.tech is led by Kanthi Kiran Sirra, PhD in AI. We test AI tools for accuracy and write <a href="guides/">practical guides</a> for small firms. We are not accountants, and nothing here is accounting or tax advice.</p>
 </div>
 </div>
 </div></section>
@@ -81,5 +184,6 @@
 </div>
 <div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
 </div></footer>
+<script type="module" src="converter/app.js"></script>
 </body>
 </html>

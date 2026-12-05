@@ -1,0 +1,188 @@
+{
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "desc": "Blue Heron Cafe Ref 17149.26",
+   "out": 2201.39,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-01",
+   "desc": "Corvid Taxi",
+   "out": 1102.97,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "Northwind Grocers",
+   "out": 468.02,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "Northwind Grocers Ref 57926.14",
+   "out": 444.85,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "Orchard Lane Rent Ref 56314.99",
+   "out": 550.69,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "Tarn Electric Utility",
+   "out": 1373.91,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 1168.47,
+   "bal": null
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "Corvid Taxi",
+   "out": 338.13,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "Ashby Dental Ref 94080.56",
+   "out": 2401.79,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "Refund Halden Hardware Ref 79329.95",
+   "out": null,
+   "in": 1989.4,
+   "bal": null
+  },
+  {
+   "date": "2026-10-04",
+   "desc": "Interest paid Ref 57525.15",
+   "out": null,
+   "in": 1738.43,
+   "bal": null
+  },
+  {
+   "date": "2026-10-04",
+   "desc": "Zephyr Streaming",
+   "out": 1100.26,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "Pelham Fuel Stop",
+   "out": 1605.94,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "Birch Street Bakery Ref 79601.79",
+   "out": 1111.43,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "Northwind Grocers Ref 15788.99",
+   "out": 535.03,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "Lumen Broadband",
+   "out": 314.22,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-06",
+   "desc": "Quill & Co Books Ref 56444.35",
+   "out": 1514.74,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-07",
+   "desc": "Fenwick Insurance",
+   "out": 444.54,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-08",
+   "desc": "Transfer from savings Ref 76084.95",
+   "out": null,
+   "in": 1389.21,
+   "bal": null
+  },
+  {
+   "date": "2026-10-08",
+   "desc": "Marlow Pharmacy",
+   "out": 1879.77,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-09",
+   "desc": "Marlow Pharmacy",
+   "out": 831.75,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-10",
+   "desc": "Birch Street Bakery",
+   "out": 2050.98,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-11",
+   "desc": "Ashby Dental",
+   "out": 331.92,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-10-12",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 812.65,
+   "bal": null
+  },
+  {
+   "date": "2026-10-13",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 2478.79,
+   "bal": null
+  },
+  {
+   "date": "2026-10-14",
+   "desc": "Ashby Dental",
+   "out": 2101.08,
+   "in": null,
+   "bal": null
+  }
+ ],
+ "opening": 41543.2,
+ "closing": 28416.74
+}

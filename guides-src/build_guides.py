@@ -62,9 +62,10 @@ def cta(kind, slug):
                 f'22 pages, PDF, US$47.</p>'
                 f'<p class="btn-row"><a class="btn btn-primary" href="{PLAYBOOK}?{u}">See the Playbook</a></p></aside>')
     if kind == 'converter':
-        return ('<aside class="callout guide-cta"><p><b>Would you use a converter that never uploads the statement?</b> We are deciding whether to build one that runs '
-                'inside your browser, so client statements stay on your computer. One price, no subscription. It is not built yet.</p>'
-                '<p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Join the waitlist</a></p></aside>')
+        return ('<aside class="callout guide-cta"><p><b>Free: convert a PDF statement to Excel without uploading it.</b> Our converter runs '
+                'inside your browser, so the statement stays on your computer, and it runs the balance check and five more checks for you. '
+                'Typed PDFs only; no sign-up.</p>'
+                '<p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Open the free converter</a></p></aside>')
     raise ValueError(kind)
 
 AUTHOR = {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD",

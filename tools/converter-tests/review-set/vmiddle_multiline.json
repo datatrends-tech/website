@@ -1,0 +1,146 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 381.81,
+   "bal": 40381.81
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "Ashby Dental",
+   "out": 868.55,
+   "in": null,
+   "bal": 39513.26
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "Northwind Grocers Ref 37079.13",
+   "out": 467.28,
+   "in": null,
+   "bal": 39045.98
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "Ashby Dental Ref 37661.62",
+   "out": 985.02,
+   "in": null,
+   "bal": 38060.96
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "Marlow Pharmacy",
+   "out": 1930.87,
+   "in": null,
+   "bal": 36130.09
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "Quill & Co Books",
+   "out": 35.87,
+   "in": null,
+   "bal": 36094.22
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 811.14,
+   "bal": 36905.36
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Blue Heron Cafe Ref 41238.65",
+   "out": 970.05,
+   "in": null,
+   "bal": 35935.31
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Orchard Lane Rent",
+   "out": 808.76,
+   "in": null,
+   "bal": 35126.55
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Orchard Lane Rent Ref 50657.66",
+   "out": 1503.32,
+   "in": null,
+   "bal": 33623.23
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Marlow Pharmacy",
+   "out": 1737.43,
+   "in": null,
+   "bal": 31885.8
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 1171.32,
+   "bal": 33057.12
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 257,
+   "bal": 33314.12
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Quill & Co Books",
+   "out": 868.61,
+   "in": null,
+   "bal": 32445.51
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Client payment INV Ref 81697.16",
+   "out": null,
+   "in": 1661.73,
+   "bal": 34107.24
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Northwind Grocers",
+   "out": 1259.6,
+   "in": null,
+   "bal": 32847.64
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Ashby Dental",
+   "out": 672.87,
+   "in": null,
+   "bal": 32174.77
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Birch Street Bakery",
+   "out": 2312.61,
+   "in": null,
+   "bal": 29862.16
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 2494.13,
+   "bal": 32356.29
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Orchard Lane Rent",
+   "out": 1171.41,
+   "in": null,
+   "bal": 31184.88
+  }
+ ],
+ "opening": 40000,
+ "closing": 31184.88
+}

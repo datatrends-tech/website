@@ -1,0 +1,160 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-02",
+   "desc": "Halden Hardware",
+   "out": 696.61,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "Halden Hardware",
+   "out": 1861.09,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "Birch Street Bakery",
+   "out": 2387.64,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 1640.3,
+   "bal": null
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "Interest paid",
+   "out": null,
+   "in": 1098.98,
+   "bal": null
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "Client payment INV",
+   "out": null,
+   "in": 2310.83,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 816.02,
+   "bal": null
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Fenwick Insurance",
+   "out": 1734.13,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Corvid Taxi",
+   "out": 1314.97,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Lumen Broadband Ref 52376.58",
+   "out": 2319.32,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 8.09,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Zephyr Streaming Ref 19945.40",
+   "out": 2284.96,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "Ashby Dental",
+   "out": 2462.55,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Tarn Electric Utility",
+   "out": 1328.89,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Transfer from savings",
+   "out": null,
+   "in": 1593.5,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Quill & Co Books",
+   "out": 2000.41,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Pelham Fuel Stop",
+   "out": 163.78,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-11",
+   "desc": "Salary Eastgate Ltd",
+   "out": null,
+   "in": 1044.77,
+   "bal": null
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Birch Street Bakery",
+   "out": 119.43,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Refund Halden Hardware",
+   "out": null,
+   "in": 2263.98,
+   "bal": null
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Pelham Fuel Stop Ref 59739.67",
+   "out": 2013.32,
+   "in": null,
+   "bal": null
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Halden Hardware",
+   "out": 1272.46,
+   "in": null,
+   "bal": null
+  }
+ ],
+ "opening": 51000,
+ "closing": 39816.91
+}
