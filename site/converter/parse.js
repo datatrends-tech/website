@@ -256,6 +256,8 @@ function findHeader(lines) {
 const RE_OPEN = /(opening|starting|beginning|previous|start|prior|old)\s+balance|ancien\s+solde|solde\s+au\s+d[ée]but|(?<!closing\s|ending\s)balance\s+as\s+(on|of|at)\b|balance\s+(brought\s+forward|b\/?fwd|b\/f|forward|at\s+start|from\s+(last|previous)\s+statement)|brought\s+forward|\bb\/f\b|alter\s+kontostand|anfangssaldo|saldo\s+(anterior|inicial|vortrag)|solde\s+(pr[ée]c[ée]dent|initial|d[ée]but)/i;
 const RE_CLOSE = /(closing|ending|end|new|final|statement)\s+bal(ance)?\b|balance\s+(carried\s+forward|c\/?fwd|c\/f|at\s+end)|carried\s+forward|\bc\/f\b|neuer\s+kontostand|endsaldo|saldo\s+(final|actual)|nouveau\s+solde|solde\s+(final|fin)/i;
 const RE_ACCOUNT_INFO = /account\s*(no\b|number|holder|type)|\bifsc\b|\bmicr\b|\bbranch\s*(code|name|e-?mail|address)|e-?mail\s*id|interest\s+rate|\bckyc|customer\s*(id|no)|\bcif\b|nominee|currency\s*:/i;
+// Account summary boxes print labelled amounts that are never transactions (SBI: Clear Balance, MOD Bal, Drawing Power...).
+const RE_SUMMARY_LINE = /clear(ed)?\s+balance|uncleared|\bmod\s+bal|^\+?\s*limit\s*:|(avg|average)\.?\s+balance|drawing\s+power|available\s+balance|\b(hold|lien)\s+amount|sanction(ed)?\s+limit/i;
 const RE_IGNORE_BAL = /available\s+balance|average|minimum|interest|limit|overdraft/i;
 const RE_STOP = /^(page\s+\d+(\s+of\s+\d+)?|seite\s+\d+|continued( on next page)?|total(s)?\b|sub-?total)/i;
 const RE_CARD = /credit\s+limit|minimum\s+(payment|amount)(\s+due)?|payment\s+due\s+date|available\s+credit|card\s*member|cardholder|new\s+balance|purchases|cash\s+advances/gi;
@@ -810,7 +812,7 @@ export function runChecks(res) {
   }
 
   // 5. rows per page and lines not used
-  const skippedMoney = res.skipped.filter((s) => /\d[.,]\d{2}\b/.test(s.text));
+  const skippedMoney = res.skipped.filter((s) => /\d[.,]\d{2}\b/.test(s.text) && !(RE_SUMMARY_LINE.test(s.text) && !parseDateAt(s.text.trim())));
   checks.push({ id: 5, name: 'Rows per page', status: skippedMoney.length ? 'warn' : 'info',
     detail: 'Rows read per page: ' + res.perPage.map((p) => 'page ' + p.page + ': ' + p.rows).join(', ') + '. Compare these with the PDF, especially at page breaks.' +
       (skippedMoney.length ? ' ' + skippedMoney.length + ' line(s) with an amount were not used as transactions (listed below the table). Make sure none of them is a transaction.' : ''),
