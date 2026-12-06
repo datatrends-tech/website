@@ -78,7 +78,8 @@ const RE_MONEY_CELL = new RegExp(
 
 // Parse a cell that holds only an amount. style is '.' or ',' (the decimal mark).
 export function parseMoney(text, style, allowInteger) {
-  const t = text.trim();
+  // Some banks print the side in brackets after a balance: "1,23,456.78(Cr)".
+  const t = text.trim().replace(/\s?\(\s?(CR|DR|Cr|Dr|cr|dr)\s?\)$/, ' $1');
   const m = RE_MONEY_CELL.exec(t);
   if (!m) return null;
   let intPart = m[4], dec = m[5] || '';
@@ -113,7 +114,7 @@ function moneyIn(text, style) {
   if (style === 'int') return moneyInt(text);
   const dm = style === '.' ? '\\.' : ',';
   const gs = style === '.' ? '[, \\u00a0\\u202f\'’]' : '[. \\u00a0\\u202f\'’]';
-  const re = new RegExp('(?:' + CUR + '\\s?)?[-−(]?\\s?(?:' + CUR + '\\s?)?(?:\\d{1,2}(?:,\\d{2})+,\\d{3}|\\d{1,3}(?:' + gs + '\\d{3})*)' + dm + '\\d{2}\\)?(?:\\s?(?:CR|DR|Cr|Dr|OD|D\\b|-))?', 'g');
+  const re = new RegExp('(?:' + CUR + '\\s?)?[-−(]?\\s?(?:' + CUR + '\\s?)?(?:\\d{1,2}(?:,\\d{2})+,\\d{3}|\\d{1,3}(?:' + gs + '\\d{3})*)' + dm + '\\d{2}\\)?(?:\\s?(?:\\((?:CR|DR|Cr|Dr)\\)|CR|DR|Cr|Dr|OD|D\\b|-))?', 'g');
   const out = [];
   let m;
   while ((m = re.exec(text))) {
@@ -137,7 +138,7 @@ function moneyInt(text) {
 
 export function detectDecimalStyle(pages) {
   let dot = 0, comma = 0;
-  const sfx = '(?:\\s?(?:CR|DR|Cr|Dr|OD|D|-|\\)))?(?:\\s?(?:€|EUR|£|\\$|kr|zł|CHF|Fr\\.?))?$';
+  const sfx = '(?:\\s?(?:\\((?:CR|DR|Cr|Dr)\\)|CR|DR|Cr|Dr|OD|D|-|\\)))?(?:\\s?(?:€|EUR|£|\\$|kr|zł|CHF|Fr\\.?))?$';
   const reDot = new RegExp('\\d\\.\\d{2}' + sfx), reComma = new RegExp('\\d,\\d{2}' + sfx);
   for (const p of pages) for (const it of p.items) {
     const s = it.str.trim();
@@ -254,6 +255,7 @@ function findHeader(lines) {
 // ---------- markers ----------
 const RE_OPEN = /(opening|starting|beginning|previous|start|prior|old)\s+balance|ancien\s+solde|solde\s+au\s+d[ée]but|(?<!closing\s|ending\s)balance\s+as\s+(on|of|at)\b|balance\s+(brought\s+forward|b\/?fwd|b\/f|forward|at\s+start|from\s+(last|previous)\s+statement)|brought\s+forward|\bb\/f\b|alter\s+kontostand|anfangssaldo|saldo\s+(anterior|inicial|vortrag)|solde\s+(pr[ée]c[ée]dent|initial|d[ée]but)/i;
 const RE_CLOSE = /(closing|ending|end|new|final|statement)\s+bal(ance)?\b|balance\s+(carried\s+forward|c\/?fwd|c\/f|at\s+end)|carried\s+forward|\bc\/f\b|neuer\s+kontostand|endsaldo|saldo\s+(final|actual)|nouveau\s+solde|solde\s+(final|fin)/i;
+const RE_ACCOUNT_INFO = /account\s*(no\b|number|holder|type)|\bifsc\b|\bmicr\b|\bbranch\s*(code|name|e-?mail|address)|e-?mail\s*id|interest\s+rate|\bckyc|customer\s*(id|no)|\bcif\b|nominee|currency\s*:/i;
 const RE_IGNORE_BAL = /available\s+balance|average|minimum|interest|limit|overdraft/i;
 const RE_STOP = /^(page\s+\d+(\s+of\s+\d+)?|seite\s+\d+|continued( on next page)?|total(s)?\b|sub-?total)/i;
 const RE_CARD = /credit\s+limit|minimum\s+(payment|amount)(\s+due)?|payment\s+due\s+date|available\s+credit|card\s*member|cardholder|new\s+balance|purchases|cash\s+advances/gi;
@@ -416,7 +418,7 @@ export function parseStatement(pages, opts = {}) {
       if (RE_STOP.test(line.text)) { cur = null; continue; }
 
       // split the line into date / text / amounts
-      let dateTok = null, descParts = [], amounts = [];
+      let dateTok = null, descParts = [], amounts = [], refParts = [];
       const cellsLeft = [...line.cells];
       // a serial-number column ("S No.") before the date: drop the number
       if (cellsLeft.length > 2 && /^\d{1,4}\.?$/.test(cellsLeft[0].text.trim()) && parseDateAt(cellsLeft[1].text)) cellsLeft.shift();
@@ -436,6 +438,10 @@ export function parseStatement(pages, opts = {}) {
             if (rest2) cellsLeft.unshift({ ...c0, text: rest2, x0: c0.x0 + 1 });
           }
         }
+        // a value date printed in its own cell right after the transaction date is not description
+        const n0 = cellsLeft[0];
+        const dv = d && n0 && cellsLeft.length > 1 && parseDateAt(n0.text.trim());
+        if (dv && dv.len === n0.text.trim().length) cellsLeft.shift();
       }
       for (const c of cellsLeft) {
         let col = null;
@@ -450,8 +456,29 @@ export function parseStatement(pages, opts = {}) {
         const isMoneyCol = col && ['debit', 'credit', 'amount', 'balance'].includes(col.kind);
         const p = parseMoney(c.text, style, !!isMoneyCol);
         if (p && (isMoneyCol || !cols)) { amounts.push({ ...p, col: col ? col.kind : null, x1: c.x1 }); continue; }
+        // Two amounts printed so close they read as one cell ("2,44,500.98 12,35,407.99(Cr)"):
+        // split them, the first goes to the column nearest its left edge, the last to this one.
+        if (!p && isMoneyCol) {
+          const parts = c.text.trim().split(/\s+/);
+          const ps = parts.length === 2 ? parts.map((t) => parseMoney(t, style, false)) : [];
+          if (ps.length === 2 && ps[0] && ps[1]) {
+            const w = (c.x1 - c.x0) * parts[0].length / c.text.trim().length;
+            let first = null;
+            for (const h of cols) {
+              const dist = Math.abs(c.x0 + w - h.x1);
+              if (h !== col && ['debit', 'credit', 'amount', 'balance'].includes(h.kind) && (!first || dist < first.dist)) first = { h, dist };
+            }
+            if (first) {
+              amounts.push({ ...ps[0], col: first.h.kind, x1: c.x0 + w });
+              amounts.push({ ...ps[1], col: col.kind, x1: c.x1 });
+              continue;
+            }
+          }
+        }
         if (col && col.kind === 'date2' && parseDateAt(c.text)) continue;
         if (col && col.kind === 'date' && parseDateAt(c.text)) continue;
+        // a reference number goes after the description, so a wrapped narration stays in one piece
+        if (col && col.kind === 'ref' && dateTok) { refParts.push(c.text); continue; }
         descParts.push(c.text);
       }
       const desc = descParts.join(' ').trim();
@@ -466,7 +493,19 @@ export function parseStatement(pages, opts = {}) {
         const nxRow = nx && (parseDateAt(nx.cells[0].text) || nx.cells.some((c) => parseMoney(c.text, style, false)));
         const toNext = nx ? line.y - nx.y : Infinity, toPrev = lastLineY === null ? Infinity : lastLineY - line.y;
         const curDone = !cur || cur.out !== null || cur.in !== null || cur.amt;
-        if (desc && xOk && nxRow && curDone && toNext < line.h * 2.6 && toNext < toPrev - 0.5) { prefix = (prefix + ' ' + desc).trim(); continue; }
+        // Without headings, only take a line above a row when it starts where that row's description starts.
+        let alignOk = true;
+        if (!cols && nx) {
+          const nc = nx.cells.filter((c) => !parseDateAt(c.text.trim()) && !parseMoney(c.text, style, false));
+          alignOk = !!nc.length && Math.abs(nc[0].x0 - line.cells[0].x0) < 8;
+        }
+        if (desc && xOk && alignOk && nxRow && curDone && toNext < line.h * 2.6 && toNext < toPrev - 0.5) {
+          // Account details above the table (account number, IFSC, branch...) are never part of a transaction.
+          if (RE_ACCOUNT_INFO.test(desc)) { prefix = ''; continue; }
+          // Before the first row, with no column headings found, keep only the line right above it.
+          prefix = (!cols && !rows.length) ? desc : (prefix + ' ' + desc).trim();
+          continue;
+        }
         if (cur && near && xOk && desc) { cur.desc = joinDesc(cur.desc, desc); lastLineY = line.y; }
         else if (desc && cur && near && !cols) { cur.desc = joinDesc(cur.desc, desc); lastLineY = line.y; }
         continue;
@@ -508,7 +547,7 @@ export function parseStatement(pages, opts = {}) {
         dateTok: dateTok || prevDate,
         dateRaw: dateTok ? dateTok.raw : '',
         dateCarried: !dateTok,
-        desc: (prefix + ' ' + desc).trim(), out, in: inn, amt, bal,
+        desc: (prefix + ' ' + desc).trim(), ref: refParts.join(' '), out, in: inn, amt, bal,
         flags: [],
       };
       rows.push(cur);
@@ -527,6 +566,8 @@ export function parseStatement(pages, opts = {}) {
       const pp = perPage.find((p) => p.page === r.page); if (pp) pp.rows--;
       continue;
     }
+    if (r.ref) r.desc = (r.desc + ' ' + r.ref).trim();
+    delete r.ref;
     kept.push(r);
   }
 
@@ -714,6 +755,7 @@ export function runChecks(res) {
 
   // 2. running balance
   const withBal = rows.filter((r) => r.bal !== null).length;
+  let everyBalanceFollows = false;
   if (withBal) {
     let prev = res.opening, bad = [];
     for (const r of chrono) {
@@ -723,6 +765,7 @@ export function runChecks(res) {
         prev = r.bal;
       } else prev = run;
     }
+    everyBalanceFollows = !bad.length && withBal === rows.length && res.opening !== null;
     checks.push({ id: 2, name: 'Running balance on every row', status: bad.length ? 'fail' : 'pass',
       detail: bad.length ? bad.length + ' row(s) where the printed balance does not follow from the row before. The first one is where an error starts.' : 'All ' + withBal + ' printed balances follow from the rows before them.' + (reversed ? ' (This statement lists the newest transactions first; we checked it oldest first.)' : ''),
       rows: bad });
@@ -753,10 +796,18 @@ export function runChecks(res) {
     seen.set(k, (seen.get(k) || []).concat([r]));
   }
   const dups = [];
-  for (const g of seen.values()) if (g.length > 1) for (const r of g) { dups.push(r); r.flags.push('Possible duplicate (same date and amount)'); }
+  for (const g of seen.values()) if (g.length > 1) for (const r of g) dups.push(r);
+  if (dups.length && everyBalanceFollows) {
+    // A row read twice would break the running balance, so with every balance following on these are real repeats.
+    checks.push({ id: 4, name: 'Possible duplicates', status: 'info',
+      detail: dups.length + ' rows share a date and amount with another row, but each has its own printed balance that follows from the row before (check 2). So these are real repeats on the statement, not rows read twice.',
+      rows: [] });
+  } else {
+  for (const r of dups) r.flags.push('Possible duplicate (same date and amount)');
   checks.push({ id: 4, name: 'Possible duplicates', status: dups.length ? 'warn' : 'pass',
     detail: dups.length ? dups.length + ' rows share a date and amount with another row. Real repeats happen (two coffees in a day), so look, but never delete a row only because of this flag.' : 'No two rows share the same date and amount.',
     rows: dups });
+  }
 
   // 5. rows per page and lines not used
   const skippedMoney = res.skipped.filter((s) => /\d[.,]\d{2}\b/.test(s.text));

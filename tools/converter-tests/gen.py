@@ -400,6 +400,86 @@ def in_axis():
     d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
 
 
-for fn in [us_bank, uk_bank, au_bank, in_bank, de_bank, ca_bank, card_us, ie_bank, za_bank, scanned, in_sbi, in_icici, in_axis]:
+# 14. Kotak-style: serial number, balance printed as "1,23,456.78(Cr)", UPI narrations over 3 lines.
+def in_kotak():
+    d = Doc('in_kotak')
+    op = 713420.10
+    rows = txns(14, 30, dt.date(2026, 11, 1), 30, op, big=True, pin=IN_IN, pout=IN_OUT)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'EXAMPLE MAHINDRA-STYLE BANK', 13, True)
+    d.text(40, 782, 'Account Statement 01/11/2026 - 30/11/2026')
+    cols = [('#', 28, False), ('Date', 48, False), ('Description', 120, False), ('Chq/Ref No.', 300, False),
+            ('Withdrawal (Dr)', 440, True), ('Deposit (Cr)', 505, True), ('Balance', 575, True)]
+
+    def f(r):
+        i = rows.index(r)
+        ds = dt.date.fromisoformat(r['date']).strftime('%d-%m-%Y')
+        parts = r['desc'].split('/')
+        desc = [parts[0] + '/' + parts[1] + '/', parts[2] + '/', '/'.join(parts[3:])] if len(parts) > 3 else r['desc']
+        return [str(i + 1), ds, desc, 'UPI-' + str(633100 + i * 17), money(r['out'], indian=True) if r['out'] else '',
+                money(r['in'], indian=True) if r['in'] else '', money(r['bal'], indian=True) + '(Cr)']
+    d.text(40, 760, 'Opening Balance: ' + money(op, indian=True) + '(Cr)', 9)
+    table(d, rows, cols, 740, fmt_row=f, per_page=22, page_top=790)
+    d.text(40, 100, 'Closing Balance: ' + money(cl, indian=True) + '(Cr)', 9, True)
+    d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
+
+
+# 15. PNB/BoB-style: one Amount column with Dr/Cr after the number, rupee sign, header repeated on every page.
+def in_pnb():
+    d = Doc('in_pnb')
+    op = 412300.00
+    rows = txns(15, 34, dt.date(2026, 11, 1), 30, op, big=True, pin=IN_IN, pout=IN_OUT)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'EXAMPLE NATIONAL BANK', 13, True)
+    d.text(40, 782, 'Statement for the period 01/11/2026 to 30/11/2026')
+    cols = [('Txn Date', 28, False), ('Narration', 95, False), ('Amount', 440, True), ('Balance', 560, True)]
+
+    def f(r):
+        ds = dt.date.fromisoformat(r['date']).strftime('%d/%m/%Y')
+        amt = r['out'] if r['out'] else r['in']
+        return [ds, r['desc'][:30], 'Rs. ' + money(amt, indian=True) + (' Dr' if r['out'] else ' Cr'), money(r['bal'], indian=True) + ' Cr']
+    d.text(40, 762, 'Opening Balance : ' + money(op, indian=True) + ' Cr', 9)
+    table(d, rows, cols, 740, fmt_row=f, per_page=24, page_top=790)
+    d.text(40, 100, 'Closing Balance : ' + money(cl, indian=True) + ' Cr', 9, True)
+    d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
+
+
+
+# SBI e-statement style where the column headings are not text (drawn as a picture), with the account
+# details block right above the table and 3-line descriptions holding a second date and the branch.
+def in_sbi_nohdr():
+    d = Doc('in_sbi_nohdr')
+    op = 41250.75
+    rows = txns(31, 40, dt.date(2026, 6, 1), 60, op, big=False, pin=IN_IN, pout=IN_OUT)
+    cl = rows[-1]['bal']
+    d.text(40, 826, 'EXAMPLE STATE BANK', 13, True)
+    d.text(300, 812, 'Account Statement from 1 Jun 2026 to 31 Jul 2026')
+    y = 790
+    for s in ['Account Name : MR A EXAMPLE', 'Address : 1-2-3 EXAMPLE STREET, EXAMPLE CITY',
+              'Branch Email ID : branch.00001@example.in', 'Account Number : 00000000001',
+              'IFSC Code : EXAM0000001', 'Currency : INR', 'Interest Rate : 2.50 % p.a.', 'CKYCR Number : Not Available']:
+        d.text(40, y, s); y -= 13
+    d.text(40, 812, 'Balance as on 1 Jun 2026 : ' + money(op, indian=True)); y += 4
+    # headings drawn as a filled box with no text layer (as when the heading row is an image)
+    d.c.setFillGray(0.85); d.c.rect(25, y - 4, 555, 16, fill=1, stroke=0); d.c.setFillGray(0)
+    cols = [('', 28, False), ('', 88, False), ('', 148, False), ('', 330, False),
+            ('', 440, True), ('', 505, True), ('', 575, True)]
+
+    def f(r):
+        i = rows.index(r)
+        ds = dt.date.fromisoformat(r['date']).strftime('%d/%m/%Y')
+        kind = 'WDL TFR' if r['out'] else 'DEP TFR'
+        desc = [kind, r['desc'][:24], 'AT 00001 EXAMPLE BRANCH']
+        # the description is centred on the row: its first line sits above the dates and amounts
+        mid = lambda v: ['', v, ''] if v else ''
+        return [mid(ds), mid(ds), desc, mid('00001234' + str(50000 + i)),
+                mid(money(r['out'], indian=True)) if r['out'] else '',
+                mid(money(r['in'], indian=True)) if r['in'] else '', mid(money(r['bal'], indian=True))]
+    table(d, rows, cols, y + 12, fmt_row=f, per_page=14, page_top=790, row_h=16)
+    d.text(40, 100, 'Closing Balance as on 31 Jul 2026 : ' + money(cl, indian=True), 9, True)
+    d.save(truth(rows, op, cl, ['2026-06-01', '2026-07-31']))
+
+
+for fn in [us_bank, uk_bank, au_bank, in_bank, de_bank, ca_bank, card_us, ie_bank, za_bank, scanned, in_sbi, in_icici, in_axis, in_kotak, in_pnb, in_sbi_nohdr]:
     fn()
 print('made', len(os.listdir(OUT)) // 2, 'statements in', OUT)
