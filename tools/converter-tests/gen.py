@@ -459,6 +459,14 @@ def in_sbi_nohdr():
               'Branch Email ID : branch.00001@example.in', 'Account Number : 00000000001',
               'IFSC Code : EXAM0000001', 'Currency : INR', 'Interest Rate : 2.50 % p.a.', 'CKYCR Number : Not Available']:
         d.text(40, y, s); y -= 13
+    # SBI's account summary box on the right: labelled amounts that are not transactions
+    for lab, val, rest in [('Clear Balance :', '1,111.11CR', 'Branch Phone : 0000000000'),
+                           ('Uncleared Amount :', '0.00', 'CIF Number : 00000000000'), ('+MOD Bal :', '0.00', ''),
+                           ('Limit :', '0.00', ''), ('Monthly Avg Balance :', '0.00', 'Account Status : OPEN'),
+                           ('Drawing Power :', '0.00', 'MICR Code : 000000000')]:
+        d.text(40, y, lab); d.text(150, y, val)
+        if rest: d.text(330, y, rest)
+        y -= 13
     d.text(40, 812, 'Balance as on 1 Jun 2026 : ' + money(op, indian=True)); y += 4
     # headings drawn as a filled box with no text layer (as when the heading row is an image)
     d.c.setFillGray(0.85); d.c.rect(25, y - 4, 555, 16, fill=1, stroke=0); d.c.setFillGray(0)

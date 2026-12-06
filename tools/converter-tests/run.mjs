@@ -44,6 +44,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   if (truth.period && (!res.period || res.period.start !== truth.period[0] || res.period.end !== truth.period[1])) errs.push('period ' + JSON.stringify(res.period && [res.period.start, res.period.end]));
   if ((truth.kind || 'bank') !== res.kind) errs.push('kind ' + res.kind);
   const statuses = chk.checks.map((c) => c.id + ':' + c.status).join(' ');
+  // every line with an amount that is not a transaction should be recognised (summary boxes etc.)
+  if (!truth.skippedOk && chk.checks.some((c) => c.id === 5 && c.status === 'warn')) errs.push('check 5 warns: ' + res.skipped.map((s) => s.text).join(' | ').slice(0, 200));
   for (const c of chk.checks) if (c.status === 'fail') errs.push('check ' + c.id + ' failed: ' + c.detail);
   // mutation: drop one row in the middle, the checks must catch it
   const mut = { ...res, rows: res.rows.filter((_, i) => i !== Math.floor(res.rows.length / 2)).map((r) => ({ ...r, flags: [] })) };
