@@ -252,7 +252,7 @@ function findHeader(lines) {
 }
 
 // ---------- markers ----------
-const RE_OPEN = /(opening|starting|beginning|previous|start|prior|old)\s+balance|ancien\s+solde|solde\s+au\s+d[ée]but|balance\s+(brought\s+forward|b\/?fwd|b\/f|forward|at\s+start|from\s+(last|previous)\s+statement)|brought\s+forward|\bb\/f\b|alter\s+kontostand|anfangssaldo|saldo\s+(anterior|inicial|vortrag)|solde\s+(pr[ée]c[ée]dent|initial|d[ée]but)/i;
+const RE_OPEN = /(opening|starting|beginning|previous|start|prior|old)\s+balance|ancien\s+solde|solde\s+au\s+d[ée]but|(?<!closing\s|ending\s)balance\s+as\s+(on|of|at)\b|balance\s+(brought\s+forward|b\/?fwd|b\/f|forward|at\s+start|from\s+(last|previous)\s+statement)|brought\s+forward|\bb\/f\b|alter\s+kontostand|anfangssaldo|saldo\s+(anterior|inicial|vortrag)|solde\s+(pr[ée]c[ée]dent|initial|d[ée]but)/i;
 const RE_CLOSE = /(closing|ending|end|new|final|statement)\s+bal(ance)?\b|balance\s+(carried\s+forward|c\/?fwd|c\/f|at\s+end)|carried\s+forward|\bc\/f\b|neuer\s+kontostand|endsaldo|saldo\s+(final|actual)|nouveau\s+solde|solde\s+(final|fin)/i;
 const RE_IGNORE_BAL = /available\s+balance|average|minimum|interest|limit|overdraft/i;
 const RE_STOP = /^(page\s+\d+(\s+of\s+\d+)?|seite\s+\d+|continued( on next page)?|total(s)?\b|sub-?total)/i;
@@ -418,6 +418,8 @@ export function parseStatement(pages, opts = {}) {
       // split the line into date / text / amounts
       let dateTok = null, descParts = [], amounts = [];
       const cellsLeft = [...line.cells];
+      // a serial-number column ("S No.") before the date: drop the number
+      if (cellsLeft.length > 2 && /^\d{1,4}\.?$/.test(cellsLeft[0].text.trim()) && parseDateAt(cellsLeft[1].text)) cellsLeft.shift();
       const c0 = cellsLeft[0];
       const dateCol = cols && cols.find((c) => c.kind === 'date');
       const inDateCol = !dateCol || c0.x0 < dateCol.x1 + 25;
@@ -465,8 +467,8 @@ export function parseStatement(pages, opts = {}) {
         const toNext = nx ? line.y - nx.y : Infinity, toPrev = lastLineY === null ? Infinity : lastLineY - line.y;
         const curDone = !cur || cur.out !== null || cur.in !== null || cur.amt;
         if (desc && xOk && nxRow && curDone && toNext < line.h * 2.6 && toNext < toPrev - 0.5) { prefix = (prefix + ' ' + desc).trim(); continue; }
-        if (cur && near && xOk && desc) { cur.desc = (cur.desc + ' ' + desc).trim(); lastLineY = line.y; }
-        else if (desc && cur && near && !cols) { cur.desc = (cur.desc + ' ' + desc).trim(); lastLineY = line.y; }
+        if (cur && near && xOk && desc) { cur.desc = joinDesc(cur.desc, desc); lastLineY = line.y; }
+        else if (desc && cur && near && !cols) { cur.desc = joinDesc(cur.desc, desc); lastLineY = line.y; }
         continue;
       }
 
@@ -488,7 +490,7 @@ export function parseStatement(pages, opts = {}) {
       if (!dateTok && cur && cur.out === null && cur.in === null && cur.amt === null && (out !== null || inn !== null || amt)) {
         // amount printed on the last line of a multi-line description
         cur.out = out; cur.in = inn; cur.amt = amt; if (bal !== null) cur.bal = bal;
-        if (desc) cur.desc = (cur.desc + ' ' + desc).trim();
+        if (desc) cur.desc = joinDesc(cur.desc, desc);
         lastLineY = line.y;
         continue;
       }
@@ -626,6 +628,11 @@ export function parseStatement(pages, opts = {}) {
 }
 
 // For unsigned amount columns, work out in/out from the printed balances.
+// Wrapped narrations ("UPI/DR/" + "655301/SHOP") join without a space after a slash.
+function joinDesc(a, b) {
+  return (/\/$/.test(a) ? a + b : a + ' ' + b).trim();
+}
+
 function inferDirections(rows, opening, kind) {
   const sgn = kind === 'card' ? -1 : 1; // card: charges raise the balance
   const chrono = chronological(rows);

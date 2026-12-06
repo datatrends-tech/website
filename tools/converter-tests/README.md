@@ -2,7 +2,7 @@
 
 All statements here are made up. Never add a real statement to this public repo.
 
-    python3 gen.py /tmp/conv-out      # 10 reportlab statements (US, UK, AU, IN, DE, CA, IE, ZA, US card, scanned)
+    python3 gen.py /tmp/conv-out      # 13 reportlab statements (US, UK, AU, IN x4 incl. SBI/ICICI/Axis-style, DE, CA, IE, ZA, US card, scanned)
     node run.mjs /tmp/conv-out        # compare with the truth files, plus planted-error tests
     node run.mjs review-set           # 18 Chromium-printed statements from the independent review (review-gen.mjs)
 
