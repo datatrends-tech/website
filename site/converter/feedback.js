@@ -1,6 +1,6 @@
 // Layout report: lets a user tell us about a statement the converter got wrong, WITHOUT sending
 // the statement. Every word that is not a common banking term is masked to its shape
-// ("LAKSHMI" -> "Aaaa"), and every digit becomes 9. The page itself never sends the report:
+// ("SMITH" -> "Aaaa"), and every digit becomes 9. The page itself never sends the report:
 // the user copies it or opens it in their own email app, after reading exactly what it says.
 
 const KEEP = new Set(('balance bal clear cleared uncleared total totals opening closing brought carried forward cr dr ' +
