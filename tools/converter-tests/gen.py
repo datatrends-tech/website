@@ -13,16 +13,17 @@ PAYEES_OUT = ['TESCO STORES 2231', 'SHELL FUEL', 'AMAZON MARKETPLACE', 'NETFLIX.
 PAYEES_IN = ['SALARY ACME LTD', 'TRANSFER FROM J SMITH', 'CLIENT PAYMENT INV 1043', 'REFUND AMAZON', 'INTEREST PAID', 'DEPOSIT']
 
 
-def txns(seed, n, start, days, opening, big=False):
+def txns(seed, n, start, days, opening, big=False, pin=None, pout=None):
     r = random.Random(seed)
+    pin = pin or PAYEES_IN; pout = pout or PAYEES_OUT
     out = []
     bal = opening
     dates = sorted(start + dt.timedelta(days=r.randrange(days)) for _ in range(n))
     for d in dates:
         if r.random() < 0.25:
-            amt = round(r.uniform(50, 4000 if not big else 250000), 2); desc = r.choice(PAYEES_IN); kind = 'in'
+            amt = round(r.uniform(50, 4000 if not big else 250000), 2); desc = r.choice(pin); kind = 'in'
         else:
-            amt = round(r.uniform(2, 600 if not big else 60000), 2); desc = r.choice(PAYEES_OUT); kind = 'out'
+            amt = round(r.uniform(2, 600 if not big else 60000), 2); desc = r.choice(pout); kind = 'out'
         bal = round(bal + (amt if kind == 'in' else -amt), 2)
         out.append({'date': d.isoformat(), 'desc': desc, 'out': amt if kind == 'out' else None, 'in': amt if kind == 'in' else None, 'bal': bal})
     return out
@@ -324,6 +325,81 @@ def scanned():
     json.dump({'scanned': True}, open(os.path.join(OUT, 'scanned.json'), 'w'))
 
 
-for fn in [us_bank, uk_bank, au_bank, in_bank, de_bank, ca_bank, card_us, ie_bank, za_bank, scanned]:
+# Indian layouts (all made up). Payees look like UPI/NEFT/IMPS narrations.
+IN_OUT = ['UPI/DR/612345/SWIGGY', 'UPI/DR/698812/BIGBASKET', 'ATM WDL/VIZAG MAIN RD', 'POS/RELIANCE FRESH', 'ACH DR/LIC PREMIUM',
+          'NEFT DR/RENT MR RAO', 'UPI/DR/655301/JIO RECHARGE', 'ELECTRICITY APEPDCL', 'IMPS DR/SCHOOL FEES']
+IN_IN = ['NEFT CR/SALARY EXAMPLE CO', 'UPI/CR/700451/R KUMAR', 'IMPS CR/CLIENT INV 88', 'INT PD/SB INTEREST', 'BY CASH DEPOSIT']
+
+
+# 11. SBI-style: "01 Nov 2026" dates, Txn Date + Value Date, Ref No., Debit/Credit/Balance, lakh commas.
+def in_sbi():
+    d = Doc('in_sbi')
+    op = 687420.75
+    rows = txns(11, 34, dt.date(2026, 11, 1), 30, op, big=True, pin=IN_IN, pout=IN_OUT)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'EXAMPLE STATE BANK', 13, True)
+    d.text(40, 782, 'Account Statement from 1 Nov 2026 to 30 Nov 2026')
+    d.text(40, 768, 'Balance as on 1 Nov 2026 : ' + money(op, indian=True))
+    cols = [('Txn Date', 28, False), ('Value\nDate', 88, False), ('Description', 148, False), ('Ref No./Cheque\nNo.', 300, False),
+            ('Debit', 440, True), ('Credit', 505, True), ('Balance', 575, True)]
+
+    def f(r):
+        i = rows.index(r)
+        ds = dt.date.fromisoformat(r['date']).strftime('%d %b %Y')
+        desc = [r['desc'][:22], r['desc'][22:] or 'TRANSFER'] if i % 4 == 1 else r['desc'][:26]
+        return [ds, ds, desc, 'TXN' + str(912000 + i * 13), money(r['out'], indian=True) if r['out'] else '',
+                money(r['in'], indian=True) if r['in'] else '', money(r['bal'], indian=True)]
+    table(d, rows, cols, 740, fmt_row=f, per_page=25, page_top=790)
+    d.text(40, 100, 'Closing Balance as on 30 Nov 2026 : ' + money(cl, indian=True), 9, True)
+    d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
+
+
+# 12. ICICI-style: S No., Value Date, Transaction Date (dd/mm/yyyy), remarks over 2-3 lines, "(INR)" headers.
+def in_icici():
+    d = Doc('in_icici')
+    op = 654210.00
+    rows = txns(12, 30, dt.date(2026, 11, 1), 30, op, big=True, pin=IN_IN, pout=IN_OUT)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'EXAMPLE PRIVATE BANK', 13, True)
+    d.text(40, 782, 'Statement of Transactions in Savings Account for the period 01/11/2026 - 30/11/2026')
+    cols = [('S No.', 28, False), ('Value Date', 58, False), ('Transaction\nDate', 118, False), ('Transaction Remarks', 180, False),
+            ('Withdrawal\nAmount (INR)', 430, True), ('Deposit\nAmount (INR)', 500, True), ('Balance (INR)', 575, True)]
+
+    def f(r):
+        i = rows.index(r)
+        ds = dt.date.fromisoformat(r['date']).strftime('%d/%m/%Y')
+        parts = r['desc'].split('/')
+        remark = ['/'.join(parts[:2]) + '/', '/'.join(parts[2:]) or 'NA'] if len(parts) > 2 else r['desc']
+        return [str(i + 1), ds, ds, remark, money(r['out'], indian=True) if r['out'] else '',
+                money(r['in'], indian=True) if r['in'] else '', money(r['bal'], indian=True)]
+    table(d, rows, cols, 750, fmt_row=f, per_page=24, page_top=790)
+    d.text(40, 100, 'Opening Balance: ' + money(op, indian=True) + '    Closing Balance: ' + money(cl, indian=True), 9, True)
+    d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
+
+
+# 13. Axis-style: one Amount column with a separate Dr/Cr column, balance printed with "Cr", dd-mm-yyyy dates.
+def in_axis():
+    d = Doc('in_axis')
+    op = 598765.40
+    rows = txns(13, 32, dt.date(2026, 11, 1), 30, op, big=True, pin=IN_IN, pout=IN_OUT)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'EXAMPLE AXIS-STYLE BANK', 13, True)
+    d.text(40, 782, 'Statement of Account No :XXXXXXXX4412 for the period (From : 01-11-2026 To : 30-11-2026)')
+    cols = [('Tran Date', 28, False), ('Chq No', 90, False), ('Particulars', 140, False), ('Amount', 420, True),
+            ('Dr/Cr', 445, False), ('Balance', 560, True), ('Init.\nBr', 572, False)]
+
+    def f(r):
+        i = rows.index(r)
+        ds = dt.date.fromisoformat(r['date']).strftime('%d-%m-%Y')
+        amt = r['out'] if r['out'] else r['in']
+        return [ds, '', r['desc'][:28], money(amt, indian=True), 'DR' if r['out'] else 'CR',
+                money(r['bal'], indian=True) + ' Cr', '']
+    d.text(28, 740, 'OPENING BALANCE', 9); d.text(560, 740, money(op, indian=True) + ' Cr', 9, right=True)
+    table(d, rows, cols, 760, fmt_row=f, per_page=26, page_top=790, first_gap=14)
+    d.text(28, 100, 'CLOSING BALANCE', 9); d.text(560, 100, money(cl, indian=True) + ' Cr', 9, right=True)
+    d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
+
+
+for fn in [us_bank, uk_bank, au_bank, in_bank, de_bank, ca_bank, card_us, ie_bank, za_bank, scanned, in_sbi, in_icici, in_axis]:
     fn()
 print('made', len(os.listdir(OUT)) // 2, 'statements in', OUT)
