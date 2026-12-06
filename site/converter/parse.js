@@ -438,6 +438,10 @@ export function parseStatement(pages, opts = {}) {
             if (rest2) cellsLeft.unshift({ ...c0, text: rest2, x0: c0.x0 + 1 });
           }
         }
+        // a value date printed in its own cell right after the transaction date is not description
+        const n0 = cellsLeft[0];
+        const dv = d && n0 && cellsLeft.length > 1 && parseDateAt(n0.text.trim());
+        if (dv && dv.len === n0.text.trim().length) cellsLeft.shift();
       }
       for (const c of cellsLeft) {
         let col = null;
@@ -489,7 +493,13 @@ export function parseStatement(pages, opts = {}) {
         const nxRow = nx && (parseDateAt(nx.cells[0].text) || nx.cells.some((c) => parseMoney(c.text, style, false)));
         const toNext = nx ? line.y - nx.y : Infinity, toPrev = lastLineY === null ? Infinity : lastLineY - line.y;
         const curDone = !cur || cur.out !== null || cur.in !== null || cur.amt;
-        if (desc && xOk && nxRow && curDone && toNext < line.h * 2.6 && toNext < toPrev - 0.5) {
+        // Without headings, only take a line above a row when it starts where that row's description starts.
+        let alignOk = true;
+        if (!cols && nx) {
+          const nc = nx.cells.filter((c) => !parseDateAt(c.text.trim()) && !parseMoney(c.text, style, false));
+          alignOk = !!nc.length && Math.abs(nc[0].x0 - line.cells[0].x0) < 8;
+        }
+        if (desc && xOk && alignOk && nxRow && curDone && toNext < line.h * 2.6 && toNext < toPrev - 0.5) {
           // Account details above the table (account number, IFSC, branch...) are never part of a transaction.
           if (RE_ACCOUNT_INFO.test(desc)) { prefix = ''; continue; }
           // Before the first row, with no column headings found, keep only the line right above it.
