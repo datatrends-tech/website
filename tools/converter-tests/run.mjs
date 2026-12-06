@@ -4,6 +4,7 @@ import path from 'path';
 import * as pdfjs from '../../site/converter/pdfjs/pdf.min.mjs';
 import { extractPages } from '../../site/converter/extract.js';
 import { parseStatement, runChecks } from '../../site/converter/parse.js';
+import { buildReport } from '../../site/converter/feedback.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('../../site/converter/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 const dir = process.argv[2] || 'out';
@@ -55,6 +56,12 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   // mutation 2: swap in/out on one row
   const mut2 = { ...res, rows: res.rows.map((r, i) => (i === 3 ? { ...r, in: r.out, out: r.in, flags: [] } : { ...r, flags: [] })) };
   if (!runChecks(mut2).checks.some((c) => (c.id === 1 || c.id === 2) && c.status === 'fail')) errs.push('a swapped in/out was NOT caught');
+  // the layout report must carry no statement data: no digit but 9 and no payee word in its row/line samples
+  const rep = buildReport(res, chk, {}).split('\n').filter((l) => l.startsWith('  ')).map((l) => l.replace(/^\s+(#\d+ )?p\d+: /, '')).join('\n');
+  if (/[0-8]/.test(rep)) errs.push('layout report shows a digit: ' + rep.match(/.*[0-8].*/)[0].slice(0, 80));
+  const words = new Set(truth.rows.flatMap((t) => t.desc.split(/[^A-Za-z]+/)).filter((w) => w.length >= 5 && !/^(balance|transfer|deposit|interest|payment|salary|refund|charges|amount|branch|cheque|reversal|withdrawal)$/i.test(w)));
+  const leak = [...words].find((w) => rep.includes(w));
+  if (leak) errs.push('layout report shows the word "' + leak + '"');
   console.log((errs.length ? 'FAIL ' : 'PASS ') + name + ` (${res.rows.length} rows, ${res.perPage.length} pages, checks ${statuses})` + (res.warnings.length ? ' warnings: ' + res.warnings.join(' | ') : ''));
   for (const e of errs) console.log('    ' + e);
   if (errs.length) failures++;

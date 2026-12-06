@@ -4,6 +4,7 @@ import * as pdfjs from './pdfjs/pdf.min.mjs';
 import { extractPages } from './extract.js';
 import { parseStatement, runChecks, fmt } from './parse.js';
 import { makeXlsx, makeCsv, safeText } from './xlsx.js';
+import { buildReport } from './feedback.js';
 
 const WORKER = new URL('./pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 pdfjs.GlobalWorkerOptions.workerSrc = WORKER;
@@ -182,7 +183,28 @@ function render() {
   $('#cv-skipped-wrap').hidden = !sk.length;
   $('#cv-skipped-n').textContent = sk.length;
   $('#cv-skipped').replaceChildren(...sk.map((s) => el('li', {}, 'Page ' + s.page + ': ' + s.text)));
+  fbUpdate();
 }
+
+// Layout report: built here, shown in full, and only leaves the page if the user copies or emails it.
+function fbUpdate() {
+  if (!state.res || !state.chk) return;
+  $('#cv-fb-text').value = buildReport(state.res, state.chk, { bank: $('#cv-fb-bank').value, note: $('#cv-fb-note').value, version: 'web' });
+}
+for (const id of ['#cv-fb-bank', '#cv-fb-note']) $(id).addEventListener('input', fbUpdate);
+$('#cv-fb').addEventListener('toggle', fbUpdate);
+$('#cv-fb-copy').addEventListener('click', async () => {
+  fbUpdate();
+  try { await navigator.clipboard.writeText($('#cv-fb-text').value); say('Report copied. Paste it into an email to hello@datatrends.tech. Thank you!', 'ok'); }
+  catch { $('#cv-fb-text').select(); say('Your browser blocked copying. The report is selected: press Ctrl+C to copy it.', 'warn'); }
+});
+$('#cv-fb-mail').addEventListener('click', () => {
+  fbUpdate();
+  let body = $('#cv-fb-text').value;
+  // some email apps cut long links; the Copy button carries the full report
+  if (body.length > 1800) body = body.slice(0, 1800) + '\n[report cut short: use "Copy the report" for the full text]';
+  location.href = 'mailto:hello@datatrends.tech?subject=' + encodeURIComponent('Converter layout report') + '&body=' + encodeURIComponent(body);
+});
 
 function item(label, value) { return el('div', {}, el('dt', {}, label), el('dd', {}, String(value))); }
 
