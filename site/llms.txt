@@ -11,6 +11,7 @@
 - [Privacy notice](https://datatrends.tech/privacy.html)
 
 ## Guides
+- [How to write test questions for a customer-service chatbot, with the expected facts](https://datatrends.tech/guides/how-to-write-chatbot-test-questions.html): How to write test questions for a customer service chatbot: expected facts, 'must not say' lines and decline questions, plus a test of what a weaker sheet misses.
 - [Why your chatbot quotes last year's price, and a 15-minute test to catch it](https://datatrends.tech/guides/chatbot-quoting-old-prices.html): AI chatbots often give out-of-date prices, hours and policies after you update your website. The four causes, a 15-minute test for stale answers, and how to stop it happening again.
 - [Why your chatbot keeps saying "please contact us", and how to fix it](https://datatrends.tech/guides/chatbot-says-contact-us-instead-of-answering.html): Your AI chatbot refuses questions your website already answers. Here is how to count these unhelpful refusals in 20 minutes, the five usual causes, and the fixes in the right order.
 - [How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance](https://datatrends.tech/guides/check-ai-bank-statement-conversion.html): If you use ChatGPT, Claude or another AI to read PDF bank statements into Excel, the balance check alone is not enough. Six spreadsheet checks, with formulas, that catch skipped rows, wrong dates and duplicates.

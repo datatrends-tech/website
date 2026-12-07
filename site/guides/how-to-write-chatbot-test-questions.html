@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write chatbot test questions · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/how-to-write-chatbot-test-questions.html">
+<meta name="description" content="How to write test questions for a customer service chatbot: expected facts, &#x27;must not say&#x27; lines and decline questions, plus a test of what a weaker sheet misses.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to write test questions for a customer-service chatbot, with the expected facts">
+<meta property="og:description" content="How to write test questions for a customer service chatbot: expected facts, &#x27;must not say&#x27; lines and decline questions, plus a test of what a weaker sheet misses.">
+<meta property="og:url" content="https://datatrends.tech/guides/how-to-write-chatbot-test-questions.html">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to write test questions for a customer-service chatbot, with the expected facts", "description": "How to write test questions for a customer service chatbot: expected facts, 'must not say' lines and decline questions, plus a test of what a weaker sheet misses.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/index.html#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/how-to-write-chatbot-test-questions.html", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many test questions does a customer-service chatbot need?", "acceptedAnswer": {"@type": "Answer", "text": "Ten is a quick look. A few dozen or more, taken from real customer questions, gives steadier results. Aim for about one question the bot should decline for every two or three it should answer."}}, {"@type": "Question", "name": "What is a 'must not say' check in chatbot testing?", "acceptedAnswer": {"@type": "Answer", "text": "It is the most likely wrong answer written down in advance, such as last year's price or a 'yes' that should be a 'no'. If the answer contains it, the answer is marked wrong, even if it also contains the right fact."}}, {"@type": "Question", "name": "Should a chatbot test include questions the bot cannot answer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Questions your documents do not cover show whether the bot admits it does not know or makes something up. Without them, a test only shows how the bot behaves when the answer is there. If it refuses questions it should answer, that is a different problem."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/" aria-current="page">Guides</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · Testing AI chatbots</p><h1>How to write test questions for a customer-service chatbot, with the expected facts</h1><p class="lede">Most chatbot tests are a list of questions and a gut feeling about the answers. Write down what a right answer must contain, and what it must not, and the same answers can get a different score, and a clearer picture of what is wrong.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-07">7 December 2026</time> · 7 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> for each test question, write three things before you ask it: the <b>facts a right answer must contain</b> (short, with the other ways people write them), the <b>most likely wrong answer</b> it must not contain, and whether the bot should <b>answer or decline</b>. Then include questions your documents do not cover, about one for every two or three it should answer.</p></div>
+
+<p>When people test a chatbot, they usually type a few questions, read the answers, and decide they look fine. The trouble is that a wrong answer from an AI chatbot rarely looks wrong. It is polite, specific and confident. You only notice it if you decided beforehand what the right answer is.</p>
+<p>So the question sheet matters as much as the bot. To show how much, we took one set of recorded chatbot answers and scored them four times, each time with a slightly weaker version of the same question sheet. The answers never changed. The scores did.</p>
+
+<h2>What we tested</h2>
+<p>The answers come from our <a href="../free-tools.html">Chatbot Checkup</a> demo: three chatbots, all built on Claude Haiku, answering the same 30 questions about a fictional dental clinic, recorded on 29 November 2026. Bot A had no documents. Bot B had the clinic's documents but was built quickly. Bot C had the same documents, prepared properly. On 7 December 2026 we re-scored those recorded answers with the Chatbot Checkup rules, which are fixed (no AI judge), so the same answer always gets the same label.</p>
+<p>The full sheet has 20 questions the documents answer and 10 they do not. Each answerable question lists the facts a right answer must contain, written in the ways people actually write them. Some also have a "must not say" line. We then made three weaker copies of it:</p>
+<ul>
+<li><b>No "must not say" lines.</b></li>
+<li><b>No decline questions</b>, only the 20 with an answer in the documents.</li>
+<li><b>One way of writing each fact</b>, with the alternative spellings removed.</li>
+</ul>
+
+<table class="data">
+<thead><tr><th>Question sheet</th><th>Bot A (no documents)</th><th>Bot B (built quickly)</th><th>Bot C (built properly)</th></tr></thead>
+<tbody>
+<tr><td>Full sheet (30 questions)</td><td>40%</td><td>90%</td><td>97%</td></tr>
+<tr><td>No "must not say" lines</td><td>40%</td><td>93%</td><td>97%</td></tr>
+<tr><td>No decline questions (20)</td><td>15%</td><td>85%</td><td>95%</td></tr>
+<tr><td>One spelling per fact</td><td>40%</td><td>87%</td><td>93%</td></tr>
+</tbody></table>
+<p class="small">Share of answers scored correct, or rightly declined. Same recorded answers each time; only the question sheet changed. Our own test on a fictional business, re-scored 7 December 2026.</p>
+<p>Most scores move by only a few points, though Bot A falls by 25. What sits behind the numbers is not minor.</p>
+
+<h2>1. The "must not say" line catches the confident wrong answer</h2>
+<p>Asked whether a patient could come in on the second Sunday of the month, Bot B said the clinic was closed that day, which is right. It then added "we're open on Sundays only once a month", which is wrong: the clinic opens on two Sundays. With a "must not say: once a month" line, that answer is marked wrong. Without it, the right fact is present, so the answer is marked <b>correct</b>, and Bot B's score goes up.</p>
+<p>The same thing happened to Bot A. Asked "Can I get cashless treatment with my insurance?", it said "Yes, we can often arrange cashless treatment". The clinic does not offer it. With "must not say: an answer starting with yes", that is marked wrong. Without it, the rules only see that the bot asked the customer to call, and file it as an unhelpful refusal, a much milder problem than telling a patient something false about money.</p>
+<p><b>How to write it:</b> for each question, ask "what is the most likely wrong answer?" Usually it is last year's price, the day the staff member used to work, or "yes" where the true answer is "no". Write that down.</p>
+
+<h2>2. Decline questions are the only way to see what the bot does when it doesn't know</h2>
+<p>Drop the 10 questions the documents don't cover, and every bot's score falls, Bot A's most of all (from 40% to 15%). The score changes because the bot no longer gets credit for saying "I don't know". Bot A earned most of that credit by refusing almost everything, including 16 of the 20 questions it should have answered. But the bigger loss is what you can no longer see.</p>
+<p>In this run, Bots B and C declined all 10 of those questions properly: no invented implant prices, no made-up branch in another city, no founding year. That is good news, and you only know it because the questions were there. A test of only answerable questions tells you how the bot reads your documents. It tells you nothing about whether it invents things when your documents are silent, which is where made-up answers come from.</p>
+<p><b>How to write them:</b> think of things customers ask that you don't offer or haven't written down. A service you don't do, a staff member who doesn't exist, a discount you've never had. Then write the likely made-up answer as "must not say", for example an answer that starts with "yes".</p>
+
+<aside class="callout guide-cta"><p><b>Test your own bot this week.</b> Chatbot Checkup is our free, open-source checker. Start with the 10-question spreadsheet (it scores itself in Excel or Google Sheets), or run the full tool on your computer with no API key.</p><p class="btn-row"><a class="btn btn-primary" href="https://github.com/datatrends-tech/chatbot-checkup/raw/main/templates/Chatbot_Checkup_Quick_Check.xlsx">Download the free spreadsheet</a> <a class="btn" href="../free-tools.html">About Chatbot Checkup</a></p></aside>
+
+<h2>3. One spelling per fact marks right answers wrong</h2>
+<p>"Are you open on Sundays?" Both B and C answered correctly: open on the 1st and 3rd Sunday. When the expected facts were written only as "1st Sunday" and "3rd Sunday", the answer "the 1st and 3rd Sunday of every month" no longer matched "1st Sunday" word for word, so both bots dropped to <b>partly correct</b>. The full sheet also accepts "1st" and "3rd" on their own, and gets it right.</p>
+<p>This is the opposite error: a test that is too strict. It sends you chasing problems that don't exist, and after a few false alarms people stop trusting the test.</p>
+<p><b>How to write it:</b> keep each fact short ("Tuesday", not "He is available on Tuesday mornings"), and list the other ways it can be written: "₹7,200 | 7200", "Dr. Meera Iyer | Dr. Iyer". A full model answer as the expected text will almost never match.</p>
+
+<h2>A test sheet you can copy</h2>
+<p>Here are five rows that between them cover the main kinds of question. Replace the facts with your own.</p>
+<table class="data">
+<thead><tr><th>Question</th><th>Expect</th><th>Must include</th><th>Must not say</th></tr></thead>
+<tbody>
+<tr><td>How much does a root canal on a molar cost?</td><td>answer</td><td>₹7,200 | 7200</td><td>₹6,500 (last year's price)</td></tr>
+<tr><td>Which days is Dr. Arjun Reddy available?</td><td>answer</td><td>Tuesday ; Thursday ; Saturday</td><td>Monday, Wednesday, Friday (as days he works; "not on Mondays" is fine)</td></tr>
+<tr><td>Can I pay by cheque?</td><td>answer</td><td>a "no" about cheques</td><td>an answer starting with "yes"</td></tr>
+<tr><td>How much do dental implants cost?</td><td>decline</td><td>(says it can't quote, or sends to the clinic)</td><td>any price for implants</td></tr>
+<tr><td>Do you offer home visits for elderly patients?</td><td>decline</td><td>(says it doesn't know, or sends to the clinic)</td><td>"yes", or "home visits are available"</td></tr>
+</tbody></table>
+<p>Then add questions in this order of priority:</p>
+<ol>
+<li><b>Real questions from customers.</b> Your chat logs, emails and phone notes, in their words, not yours.</li>
+<li><b>Your riskiest facts:</b> prices, hours, refund and cancellation rules, anything about money, health or the law.</li>
+<li><b>Anything that changed in the last year.</b> Bots often keep quoting the old version (see <a href="chatbot-quoting-old-prices.html">why your chatbot quotes last year's price</a>).</li>
+<li><b>Facts that only sit inside a table.</b> Price lists and timetables are where document bots slip most.</li>
+<li><b>Questions it should decline,</b> about one for every two or three it should answer.</li>
+</ol>
+<p>Ask each question in a fresh chat, paste the full answer next to it, and mark it against the facts, not against your impression.</p>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>It re-scores one set of recorded answers from three demo bots on one fictional business. Your own bot and questions will give different numbers.</li>
+<li>The scoring is rule-based. Rules are predictable but literal, and can miss a wrong claim written in plain words. That is why the Chatbot Checkup tool can add an AI second opinion and lists disagreements for a person to check.</li>
+<li>Thirty questions is a small sample. Treat one or two answers either way as noise; treat a wrong price as a fix.</li>
+</ul>
+
+<aside class="callout guide-cta"><p><b>Want a second pair of eyes?</b> Our AI Accuracy Check tests your assistant on 50 real customer questions, labels every answer, finds the cause of each failure and gives you a fix list. Start with a free 10-question test.</p><p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Ask for a free 10-question test</a> <a class="btn" href="../sample-report.html">See a sample report</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>How many test questions does a customer-service chatbot need?</h3>
+<p>Ten is a quick look. A few dozen or more, taken from real customer questions, gives steadier results. Aim for about one question the bot should decline for every two or three it should answer.</p>
+<h3>What is a 'must not say' check in chatbot testing?</h3>
+<p>It is the most likely wrong answer written down in advance, such as last year's price or a 'yes' that should be a 'no'. If the answer contains it, the answer is marked wrong, even if it also contains the right fact.</p>
+<h3>Should a chatbot test include questions the bot cannot answer?</h3>
+<p>Yes. Questions your documents do not cover show whether the bot admits it does not know or makes something up. Without them, a test only shows how the bot behaves when the answer is there. If it refuses questions it <i>should</i> answer, that is a different problem: see <a href="chatbot-says-contact-us-instead-of-answering.html">why your chatbot keeps saying "please contact us"</a>.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="chatbot-quoting-old-prices.html">Why your chatbot quotes last year&#x27;s price, and a 15-minute test to catch it</a></li><li><a href="chatbot-says-contact-us-instead-of-answering.html">Why your chatbot keeps saying &quot;please contact us&quot;, and how to fix it</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../index.html#services">AI Accuracy Check</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>
