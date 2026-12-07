@@ -4,7 +4,7 @@ Goal: publish ONE high-quality guide on datatrends.tech/guides/ that targets a s
 
 ## Rules (hard)
 - Brand spelling "DataTrends.tech". Byline is Kanthi Kiran Sirra, PhD (PhD in AI). He is NOT an accountant, lawyer or doctor: no accounting, tax, legal or medical advice. Stay on AI accuracy, testing and data checking.
-- Every guide must contain something only we have: a small test we ran today (Claude via `claude -p`, synthetic data, cheap models first), real numbers from our earlier tests (chatbot-checkup demo reports, playbook prompt-tests), or a worked formula/prompt we verified. If no topic in the queue has such an angle today, SKIP publishing and say why in the report. Never pad, never invent numbers, quotes, studies or customers.
+- Every guide must contain something only we have: a small test we ran today (Claude via a subagent with model "haiku" acting as the bot; `claude -p` is NOT signed in inside the cloud container, so do not rely on it; synthetic data, cheap models first), real numbers from our earlier tests (chatbot-checkup demo reports, playbook prompt-tests), or a worked formula/prompt we verified. If no topic in the queue has such an angle today, SKIP publishing and say why in the report. Never pad, never invent numbers, quotes, studies or customers.
 - Plain British-leaning English, short sentences, no em dashes, no hype. 900 to 1,600 words. Answer box at the top, FAQ at the end (3 items, also in META "faq").
 - CTAs: use the markers {{CTA:chatbot}}, {{CTA:accuracy}}, {{CTA:checklist}}, {{CTA:playbook}}, {{CTA:converter}} (one mid-article where readers drop off, one at the end). End with {{RELATED}}.
 - Weekly mix: Mon/Wed chatbot testing, Tue/Thu bookkeeping AI, Fri either (kids/teachers AI from week 3, linking the $9 What Is AI pack https://booktrend.gumroad.com/l/what-is-ai-kids).
@@ -18,6 +18,7 @@ Goal: publish ONE high-quality guide on datatrends.tech/guides/ that targets a s
 - The converter only reads typed PDFs. Never write that it reads scans, or that it is accounting advice.
 
 ## Steps
+0. Check PUBLISH_LOG.md: if the previous weekday has no entry, publish that missing guide too (date it today, note "backfill" in the log), so no weekday is skipped.
 1. Read guides-src/TOPICS.md. Pick the top unchecked topic for today's lane. If /mnt/project-files/money-plan/datatrends-guides/gsc/ has a recent Search Console export, prefer a query with impressions but few clicks (write a new guide or improve the matching one).
 2. Search the web for the query; note what the top results miss.
 3. Run the small test if the topic needs one; save inputs/outputs under /mnt/project-files/money-plan/datatrends-guides/tests/<slug>/.
