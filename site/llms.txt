@@ -11,6 +11,7 @@
 - [Privacy notice](https://datatrends.tech/privacy.html)
 
 ## Guides
+- [Is it safe to upload client bank statements to an online converter?](https://datatrends.tech/guides/is-it-safe-to-upload-bank-statements-online-converter.html): Before a client bank statement goes into an online PDF to Excel converter, run two quick tests: watch the Network tab, then convert offline. With our results.
 - [Is your chatbot making up phone numbers, prices or staff names? A 20-minute test](https://datatrends.tech/guides/chatbot-making-up-phone-numbers-prices.html): How to test whether a chatbot invents phone numbers, prices or names, using 48 answers we checked, and the quieter problem we found: dodged questions.
 - [How to write test questions for a customer-service chatbot, with the expected facts](https://datatrends.tech/guides/how-to-write-chatbot-test-questions.html): How to write test questions for a customer service chatbot: expected facts, 'must not say' lines and decline questions, plus a test of what a weaker sheet misses.
 - [Why your chatbot quotes last year's price, and a 15-minute test to catch it](https://datatrends.tech/guides/chatbot-quoting-old-prices.html): AI chatbots often give out-of-date prices, hours and policies after you update your website. The four causes, a 15-minute test for stale answers, and how to stop it happening again.

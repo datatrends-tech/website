@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe to upload bank statements to a converter? · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/is-it-safe-to-upload-bank-statements-online-converter.html">
+<meta name="description" content="Before a client bank statement goes into an online PDF to Excel converter, run two quick tests: watch the Network tab, then convert offline. With our results.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is it safe to upload client bank statements to an online converter?">
+<meta property="og:description" content="Before a client bank statement goes into an online PDF to Excel converter, run two quick tests: watch the Network tab, then convert offline. With our results.">
+<meta property="og:url" content="https://datatrends.tech/guides/is-it-safe-to-upload-bank-statements-online-converter.html">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Is it safe to upload client bank statements to an online converter?", "description": "Before a client bank statement goes into an online PDF to Excel converter, run two quick tests: watch the Network tab, then convert offline. With our results.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/index.html#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/is-it-safe-to-upload-bank-statements-online-converter.html", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to upload bank statements to an online PDF to Excel converter?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on where the file goes and what happens to it there. Many online converters send the PDF to their server, so the statement is then held by another company. Check first: watch the browser's Network tab while you convert a test PDF, and try converting with the internet off. If the file is uploaded, only use the tool if your firm has approved it for client data."}}, {"@type": "Question", "name": "How can I tell if a website uploads my file?", "acceptedAnswer": {"@type": "Answer", "text": "Open the browser's developer tools (F12 in Chrome or Edge), go to the Network tab, type method:POST (then method:PUT) in the filter box, then choose a test PDF. An upload shows up as a POST or PUT request about the size of your file. For a second check, switch your internet off after the page loads and try to convert: a tool that needs its server will fail."}}, {"@type": "Question", "name": "Does \"encrypted\" mean my client's statement is safe?", "acceptedAnswer": {"@type": "Answer", "text": "Encryption in transit (https) protects the file on its way to the converter's server. It does not stop the company from reading, keeping or processing the file once it arrives. Ask how long they keep it, where it is stored, who else processes it and whether it is used to train AI."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/" aria-current="page">Guides</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · AI for bookkeeping firms</p><h1>Is it safe to upload client bank statements to an online converter?</h1><p class="lede">Most converter pages say "secure", "encrypted" and "deleted after an hour". You can't check any of that. You can check whether the file leaves your computer at all, in about five minutes, with tools already in your browser.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-08">8 December 2026</time> · 8 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> it is only as safe as the company that receives the file, and many online converters do receive it. Before any client statement goes in, run two tests with a made-up PDF: (1) open the browser's Network tab and look for an upload (a POST or PUT about the size of your file), and (2) load the page, switch the internet off, and convert. If the tool works offline and sends nothing, the file stayed on your computer on that visit. If it uploads, use it only if your firm has approved it for client data, with the answers to five questions in writing.</p></div>
+
+<p>A client sends a 12-page PDF bank statement and you need it in Excel by lunchtime. Search "bank statement PDF to Excel" and you will find many free converters. Many say similar things: secure, encrypted, files deleted after an hour.</p>
+<p>None of those claims can be checked from the outside. What you <i>can</i> check is simpler and matters more: does the statement leave your computer at all?</p>
+
+<p class="small">This guide is about checking where a file goes. It is not legal or compliance advice. What your firm may do with client data depends on your client agreements, your professional body and your local data protection rules.</p>
+
+<h2>Two kinds of converter</h2>
+<p>Online PDF to Excel converters work in one of two ways.</p>
+<ul>
+<li><b>Upload converters</b> send your PDF to the company's server, read it there, and send back a spreadsheet. The statement, with the client's name, address, account number and every transaction, now sits on someone else's computer for as long as they keep it.</li>
+<li><b>In-browser converters</b> download a program into your browser tab and read the PDF on your own computer. The file is never sent anywhere.</li>
+</ul>
+<p>Both kinds look the same on screen: a box that says "drop your file here". The only way to tell them apart is to watch what the page does.</p>
+
+<h2>What we tested</h2>
+<p>We ran both tests on our own free <a href="../statement-converter.html">statement converter</a>, which is built to work in the browser, and on a control: a test file box we added to the page that posts the chosen file to our own local test server, so you can see what an upload looks like. The test file was a made-up 3-page bank statement with 95 transactions (a 27,775-byte PDF). We never use real statements for testing. We drove a Chromium browser with a script that recorded every network request the page made.</p>
+
+<table class="data">
+<thead><tr><th>What we did</th><th>In-browser converter</th><th>Control that uploads</th></tr></thead>
+<tbody>
+<tr><td>Requests while the page loaded</td><td>12 (the page and its code, plus 2 for a font from Google Fonts)</td><td>n/a</td></tr>
+<tr><td>Requests after choosing the PDF, internet on</td><td>1 request, to a <code>blob:</code> address (the converter's own PDF reader, already in the browser); our test server received no upload</td><td>1 POST; the server received 27,775 bytes, the whole file</td></tr>
+<tr><td>Convert with the internet off</td><td>Worked: 95 of 95 rows</td><td>Not run: it needs its server, so it cannot work offline</td></tr>
+<tr><td>We made the page try to send a small test message to another website</td><td>Blocked by the page's security policy</td><td>n/a</td></tr>
+</tbody></table>
+<p>That last row is a belt-and-braces check. Our page tells the browser it may only connect to our own site (a Content-Security-Policy with <code>connect-src 'self'</code>), so a bug or a bad library update could not use the usual ways (fetch or XHR) to post the file to another site. The browser refused our test request and said so in the console. It is one safeguard, not a guarantee.</p>
+<p>Our test shows how our own tool behaves, today, on one synthetic file. It says nothing about any other converter. That is the point of the two tests below: you can run them on any tool in a few minutes.</p>
+
+<h2>Test 1: watch the Network tab (3 minutes)</h2>
+<p>This works in Chrome and Edge; Firefox and Safari have the same panel with slightly different names.</p>
+<ol>
+<li>Open the converter page. Press <b>F12</b> (or <b>Ctrl+Shift+I</b>, or <b>Cmd+Option+I</b> on a Mac) and click the <b>Network</b> tab.</li>
+<li>Tick <b>Preserve log</b>, then click the clear button (the circle with a line through it) so the list is empty.</li>
+<li>Type <code>method:POST</code> in the filter box.</li>
+<li>Choose a <b>test PDF</b>, never a client's statement. Any harmless PDF of a similar size will do, such as a made-up statement or a utility bill with nothing sensitive on it.</li>
+<li>Wait for the conversion to finish. Then change the filter to <code>method:PUT</code> and look again.</li>
+</ol>
+<p><b>What an upload looks like:</b> a POST or PUT request appears when you choose the file or press Convert. Click it and look at the request headers: a <code>content-length</code> close to your file's size means the file went with it. Large files are sometimes sent in several pieces, so several POSTs adding up to the file size count too. Some uploads have no content-length, so check the Payload tab as well. The request may go to a different domain, such as a storage service; it still shows under POST or PUT. Also clear the filter and look for any row with the type <code>websocket</code>, which is another way to send data.</p>
+<p><b>What an in-browser tool looks like:</b> nothing new after you choose the file, or only addresses starting with <code>blob:</code> or <code>data:</code>, which never leave the browser.</p>
+<p>A small POST of a few hundred bytes is usually analytics (a page-view counter). It is worth noting, but it is not your file.</p>
+
+<aside class="callout guide-cta"><p><b>Free: the Client-Data AI Safety Checklist.</b> One page for bookkeeping and accounting firms: which AI plan to use, what never to paste, and how to handle client documents.</p><p class="btn-row"><a class="btn btn-primary" href="https://preview.mailerlite.io/forms/2838072/205665639486981354/share?utm_source=datatrends.tech&utm_medium=guide&utm_campaign=is-it-safe-to-upload-bank-statements-online-converter">Get the free checklist</a></p></aside>
+
+<h2>Test 2: convert with the internet off (2 minutes)</h2>
+<ol>
+<li>Open the converter page and let it load fully.</li>
+<li>Switch off Wi-Fi or unplug the network cable. (In Chrome or Edge you can also pick "Offline" from the throttling menu in the Network tab.)</li>
+<li>Choose your test PDF and try to convert it.</li>
+<li>Close the tab <b>before</b> you switch the internet back on.</li>
+</ol>
+<p>A tool that needs its server cannot work offline, so it will fail or wait forever. A tool that converts the whole file with the internet off is reading it on your computer. Step 4 matters: a page could, in theory, keep the file and send it once you are back online. Closing the tab first makes that very unlikely.</p>
+<p>The two tests answer different questions. Test 1 shows what the page sends. Test 2 shows whether it needs to send anything. Run both.</p>
+
+<h2>What the tests can't tell you</h2>
+<ul>
+<li><b>They check one visit.</b> A site can change its code at any time. Re-run the tests now and then, and after the site announces changes.</li>
+<li><b>They don't check the rest of your computer.</b> Browser extensions can read pages you have open. Use a browser profile with no extensions for client work if you can.</li>
+<li><b>They don't check accuracy.</b> A private converter can still misread a row. Every conversion still needs the <a href="check-ai-bank-statement-conversion.html">six spreadsheet checks</a>, starting with the balance check.</li>
+</ul>
+
+<h2>If the tool does upload: five questions to answer in writing</h2>
+<p>Uploading is not automatically wrong. Some firms use paid upload tools under a proper agreement. Before a client statement goes in, get written answers to these. They are questions to ask, not a compliance checklist.</p>
+<ol>
+<li><b>How long is the file kept, and how is it deleted?</b> "Deleted after one hour" should be in the terms, not only on the home page.</li>
+<li><b>Where is it stored?</b> Which country, and which cloud provider.</li>
+<li><b>Who else handles it?</b> Some converters may pass files to another company's OCR or AI service. Ask for the list of sub-processors.</li>
+<li><b>Is it used to train or improve AI models?</b> Look for a clear no, and check whether it depends on your plan.</li>
+<li><b>Is there a data processing agreement for business users?</b> If there is no business plan and no agreement, that tells you who the tool is built for.</li>
+</ol>
+<p>"Encrypted" usually means the file is protected on its way to their server. It says nothing about what happens once it arrives.</p>
+
+<h2>The option that needs no converter</h2>
+<p>Before converting a PDF at all, ask the client for a CSV, Excel or OFX export from their online banking. Many banks offer one. It avoids PDF reading errors and raises no upload question. Use a converter when there is no export.</p>
+
+<aside class="callout guide-cta"><p><b>Free: convert a PDF statement to Excel without uploading it.</b> Our converter runs inside your browser, so the statement stays on your computer, and it runs the balance check and five more checks for you. Typed PDFs only; no sign-up.</p><p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Open the free converter</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>Is it safe to upload bank statements to an online PDF to Excel converter?</h3>
+<p>It depends on where the file goes and what happens to it there. Many online converters send the PDF to their server, so the statement is then held by another company. Check first: watch the browser's Network tab while you convert a test PDF, and try converting with the internet off. If the file is uploaded, only use the tool if your firm has approved it for client data.</p>
+<h3>How can I tell if a website uploads my file?</h3>
+<p>Open the browser's developer tools (F12 in Chrome or Edge), go to the Network tab, type method:POST (then method:PUT) in the filter box, then choose a test PDF. An upload shows up as a POST or PUT request about the size of your file. For a second check, switch your internet off after the page loads and try to convert: a tool that needs its server will fail.</p>
+<h3>Does "encrypted" mean my client's statement is safe?</h3>
+<p>Encryption in transit (https) protects the file on its way to the converter's server. It does not stop the company from reading, keeping or processing the file once it arrives. Ask how long they keep it, where it is stored, who else processes it and whether it is used to train AI.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="check-ai-bank-statement-conversion.html">How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../index.html#services">AI Accuracy Check</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>

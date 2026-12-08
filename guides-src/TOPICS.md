@@ -14,7 +14,7 @@
 
 ## Bookkeeping AI (Playbook $47, free checklist)
 - [x] check an AI bank statement to Excel conversion
-- [ ] converter test: is it safe to upload client bank statements to an online PDF to Excel converter (what to check first)
+- [x] converter test: is it safe to upload client bank statements to an online PDF to Excel converter (what to check first)
 - [ ] converter test: convert a Chase bank statement PDF to Excel (synthetic statement in that layout, AI vs copy-paste, errors counted)
 - [ ] converter test: convert an HSBC UK bank statement PDF to Excel or CSV (no year on rows, the date trap)
 - [ ] converter test: scanned bank statement to Excel, why totals go wrong and the checks that catch it
