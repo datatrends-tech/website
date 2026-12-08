@@ -3,6 +3,7 @@
 
 ## Pages
 - [Home and services](https://datatrends.tech/): AI Accuracy Check and Client Document Autopilot
+- [Chatbot Accuracy Audit](https://datatrends.tech/chatbot-audit): fixed-price audit of a customer chatbot: Snapshot $1,500 (50 questions, 3 runs each, two-model scoring with human review, facts checked against the company's own pages), Full Audit from $3,500, Monitoring from $750 a month, free 10-question test
 - [Sample accuracy report](https://datatrends.tech/sample-report): what a finished report looks like
 - [Security and trust](https://datatrends.tech/trust): how client data is handled
 - [Chatbot Checkup](https://datatrends.tech/free-tools): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)

@@ -22,7 +22,7 @@ def up(fragment):
     """Make root-relative site links work from /guides/."""
     return re.sub(r'(href|src)="(?!https?:|mailto:|#|/|\.\./)([^"]*)"', r'\1="../\2"', fragment)
 
-hdr = up(HEADER.format(s='', r='', t='', f=''))
+hdr = up(HEADER.format(a='', s='', r='', t='', f=''))
 hdr = hdr.replace('<a href="../guides/">Guides</a><a href="../index.html#about">About</a>\n', '<a href="../guides/" aria-current="page">Guides</a><a href="../index.html#about">About</a>\n', 1)
 # add a Guides link to the nav if the site build has not got one yet
 if 'guides/' not in hdr:
