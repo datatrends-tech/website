@@ -42,18 +42,18 @@ for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ..
 W=pathlib.Path('../site')
 W.joinpath('robots.txt').write_text("User-agent: *\nAllow: /\n\nSitemap: https://datatrends.tech/sitemap.xml\n")
 import datetime; today=datetime.date.today().isoformat()
-urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','sample-report.html','trust.html','free-tools.html','statement-converter.html','books','privacy.html'])
+urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','sample-report','trust','free-tools','statement-converter','books','privacy'])
 W.joinpath('sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 W.joinpath('llms.txt').write_text("""# DataTrends
 > DataTrends (datatrends.tech) is run by Dr Kanthi Kiran Sirra (PhD in AI). We test AI assistants and chatbots for accuracy before a firm's clients rely on them, and we build document automation for accounting and bookkeeping firms. Work is remote, for firms worldwide.
 
 ## Pages
 - [Home and services](https://datatrends.tech/): AI Accuracy Check and Client Document Autopilot
-- [Sample accuracy report](https://datatrends.tech/sample-report.html): what a finished report looks like
-- [Security and trust](https://datatrends.tech/trust.html): how client data is handled
-- [Chatbot Checkup](https://datatrends.tech/free-tools.html): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
-- [Private bank statement converter](https://datatrends.tech/statement-converter.html): free PDF bank and credit card statement to Excel/CSV converter that runs in the browser and uploads nothing, with six built-in accuracy checks (typed PDFs only)
+- [Sample accuracy report](https://datatrends.tech/sample-report): what a finished report looks like
+- [Security and trust](https://datatrends.tech/trust): how client data is handled
+- [Chatbot Checkup](https://datatrends.tech/free-tools): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
+- [Private bank statement converter](https://datatrends.tech/statement-converter): free PDF bank and credit card statement to Excel/CSV converter that runs in the browser and uploads nothing, with six built-in accuracy checks (typed PDFs only)
 - [DataTrends Books](https://datatrends.tech/books): puzzle books, printables, keepsakes and free activity packs from the publishing side of DataTrends
-- [Privacy notice](https://datatrends.tech/privacy.html)
+- [Privacy notice](https://datatrends.tech/privacy)
 """)
 print('built robots.txt, sitemap.xml, llms.txt')

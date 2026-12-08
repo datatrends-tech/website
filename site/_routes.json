@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/thanks", "/thanks.html", "/statement-converter-thanks", "/statement-converter-thanks.html"],
+  "exclude": []
+}
