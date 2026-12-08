@@ -3,3 +3,8 @@
   X-Content-Type-Options: nosniff
 /converter/pdfjs/*.mjs
   Content-Type: text/javascript; charset=utf-8
+# Lets the Google Sheets add-on load the converter code, and lets product pages fetch these images.
+/converter/*
+  Access-Control-Allow-Origin: *
+/covers/*
+  Access-Control-Allow-Origin: *
