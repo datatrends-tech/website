@@ -3,14 +3,14 @@ HEADER='''<a href="#main" class="skip">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="index.html"><img src="mark.svg" alt="" width="44" height="29">DataTrends</a>
 <nav class="site-nav" aria-label="Main">
-<a href="index.html#services"{s}>Services</a><a href="sample-report.html"{r}>Sample report</a><a href="trust.html"{t}>Security</a><a href="free-tools.html"{f}>Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a>
+<a href="index.html#services"{s}>Services</a><a href="chatbot-audit.html"{a}>Chatbot audit</a><a href="sample-report.html"{r}>Sample report</a><a href="trust.html"{t}>Security</a><a href="free-tools.html"{f}>Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a>
 <a class="btn btn-primary" href="index.html#contact">Free 10-question test</a>
 </nav></div>
-<div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>'''
+<div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="chatbot-audit.html">Chatbot audit</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>'''
 FOOTER='''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="logo" href="index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
-<div><h3>Services</h3><ul><li><a href="index.html#services">AI Accuracy Check</a></li><li><a href="index.html#services">Client Document Autopilot</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="index.html#contact">Free 10-question test</a></li><li><a href="free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="guides/">Guides</a></li><li><a href="books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="index.html#services">Client Document Autopilot</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="index.html#contact">Free 10-question test</a></li><li><a href="free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="guides/">Guides</a></li><li><a href="books.html">DataTrends Books</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="index.html#about">About</a></li><li><a href="trust.html">Security and trust</a></li><li><a href="privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
 </div>
 <div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
@@ -33,8 +33,8 @@ def strips():
 for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ../site
     name=src.name.replace('.src','')
     h=src.read_text()
-    cur={'index.html':'s','sample-report.html':'r','trust.html':'t','free-tools.html':'f'}.get(name,'')
-    hdr=HEADER.format(**{k:(' aria-current="page"' if k==cur else '') for k in 'srtf'})
+    cur={'chatbot-audit.html':'a','index.html':'s','sample-report.html':'r','trust.html':'t','free-tools.html':'f'}.get(name,'')
+    hdr=HEADER.format(**{k:(' aria-current="page"' if k==cur else '') for k in 'asrtf'})
     h=h.replace('{{HEADER}}',hdr).replace('{{FOOTER}}',FOOTER).replace('{{STRIPS}}',strips())
     pathlib.Path('../site',name).write_text(h)
     print('built',name)
@@ -42,13 +42,14 @@ for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ..
 W=pathlib.Path('../site')
 W.joinpath('robots.txt').write_text("User-agent: *\nAllow: /\n\nSitemap: https://datatrends.tech/sitemap.xml\n")
 import datetime; today=datetime.date.today().isoformat()
-urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','sample-report','trust','free-tools','statement-converter','books','privacy'])
+urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','chatbot-audit','sample-report','trust','free-tools','statement-converter','books','privacy'])
 W.joinpath('sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 W.joinpath('llms.txt').write_text("""# DataTrends
 > DataTrends (datatrends.tech) is run by Dr Kanthi Kiran Sirra (PhD in AI). We test AI assistants and chatbots for accuracy before a firm's clients rely on them, and we build document automation for accounting and bookkeeping firms. Work is remote, for firms worldwide.
 
 ## Pages
 - [Home and services](https://datatrends.tech/): AI Accuracy Check and Client Document Autopilot
+- [Chatbot Accuracy Audit](https://datatrends.tech/chatbot-audit): fixed-price audit of a customer chatbot: Snapshot $1,500 (50 questions, 3 runs each, two-model scoring with human review, facts checked against the company's own pages), Full Audit from $3,500, Monitoring from $750 a month, free 10-question test
 - [Sample accuracy report](https://datatrends.tech/sample-report): what a finished report looks like
 - [Security and trust](https://datatrends.tech/trust): how client data is handled
 - [Chatbot Checkup](https://datatrends.tech/free-tools): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
