@@ -69,7 +69,7 @@ def cta(kind, slug):
     raise ValueError(kind)
 
 AUTHOR = {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD",
-          "url": "https://datatrends.tech/index.html#about",
+          "url": "https://datatrends.tech/#about",
           "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}
 
 PAGE = '''<!doctype html>
@@ -163,7 +163,7 @@ def main():
     by_slug = {g['slug']: g for g in guides}
     (OUT / 'guides').mkdir(parents=True, exist_ok=True)
     for g in guides:
-        slug = g['slug']; url = f'https://datatrends.tech/guides/{slug}.html'
+        slug = g['slug']; url = f'https://datatrends.tech/guides/{slug}'
         body = g['body']
         body = re.sub(r'\{\{CTA:(\w+)\}\}', lambda m: cta(m.group(1), slug), body)
         rel = [by_slug[s] for s in g.get('related', []) if s in by_slug]
@@ -195,12 +195,12 @@ def main():
     if sm.exists():
         s = re.sub(r'\s*<url><loc>https://datatrends.tech/guides/[^<]*</loc>.*?</url>', '', sm.read_text())
         add = f"  <url><loc>https://datatrends.tech/guides/</loc><lastmod>{guides[0]['published']}</lastmod></url>\n" + ''.join(
-            f"  <url><loc>https://datatrends.tech/guides/{g['slug']}.html</loc><lastmod>{g.get('updated', g['published'])}</lastmod></url>\n" for g in guides)
+            f"  <url><loc>https://datatrends.tech/guides/{g['slug']}</loc><lastmod>{g.get('updated', g['published'])}</lastmod></url>\n" for g in guides)
         sm.write_text(s.replace('</urlset>', add + '</urlset>'))
     lt = OUT / 'llms.txt'
     if lt.exists():
         s = lt.read_text().split('\n## Guides')[0].rstrip() + '\n\n## Guides\n' + ''.join(
-            f"- [{g['h1']}](https://datatrends.tech/guides/{g['slug']}.html): {g['desc']}\n" for g in guides)
+            f"- [{g['h1']}](https://datatrends.tech/guides/{g['slug']}): {g['desc']}\n" for g in guides)
         lt.write_text(s)
     print('updated sitemap.xml, llms.txt')
 
