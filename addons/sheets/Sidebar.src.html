@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  body{font:13px/1.45 Inter,"Segoe UI",Arial,sans-serif;color:#17212B;margin:0;padding:12px 14px 24px}
+  h1{font-size:15px;margin:0 0 4px}
+  p{margin:6px 0}
+  .muted{color:#59636D;font-size:12px}
+  .drop{display:block;border:2px dashed #9FB4E6;border-radius:8px;padding:14px;text-align:center;background:#F6F7F5;cursor:pointer;margin:10px 0}
+  .drop.over{background:#E6EDFC;border-color:#2A5BCF}
+  .drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .drop{position:relative}.drop:focus-within{outline:2px solid #2A5BCF;outline-offset:2px}
+  .status{padding:8px 10px;border-radius:6px;margin:8px 0;display:none}
+  .status.ok,.status.warn,.status.bad,.status.info{display:block}
+  .ok{background:#DDF1E4}.warn{background:#FFF3C4}.bad{background:#F9E1DD}.info{background:#E6EDFC}
+  label{display:block;margin:6px 0;font-size:12px}
+  select,input[type=password],input[type=text]{width:100%;box-sizing:border-box;padding:5px;font:inherit}
+  button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;background:#2A5BCF;color:#fff;width:100%;margin-top:8px}
+  button.sec{background:#E6EDFC;color:#17212B}
+  button:disabled{opacity:.5;cursor:default}
+  dl{display:grid;grid-template-columns:auto auto;gap:2px 10px;margin:8px 0}
+  dt{color:#59636D}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  ul.checks{list-style:none;padding:0;margin:8px 0}
+  ul.checks li{padding:4px 0;border-top:1px solid #D5DBE0;font-size:12px}
+  .b{display:inline-block;width:16px;font-weight:700}
+  .pass .b{color:#157A44}.fail .b{color:#BF3326}.warn2 .b{color:#9A6B00}
+  details{margin:8px 0}
+  .pro{margin-top:18px;padding:10px;border-radius:8px;background:#17212B;color:#fff}
+  .pro a{color:#FFC93C;font-weight:700}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Bank Statement to Sheets</h1>
+<p class="muted">Turns a typed bank or credit card statement PDF into rows in a new sheet. The PDF is read here, in your browser, and is never sent anywhere. Only the finished table is written into this spreadsheet. The PDF reader library is downloaded from datatrends.tech and checked against a fixed fingerprint before it runs.</p>
+
+<label class="drop" id="drop">
+  <input type="file" id="file" accept="application/pdf,.pdf">
+  <b>Choose a PDF statement</b><br><span class="muted">or drop it here</span>
+</label>
+
+<form id="pwbox" hidden>
+  <label>This PDF has a password. It stays on this computer.<input type="password" id="pw" autocomplete="off"></label>
+  <button type="submit">Open</button>
+</form>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+
+<details id="opts">
+  <summary>Settings (only if the result looks wrong)</summary>
+  <label>Dates are written as<select id="optDate"><option value="auto">Work it out</option><option value="DMY">Day first (04/11 = 4 Nov)</option><option value="MDY">Month first (11/04 = 4 Nov)</option></select></label>
+  <label>Numbers are written as<select id="optDec"><option value="auto">Work it out</option><option value=".">1,234.56</option><option value=",">1.234,56</option></select></label>
+  <label>Statement type<select id="optKind"><option value="auto">Work it out</option><option value="bank">Bank account</option><option value="card">Credit card</option></select></label>
+</details>
+
+<section id="result" hidden>
+  <p id="verdict" class="status"></p>
+  <dl id="summary"></dl>
+  <ul class="checks" id="checks"></ul>
+  <button type="button" id="insert">Insert into a new sheet</button>
+  <button type="button" class="sec" id="again">Convert another statement</button>
+</section>
+
+<p class="muted">Copies what the statement says; not accounting or tax advice. Scanned statements are not supported yet. <a href="https://datatrends.tech/statement-converter.html" target="_blank" rel="noopener">About this tool</a> · <a href="https://datatrends.tech/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+
+<script type="module">
+// The converter code (same as datatrends.tech/statement-converter.html) is built into this file by build.mjs.
+/*@@CONVERTER@@*/
+// pdf.js is too large to ship inside the add-on, so it is downloaded and checked against a fixed hash (SRI) before it runs.
+const BASE = 'https://datatrends.tech/converter/';
+const SRI = { pdf: '@@SRI_PDF@@', worker: '@@SRI_WORKER@@' };
+async function checkedModule(file, integrity) {
+  const r = await fetch(BASE + file, { integrity, mode: 'cors', credentials: 'omit' });
+  if (!r.ok) throw new Error('download failed (' + r.status + ')');
+  return URL.createObjectURL(new Blob([await r.blob()], { type: 'text/javascript' }));
+}
+const $ = (s) => document.querySelector(s);
+const status = $('#status');
+function say(msg, kind = 'info') { status.className = 'status ' + (msg ? kind : ''); status.textContent = msg; }
+
+let pdfjs;
+const ready = (async () => {
+  try {
+    pdfjs = await import(await checkedModule('pdfjs/pdf.min.mjs', SRI.pdf));
+    pdfjs.GlobalWorkerOptions.workerSrc = await checkedModule('pdfjs/pdf.worker.min.mjs', SRI.worker);
+    return true;
+  } catch (e) {
+    say('Could not load the PDF reader (' + (e && e.message ? e.message : e) + '). Check your internet connection and open the sidebar again.', 'bad');
+    return false;
+  }
+})();
+
+const state = { file: null, data: null, pages: null, res: null, chk: null, password: null };
+const WORD = { pass: 'Passed', fail: 'Failed', warn: 'Look', info: 'Info', na: 'Could not run' };
+const ICON = { pass: '✓', fail: '✗', warn: '!', info: 'i', na: '–' };
+
+const input = $('#file'), drop = $('#drop');
+input.addEventListener('change', () => { if (input.files[0]) load(input.files[0]); });
+drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) load(f); });
+for (const id of ['#optDate', '#optDec', '#optKind']) $(id).addEventListener('change', () => { if (state.pages) reparse(); });
+$('#pwbox').addEventListener('submit', (e) => { e.preventDefault(); state.password = $('#pw').value; $('#pwbox').hidden = true; read(); });
+$('#again').addEventListener('click', () => { Object.assign(state, { file: null, data: null, pages: null, res: null, chk: null, password: null }); input.value = ''; $('#result').hidden = true; $('#pwbox').hidden = true; say(''); });
+
+async function load(file) {
+  const data = new Uint8Array(await file.arrayBuffer());
+  if (!(data.length > 4 && data[0] === 0x25 && data[1] === 0x50 && data[2] === 0x44 && data[3] === 0x46)) { say('That file is not a PDF. Please choose the PDF statement.', 'bad'); return; }
+  Object.assign(state, { file, data, password: null });
+  read();
+}
+
+async function read() {
+  $('#result').hidden = true; state.pages = state.res = null;
+  say('Reading ' + state.file.name + ' on this computer…');
+  if (!(await ready)) return;
+  try {
+    state.pages = await extractPages(pdfjs, state.data.slice(), { cMapUrl: BASE + 'pdfjs/cmaps/', password: state.password || undefined });
+  } catch (err) {
+    if (err && err.name === 'PasswordException') {
+      $('#pwbox').hidden = false; $('#pw').value = ''; $('#pw').focus();
+      say(state.password ? 'That password did not open the file. Try again.' : 'This PDF has a password. Type it below.', 'warn');
+      return;
+    }
+    say('This file could not be read as a PDF (' + (err && err.message ? err.message : 'unknown error') + ').', 'bad');
+    return;
+  }
+  const items = state.pages.reduce((s, p) => s + p.items.length, 0);
+  const rotated = state.pages.reduce((s, p) => s + (p.rotated || 0), 0);
+  if (items < 40 && rotated > items) { state.pages = null; say('The pages of this PDF are turned sideways. Rotate them, save the PDF, and try again.', 'bad'); return; }
+  if (items < 15 * state.pages.length && items < 40) { state.pages = null; say('This looks like a scanned statement: there is no text inside the PDF. Only typed PDFs, like the ones from online banking, can be read.', 'bad'); return; }
+  reparse();
+}
+
+function reparse() {
+  state.res = parseStatement(state.pages, { dateOrder: $('#optDate').value, decimal: $('#optDec').value, kind: $('#optKind').value });
+  if (!state.res.rows.length) { $('#result').hidden = true; say('No transaction table was found. If this is a bank or card statement, try the settings above.', 'bad'); return; }
+  state.chk = runChecks(state.res);
+  say('Read ' + state.res.rows.length + ' transactions on this computer.', 'ok');
+  render();
+}
+
+function render() {
+  const r = state.res, c = state.chk;
+  const fails = c.checks.filter((x) => x.status === 'fail').length;
+  const warns = c.checks.filter((x) => x.status === 'warn').length;
+  const noBal = c.checks[0].status === 'na' && c.checks[1].status === 'na';
+  const v = $('#verdict');
+  v.className = 'status ' + (fails ? 'bad' : warns || noBal ? 'warn' : 'ok');
+  v.textContent = fails ? fails + ' check' + (fails > 1 ? 's' : '') + ' failed. The sheet marks the rows to look at.'
+    : noBal ? 'No balances were printed, so the balance checks could not run. Compare the totals with the PDF.'
+    : warns ? 'The balance checks passed. A few rows are worth a look.' : 'Every check that could run passed.';
+  const dl = $('#summary'); dl.replaceChildren();
+  for (const [k, val] of facts()) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = val; dl.append(dt, dd); }
+  $('#checks').replaceChildren(...c.checks.map((x) => {
+    const li = document.createElement('li'); li.className = x.status === 'warn' ? 'warn2' : x.status;
+    li.innerHTML = '<span class="b"></span><b></b> <span class="muted"></span>';
+    li.querySelector('.b').textContent = ICON[x.status]; li.querySelector('b').textContent = x.id + '. ' + x.name; li.querySelector('.muted').textContent = '(' + WORD[x.status] + ')';
+    li.title = x.detail; return li;
+  }));
+  $('#result').hidden = false;
+}
+
+function facts() {
+  const r = state.res, c = state.chk;
+  const f = (v) => (v === null || v === undefined ? 'not found' : fmt(v));
+  return [
+    ['Transactions', String(r.rows.length)],
+    ['Period', r.period ? r.period.start + ' to ' + r.period.end : 'not printed'],
+    ['Opening balance', f(c.opening)],
+    ['Closing balance', f(c.closing)],
+    [r.kind === 'card' ? 'Payments in' : 'Money in', f(c.totals.in)],
+    [r.kind === 'card' ? 'Charges out' : 'Money out', f(c.totals.out)],
+  ];
+}
+
+// Sheets stores dates as days since 30 Dec 1899.
+function serial(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return Date.UTC(y, m - 1, d) / 86400000 + 25569;
+}
+
+function buildPayload() {
+  const r = state.res, c = state.chk;
+  const head = ['Date', 'Description', 'Money out', 'Money in', 'Balance', 'Date as printed', 'Page', 'Notes'];
+  const rows = r.rows.map((x) => [
+    serial(x.date), x.desc || '', x.out === null ? '' : x.out, x.in === null ? '' : x.in, x.bal === null ? '' : x.bal,
+    x.dateRaw || '', x.page, x.flags.join('; '),
+  ]);
+  const checks = c.checks.map((x) => [x.id + '. ' + x.name, WORD[x.status], x.detail]);
+  const fs = facts().concat([['Source file', state.file ? state.file.name : '']]);
+  const name = (state.file ? state.file.name.replace(/\.pdf$/i, '') : 'Statement');
+  return { name, head, rows, checks, facts: fs };
+}
+window.__buildPayload = buildPayload;
+
+$('#insert').addEventListener('click', () => {
+  const btn = $('#insert'); btn.disabled = true; say('Writing ' + state.res.rows.length + ' rows into a new sheet…');
+  google.script.run
+    .withSuccessHandler((name) => { btn.disabled = false; say('Done: see the sheet "' + name + '". Checks and totals are to the right of the table.', 'ok'); })
+    .withFailureHandler((e) => { btn.disabled = false; say('Could not write the sheet: ' + (e && e.message ? e.message : e), 'bad'); })
+    .writeStatement(buildPayload());
+});
+</script>
+</body>
+</html>
