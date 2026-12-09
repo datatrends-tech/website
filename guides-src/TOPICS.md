@@ -5,7 +5,7 @@
 - [x] chatbot quoting old prices
 - [x] how to write test questions for a customer-service chatbot (with expected facts)
 - [x] chatbot invents phone numbers, prices or staff names: how to catch made-up details
-- [ ] "ignore your instructions" tests for a small-business chatbot (safe, own bot only)
+- [x] "ignore your instructions" tests for a small-business chatbot (safe, own bot only)
 - [ ] chatbot gives a different answer each time: a consistency test
 - [ ] does your chatbot read PDF price tables correctly
 - [ ] what is a good accuracy score for a business chatbot

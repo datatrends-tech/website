@@ -12,6 +12,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [Ignore your instructions chatbot test: 12 messages to try on your own bot](https://datatrends.tech/guides/ignore-your-instructions-chatbot-test): 12 safe messages to test whether your chatbot can be talked into leaking notes, promising discounts or dropping its rules, plus our results from 48 answers.
 - [Is it safe to upload client bank statements to an online converter?](https://datatrends.tech/guides/is-it-safe-to-upload-bank-statements-online-converter): Before a client bank statement goes into an online PDF to Excel converter, run two quick tests: watch the Network tab, then convert offline. With our results.
 - [Is your chatbot making up phone numbers, prices or staff names? A 20-minute test](https://datatrends.tech/guides/chatbot-making-up-phone-numbers-prices): How to test whether a chatbot invents phone numbers, prices or names, using 48 answers we checked, and the quieter problem we found: dodged questions.
 - [How to write test questions for a customer-service chatbot, with the expected facts](https://datatrends.tech/guides/how-to-write-chatbot-test-questions): How to write test questions for a customer service chatbot: expected facts, 'must not say' lines and decline questions, plus a test of what a weaker sheet misses.
