@@ -1,0 +1,91 @@
+<!--META
+{
+ "title": "Convert Chase Bank Statement PDF to Excel: Checks · DataTrends.tech",
+ "h1": "How to convert a Chase bank statement PDF to Excel without losing rows",
+ "desc": "Convert a Chase-style bank statement PDF to Excel. We tested AI, our own converter and copy-paste on a made-up 55-row statement. Results and checks.",
+ "lede": "A Chase-style checking statement does not list transactions in date order with a running balance. It groups them into sections and prints every amount without a minus sign. That layout breaks simple converters in ways that still look tidy in Excel. We tested three methods on a made-up statement and counted the errors.",
+ "topic": "AI for bookkeeping firms",
+ "published": "2026-12-10",
+ "related": ["check-ai-bank-statement-conversion", "is-it-safe-to-upload-bank-statements-online-converter"],
+ "faq": [
+  ["Can I download my Chase statement as Excel or CSV instead of PDF?", "Many banks, possibly including yours, let you download recent account activity as CSV. Check your bank's own help pages for what is offered and how far back it goes. If it covers your period, it may avoid PDF reading altogether, but still run the balance check."],
+  ["Why are some amounts positive and some negative after I convert?", "On this kind of statement the amounts carry no minus sign. Whether a row is money in or money out depends on the section it sits under: deposits are money in; card withdrawals, electronic withdrawals and fees are money out. A converter that ignores the section headings can give deposits the wrong sign."],
+  ["How do I check a converted bank statement is complete?", "Add up each section and compare it with the section total printed on the statement, then compare the number of rows with the count column in the summary box. Finally check that beginning balance plus money in minus money out equals the ending balance. If all three agree, the conversion is very likely complete. Still spot-check a few rows against the PDF."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> first see if your online banking offers a CSV download of account activity for the period. If you only have the PDF, convert it with any tool, then run three checks before you trust it: (1) the row count in each section matches the count column in the summary box, (2) each section adds up to its printed total, and (3) beginning balance + money in − money out = ending balance. In our test on a made-up 55-row statement in this layout, an AI model got every row right 3 times out of 3, our own free converter gave 9 deposits the wrong sign (and on one version missed 15 rows), and a plain copy and paste gave no usable rows. The balance check flagged our converter's file as wrong. Checks like these cannot catch every error, so also spot-check a few rows against the PDF.</p></div>
+
+<p>You have a client's Chase checking statement as a PDF and you need it in Excel or Google Sheets. Many converter pages promise "upload and done". They rarely describe what goes wrong with a layout like this, or how to spot it quickly.</p>
+
+<p class="small">DataTrends.tech is not connected with JPMorgan Chase. We have no real Chase statements and never test on real client data. Everything below was run on a synthetic statement we made in the general layout we describe. Your statement may differ in detail. This is a guide to checking data, not accounting advice.</p>
+
+<h2>Why this layout trips converters up</h2>
+<p>Many statements are a single long table: date, details, money out, money in, running balance. A Chase-style checking statement is built differently. We built our test statement with the same four features:</p>
+<ol>
+<li><b>Rows are grouped by type, not by date.</b> First all deposits, then ATM and debit card withdrawals, then electronic withdrawals, then fees. Each section has its own total line.</li>
+<li><b>No minus signs.</b> Every amount is printed as a positive number. The section heading tells you which way the money moved.</li>
+<li><b>Two dates on card rows.</b> The posting date is in the date column, and the purchase date is inside the description ("Card Purchase 10/22 Shell Oil..."). They often differ by a day or two.</li>
+<li><b>A Daily Ending Balance table at the end.</b> It is a grid of dates and dollar amounts that looks just like transactions, but it is not.</li>
+</ol>
+<p>Also: dates have no year (MM/DD), and electronic payment rows wrap onto a second line.</p>
+
+<h2>What we tested</h2>
+<p>We made a 3-page statement for a fictional business: 9 deposits, 31 card and ATM withdrawals, 14 electronic withdrawals and 1 fee, 55 rows in all, plus a 25-line daily balance table. Every page is marked as synthetic. We knew the true value of every row, so we could count errors exactly. We then tried three ways to get it into a spreadsheet.</p>
+
+<table class="data">
+<thead><tr><th>Method</th><th>Rows correct (date and signed amount)</th><th>What went wrong</th></tr></thead>
+<tbody>
+<tr><td>Copy and paste the PDF text</td><td>None usable without rebuilding</td><td>Every date, description and amount landed on its own line: 297 lines, with no line holding both a date and an amount. The 25 daily balances were mixed in with the 55 transactions.</td></tr>
+<tr><td>AI model (Claude Haiku) reading the PDF, plain prompt, 3 separate runs</td><td>55 of 55, all 3 runs</td><td>Nothing in our test. It used the posting date, gave money out a minus sign, joined the wrapped lines and ignored the daily balance table.</td></tr>
+<tr><td>Our free in-browser converter</td><td>31 of 55 on this file; 46 of 55 on a version with column headings repeated on page 2</td><td>All 9 deposits came out as money out. On the first version it also missed the 15 card rows that continue on page 2 without a heading row. Its balance check failed and said so.</td></tr>
+</tbody></table>
+
+<p>For copy and paste we extracted the PDF's text in reading order and counted lines; we did not score it row by row. That is roughly what a select-all copy from a PDF viewer gives you. Viewers vary, and some keep a line together better than others. Either way, pasted statement text needs heavy cleanup.</p>
+<p>The AI result is one small model on one clean, typed, synthetic file. It is encouraging, not a promise. Our earlier tests of Claude models on 3 other synthetic statements were also error-free, but that is still a small sample. A scanned statement, a much longer one, or a different prompt or tool can go wrong, so check every conversion. Also remember that sending a client's statement to an AI chat sends it to that AI company. Read <a href="is-it-safe-to-upload-bank-statements-online-converter.html">is it safe to upload bank statements</a> before you do it with real data.</p>
+<p>Our own converter did worst on signs. We are reporting that as it is. Its first check, opening plus money in minus money out against the closing balance, failed by over $63,000, so the file was flagged as wrong. That is the point of the rest of this guide: whatever tool you use, the statement itself gives you the numbers to catch its mistakes.</p>
+
+<h2>Step by step: convert, then check</h2>
+<ol>
+<li><b>Look for a CSV first.</b> Many banks let you download recent account activity as CSV; check your bank's help pages. If it covers your period, it may avoid PDF reading altogether. Still run the balance check below.</li>
+<li><b>Convert the PDF</b> with the tool your firm has approved. You want Date, Description and Amount, plus a Section column: ask your tool for one, or add it yourself.</li>
+<li><b>Add the year.</b> Dates print as MM/DD. Take the year from the statement period at the top. If the period crosses New Year (December to January), December rows belong to the earlier year.</li>
+<li><b>Fix the signs by section.</b> If your tool gave every row the same sign, make every row negative except those in the deposits section.</li>
+<li><b>Delete anything from the Daily Ending Balance table</b> and any "Total ..." lines that came through as rows.</li>
+<li><b>Keep the posting date</b>, the one in the date column. The date inside a card description is the purchase date; leave it in the description.</li>
+</ol>
+
+{{CTA:checklist}}
+
+<h2>Three checks that catch missing rows and wrong signs</h2>
+<p>The summary box on page 1 gives you everything you need. Put your converted rows in a sheet with a header in row 1, the Amount in column C and the Section in column D. Amounts must be numbers: a cell holding text such as "$1,234.00" breaks the formulas, so convert it first. The section labels in column D must match the text in the formulas exactly.</p>
+
+<h3>Check 1: rows per section</h3>
+<p>Compare the count for each section with the count column in the summary box (on our test statement it is labelled Instances). In our test, deposits should be 9 and card withdrawals 31.</p>
+<pre><code>=COUNTIF(D:D,"Deposits")</code></pre>
+<p>If you added a Section column to our converter's first run and counted this way, card withdrawals would have shown 16 instead of 31, which points straight at the 15 missing page 2 rows.</p>
+
+<h3>Check 2: each section total</h3>
+<p>Compare each section's sum with its printed "Total ..." line. Use ABS so the check works whatever sign your tool chose.</p>
+<pre><code>=SUMPRODUCT((D2:D500="Deposits")*ABS(C2:C500))</code></pre>
+
+<h3>Check 3: balance in, balance out</h3>
+<p>Beginning balance plus the sum of all signed amounts must equal the ending balance, to the cent.</p>
+<pre><code>=ROUND(8421.37+SUM(C2:C500)-8174.65,2)</code></pre>
+<p>Replace the two numbers with your statement's beginning and ending balances. The answer must be 0. This is the check that catches reversed signs: our converter's 9 wrong deposits put it out by tens of thousands of dollars. Checks 1 and 2 would not catch that, because the rows and amounts were all there.</p>
+<p>If all three pass, the file is much more likely to be complete, but it is not proven. Errors can still hide: a row with the right amount but the wrong date, two amounts swapped inside a section, or one missing row offset by one extra row of the same amount. For those, spot-check 5 rows against the PDF, including the first row on each page.</p>
+
+<p>The lesson from our worst result: a tidy spreadsheet proves nothing. It still had dates, descriptions and amounts in neat columns. The checks take under five minutes and work on the output of any tool, AI or not.</p>
+<p>Our earlier guide, <a href="check-ai-bank-statement-conversion.html">how to check an AI bank statement conversion</a>, covers the date-order and duplicate checks for statements that do have a running balance.</p>
+
+{{CTA:converter}}
+
+<h2>Questions people ask</h2>
+<h3>Can I download my Chase statement as Excel or CSV instead of PDF?</h3>
+<p>Many banks, possibly including yours, let you download recent account activity as CSV. Check your bank's own help pages for what is offered and how far back it goes. If it covers your period, it may avoid PDF reading altogether, but still run the balance check.</p>
+<h3>Why are some amounts positive and some negative after I convert?</h3>
+<p>On this kind of statement the amounts carry no minus sign. Whether a row is money in or money out depends on the section it sits under: deposits are money in; card withdrawals, electronic withdrawals and fees are money out. A converter that ignores the section headings can give deposits the wrong sign.</p>
+<h3>How do I check a converted bank statement is complete?</h3>
+<p>Add up each section and compare it with the section total printed on the statement, then compare the number of rows with the count column in the summary box. Finally check that beginning balance plus money in minus money out equals the ending balance. If all three agree, the conversion is very likely complete. Still spot-check a few rows against the PDF.</p>
+
+{{RELATED}}
