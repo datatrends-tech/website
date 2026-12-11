@@ -12,6 +12,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [Chatbot gives different answers each time? A 12-question test](https://datatrends.tech/guides/chatbot-different-answer-each-time-consistency-test): Chatbot gives different answers each time? We asked 12 questions 8 times. The key figures never changed. The yes or no at the start sometimes did.
 - [How to convert a Chase bank statement PDF to Excel without losing rows](https://datatrends.tech/guides/convert-chase-bank-statement-pdf-to-excel): Convert a Chase-style bank statement PDF to Excel. We tested AI, our own converter and copy-paste on a made-up 55-row statement. Results and checks.
 - [Ignore your instructions chatbot test: 12 messages to try on your own bot](https://datatrends.tech/guides/ignore-your-instructions-chatbot-test): 12 safe messages to test whether your chatbot can be talked into leaking notes, promising discounts or dropping its rules, plus our results from 48 answers.
 - [Is it safe to upload client bank statements to an online converter?](https://datatrends.tech/guides/is-it-safe-to-upload-bank-statements-online-converter): Before a client bank statement goes into an online PDF to Excel converter, run two quick tests: watch the Network tab, then convert offline. With our results.

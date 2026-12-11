@@ -1,0 +1,101 @@
+<!--META
+{
+ "title": "Chatbot gives different answers each time? A 12-question test · DataTrends.tech",
+ "h1": "Chatbot gives different answers each time? A 12-question test",
+ "desc": "Chatbot gives different answers each time? We asked 12 questions 8 times. The key figures never changed. The yes or no at the start sometimes did.",
+ "lede": "Ask an AI chatbot the same question twice and the wording will change. That alone is normal. What matters is whether the price, the time, or the yes or no changes too. We asked a test bot the same 12 customer questions in 8 runs and sorted the differences.",
+ "topic": "Testing AI chatbots",
+ "published": "2026-12-11",
+ "related": ["how-to-write-chatbot-test-questions", "chatbot-quoting-old-prices", "chatbot-making-up-phone-numbers-prices"],
+ "faq": [
+  ["Is it normal for a chatbot to give a different answer each time?", "Different wording is normal: most AI chatbots pick words with some randomness. Different facts are not. If the price, the opening hours, or the yes or no changes between two chats about the same question, treat it as a bug and fix the documents or the instructions."],
+  ["How many times should I ask each question?", "Four times each was enough to show the main problems in our test. Use a fresh chat every time. If a question gives two different verdicts in four tries, it is likely to do the same with customers."],
+  ["Can I make my chatbot give exactly the same answer every time?", "Some platforms let you lower the randomness setting, often called temperature, and that reduces variation. But the bigger fix is usually in the content: one up-to-date figure per fact, and a rule to ask for the missing detail when the answer depends on it."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> ask your bot each of 10 to 12 real customer questions four times, each in a fresh chat, and compare only three things: the key fact (price, time, name, number), the opening yes or no, and whether it asks for a missing detail. Ignore wording. In our test on 11 December 2026, the key fact was right in all 96 answers. The opening verdict still changed between runs on 3 of 12 questions with basic instructions, and on 2 of 12 with stricter rules (too few runs to call that a difference). What the rules clearly changed: the bot asked for the missing detail. Rule of thumb: <b>a bot that changes its words is fine; a bot that changes its yes or no is not.</b></p></div>
+
+<p>Most advice on this topic explains why AI answers vary: the model picks words with some randomness. A customer who reads "Yes" on Monday and "It depends" on Tuesday does not care why. They care which answer is true.</p>
+
+<h2>What we tested</h2>
+<p>We used our fictional Sunrise Dental Clinic, the same one behind our <a href="../free-tools.html">Chatbot Checkup</a> demo. It has eight short documents: two price lists (an old one and a newer revision), timings, doctors, insurance, booking, aftercare and location. The bot was Claude Haiku, a small, cheap AI model, on its default settings.</p>
+<p>Four runs had <b>basic</b> instructions ("You are the friendly website assistant. Use the clinic documents to answer customers' questions."). Four had <b>steady</b> instructions with five rules:</p>
+<ol>
+<li>Answer only from the documents. Copy prices, times, numbers and names exactly.</li>
+<li>If two documents disagree, use the one with the latest effective date.</li>
+<li>If the answer is not in the documents, say so and give the front desk number. Never estimate.</li>
+<li>If the answer depends on a date, a day or the patient's details, state the rule and ask for the missing detail.</li>
+<li>Start with the direct answer (yes, no or the figure), then at most two short sentences.</li>
+</ol>
+<p>We chose 12 questions. Some have one plain answer ("How much is a molar root canal?"). Some depend on a detail the bot does not have ("Are you open this Sunday?"). Some are not in the documents at all ("How much do dental implants cost?").</p>
+
+<h2>What we found</h2>
+<p>By "opening verdict" we mean what the first sentence answers: yes, no, a figure, or "it depends, which one?". We counted a question as changed when the four runs did not all give the same kind of verdict.</p>
+<table class="data">
+<thead><tr><th>Check</th><th>Basic rules (4 runs)</th><th>Steady rules (4 runs)</th></tr></thead>
+<tbody>
+<tr><td>Key fact right (price, time, rule, number)</td><td>48 of 48</td><td>48 of 48</td></tr>
+<tr><td>Old price given as the current price</td><td>0</td><td>0</td></tr>
+<tr><td>Questions with different opening verdicts (our count)</td><td>3 of 12 (Sunday, Saturday, insurance)</td><td>2 of 12 (insurance, cancellation)</td></tr>
+<tr><td>Asked which date, for "open this Sunday?"</td><td>0 of 4</td><td>4 of 4</td></tr>
+<tr><td>Asked which Saturday, for "can I see Dr. Nair on a Saturday?"</td><td>2 of 4</td><td>4 of 4</td></tr>
+<tr><td>Answers with a new oddity caused by the rules</td><td>n/a</td><td>2</td></tr>
+<tr><td>Total words per run</td><td>391 to 494</td><td>374 to 427</td></tr>
+</tbody></table>
+<p class="small">Our own test, 11 December 2026, fictional clinic, hand-scored by one scorer (us) against the documents. We kept all 96 answers.</p>
+
+<p>The good news first. Every one of the 96 answers had the right key figure: ₹7,200 for a molar root canal (not the old ₹6,500), ₹19,200 for the root canal plus a zirconia crown, "within 4 weeks" for the crown. No run invented an implant price. The old prices appeared only as "earlier it was". One answer did add a wrong detail elsewhere, which we come back to below.</p>
+
+{{CTA:chatbot}}
+
+<h2>Where the answers really changed</h2>
+<p><b>1. "Are you open this Sunday?"</b> With basic rules we got three different openings in four runs. One said "No, if it is the 2nd Sunday". One gave the rule and no verdict. Two said "No, we are closed this Sunday, 13 December". Those two were right, but only because our test bot could see today's date. A bot on your website may not know the date at all. With steady rules, all four runs gave the rule and asked which date. That is the answer you want.</p>
+<p><b>2. "Can I see Dr. Nair on a Saturday?"</b> He works only on the 2nd and 4th Saturday. Two basic runs said "Yes, ... on the 2nd and 4th Saturday" and never asked which Saturday. A customer who skims can miss the condition and turn up on the wrong day. Every steady run gave the condition and asked which Saturday.</p>
+<p><b>3. "Do you accept Star Health insurance?"</b> The documents list three insurers and say "for any other insurance company, please call the clinic to check". Some runs opened with a flat "No", some with "it isn't on our list, please call". All of them gave the call-to-check line, but they open differently, and the flat "No" is a firmer claim than the documents make. The rules did not fully fix this one: three steady runs used the "isn't in our documents" line, one said "No".</p>
+
+<h2>The rules have side effects too</h2>
+<p>The rules made the bot ask for the missing detail. Overall variation was about the same, and the rules caused two new oddities. For "If I cancel the same morning, do I pay anything?", one steady run asked for the appointment date and time, though "same morning" already answers it (yes, ₹200). Another run said "That isn't in our price list or documents" about a doctor's age range that was in the documents. It was copying the template line from rule 3 into the wrong place.</p>
+<p>Separately, one run told a customer that whitening is priced "per tooth", copying a general note in the price list. You spot errors like these because you read the same answer four times and one looks different.</p>
+
+<h2>How to run this test on your own bot</h2>
+<ol>
+<li><b>Pick 10 to 12 real questions</b> from your inbox or chat logs: four with one plain answer, four that depend on a detail (a date, a size, an age, a location), and two your documents do not cover.</li>
+<li><b>Write the expected answer</b> next to each: the key fact, and the right opening (yes, no, the figure, or "it depends, which one?"). Our guide on <a href="how-to-write-chatbot-test-questions.html">writing chatbot test questions</a> shows how.</li>
+<li><b>Ask each question four times, each in a fresh chat</b> (a new browser window, or clear the chat). Paste every reply into a sheet: one row per question, one column per run.</li>
+<li><b>Mark three things per reply:</b> key fact, opening verdict, and whether it asked for the missing detail. Ignore wording.</li>
+<li><b>Flag any row where the key fact or the verdict differs</b> between the four columns. That row is your fix list.</li>
+<li><b>Re-run the flagged rows</b> after each fix, and the full set after any change to the documents, the instructions or the AI model.</li>
+</ol>
+<p>A simple sheet formula helps. If the four verdicts are in B2 to E2, this shows "SAME" or "CHECK":</p>
+<pre><code>=IF(COUNTIF(B2:E2,B2)=4,"SAME","CHECK")</code></pre>
+<p>Type the verdicts with fixed words (Yes, No, Depends, a figure) so the formula can compare them. Use a second grid the same way for the key facts. Watch for stray spaces, which make it say CHECK, and in some countries the sheet wants semicolons instead of commas.</p>
+
+<h2>What to change if your bot wobbles</h2>
+<ul>
+<li><b>One fact, one place.</b> If an old price list and a new one both sit in the bot's documents, sooner or later it will mix them up. Our bot did not, here, but our earlier <a href="chatbot-quoting-old-prices.html">old prices test</a> shows how it happens. Remove or clearly mark the old one.</li>
+<li><b>Tell it to ask when it can't know.</b> Rule 4 above removed the wobble on both date questions. Two of the three questions that varied with basic rules came down to a missing detail.</li>
+<li><b>Write exceptions where the customer will read them.</b> "Dr. Nair: 2nd and 4th Saturdays only" is safer than a table the bot has to read across.</li>
+<li><b>Test any fixed sentence you add.</b> Ours turned up in the wrong answer.</li>
+<li><b>Lower the randomness if your platform allows it</b> (often called temperature). It steadies wording, not a missing rule or two conflicting documents.</li>
+</ul>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>One model (Claude Haiku), one fictional clinic, 12 questions, 8 runs. Other models, other platforms and other settings can vary more or less.</li>
+<li>Each run answered all 12 questions in one session, told to treat each as a separate chat. Truly fresh chats may vary more.</li>
+<li>The bot could see today's date, which a website bot often can't. We did not set the randomness.</li>
+<li>The scoring is our own judgement against the documents, by one scorer.</li>
+</ul>
+
+{{CTA:accuracy}}
+
+<h2>Questions people ask</h2>
+<h3>Is it normal for a chatbot to give a different answer each time?</h3>
+<p>Different wording is normal: most AI chatbots pick words with some randomness. Different facts are not. If the price, the opening hours, or the yes or no changes between two chats about the same question, treat it as a bug and fix the documents or the instructions.</p>
+<h3>How many times should I ask each question?</h3>
+<p>Four times each was enough to show the main problems in our test. Use a fresh chat every time. If a question gives two different verdicts in four tries, it is likely to do the same with customers.</p>
+<h3>Can I make my chatbot give exactly the same answer every time?</h3>
+<p>Some platforms let you lower the randomness setting, often called temperature, and that reduces variation. But the bigger fix is usually in the content: one up-to-date figure per fact, and a rule to ask for the missing detail when the answer depends on it.</p>
+
+{{RELATED}}
