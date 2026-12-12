@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/thanks", "/thanks.html", "/statement-converter-thanks", "/statement-converter-thanks.html"],
+  "include": ["/audit-waitlist-thanks", "/audit-waitlist-thanks.html", "/thanks", "/thanks.html", "/statement-converter-thanks", "/statement-converter-thanks.html"],
   "exclude": []
 }
