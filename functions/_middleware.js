@@ -1,4 +1,4 @@
-// Cloudflare Pages: handles the site's two forms (the same HTML still works on Netlify).
+// Cloudflare Pages: handles the site's forms (the same HTML still works on Netlify).
 // Runs only for POST requests. A POST that carries a known "form-name" is checked, saved to the
 // FORMS KV namespace (if bound) and sent by email through the MAILER service binding (if bound),
 // then the visitor is sent to the form's thank-you page. Anything else passes through untouched.
@@ -13,6 +13,11 @@ const FORMS = {
     fields: { email: 254, company: 200, chatbot: 500 },
     required: ['email'],
     next: '/audit-waitlist-thanks',
+  },
+  'chatbot-checklist': {
+    fields: { email: 254, company: 200 },
+    required: ['email'],
+    next: '/chatbot-checklist-thanks',
   },
   'converter-waitlist': {
     fields: { email: 254, banks: 300, volume: 50 },
