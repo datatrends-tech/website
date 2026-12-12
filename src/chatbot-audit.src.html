@@ -78,8 +78,31 @@
     </article>
     <div class="note-box">
       <p><b>Founding clients:</b> the first three Snapshot clients pay <b>$990</b> instead of $1,500, in return for a short testimonial and permission to publish an anonymised case study.</p>
-      <a class="btn btn-primary" href="#contact">Ask for a founding slot</a>
+      <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
     </div>
+  </div>
+</section>
+
+<section class="band" id="waitlist">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Join the waitlist</h2>
+      <p class="lede" style="margin-top:18px">Founding places open on 6 January. The waitlist hears first: 3 Snapshots at $990 instead of $1,500, plus one free re-test after you fix what we find.</p>
+      <ul class="checks">
+        <li>One email on 6 January, no newsletter</li>
+        <li>A free 10-question test if your chatbot is public</li>
+        <li>Leave any time: reply "remove"</li>
+      </ul>
+    </div>
+    <form class="form" name="audit-waitlist" method="POST" action="/audit-waitlist-thanks">
+      <input type="hidden" name="form-name" value="audit-waitlist">
+      <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
+      <label>Work email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Chatbot link (optional)<input name="chatbot" inputmode="url"></label>
+      <button class="btn btn-primary" type="submit">Join the waitlist</button>
+      <p class="small">We use your email only for this. See our <a href="privacy.html">privacy notice</a>.</p>
+    </form>
   </div>
 </section>
 

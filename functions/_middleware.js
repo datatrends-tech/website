@@ -9,6 +9,11 @@ const FORMS = {
     required: ['name', 'email'],
     next: '/thanks',
   },
+  'audit-waitlist': {
+    fields: { email: 254, company: 200, chatbot: 500 },
+    required: ['email'],
+    next: '/audit-waitlist-thanks',
+  },
   'converter-waitlist': {
     fields: { email: 254, banks: 300, volume: 50 },
     required: ['email'],
