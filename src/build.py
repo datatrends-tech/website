@@ -42,7 +42,7 @@ for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ..
 W=pathlib.Path('../site')
 W.joinpath('robots.txt').write_text("User-agent: *\nAllow: /\n\nSitemap: https://datatrends.tech/sitemap.xml\n")
 import datetime; today=datetime.date.today().isoformat()
-urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','chatbot-audit','sample-report','trust','free-tools','statement-converter','books','privacy'])
+urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','chatbot-audit','chatbot-checklist','sample-report','trust','free-tools','statement-converter','books','privacy'])
 W.joinpath('sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 W.joinpath('llms.txt').write_text("""# DataTrends
 > DataTrends (datatrends.tech) is run by Dr Kanthi Kiran Sirra (PhD in AI). We test AI assistants and chatbots for accuracy before a firm's clients rely on them, and we build document automation for accounting and bookkeeping firms. Work is remote, for firms worldwide.
