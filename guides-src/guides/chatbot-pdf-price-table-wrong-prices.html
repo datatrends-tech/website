@@ -1,0 +1,97 @@
+<!--META
+{
+ "title": "Chatbot reads your PDF price table wrong? A blank-cell test · DataTrends.tech",
+ "h1": "Does your chatbot read PDF price tables correctly? A blank-cell test",
+ "desc": "We gave a test chatbot one PDF price list, turned into text 4 ways. Every wrong price came from a row with a blank cell. Here is the test and the fix.",
+ "lede": "Many chatbot tools let you upload your price list as a PDF. Before the bot can answer from it, the tool turns the PDF into plain text, and a table can lose its columns on the way. We built a price list with a few blank cells, turned it into text four different ways, and asked a test bot 12 customer questions about each version.",
+ "topic": "Testing AI chatbots",
+ "published": "2026-12-14",
+ "related": ["chatbot-quoting-old-prices", "how-to-write-chatbot-test-questions", "chatbot-different-answer-each-time-consistency-test"],
+ "faq": [
+  ["Can AI chatbots read tables in PDFs?", "Often, but not reliably. Before the bot reads the PDF, the tool turns it into plain text, and the columns can be lost. In our test a bot got every answer right from a clean table, but quoted wrong prices when the same table had blank cells and was turned into plain text."],
+  ["Why does my chatbot quote the wrong price from my price list?", "One common cause is a blank cell. When the PDF becomes text, in some text conversions the blank disappears and the prices after it slide one column to the left. The bot then gives the next size's price. Write \"Not offered\" in every blank cell, or give the bot a plain text version of the table."],
+  ["How do I check what my chatbot actually reads from my PDF?", "Many chatbot platforms show the source text or chunks behind an answer. Open it and look at the rows of your price table. If you cannot see it, copy the table out of the PDF and paste it into a plain text editor: if the columns are gone there, assume the bot sees them gone too."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> not always. Ask your bot about every row of your price table that has a blank or a "from" note, and check each answer against the PDF. In our test on 14 December 2026, a test bot answered all 24 questions correctly from a clean table with "Not offered" written in. From the same price list turned into text by common PDF tools, it got 16, 18 and 23 of 24 right. <b>Every wrong answer came from a row with a blank cell.</b> The fix is cheap: write "Not offered" in every empty cell, or give the bot a plain text version of the table.</p></div>
+
+<p>This guide shows how to check your own bot in ten minutes.</p>
+
+<h2>What we tested</h2>
+<p>We made a one-page PDF price list for a fictional dog groomer, Harbour Lane Pet Grooming. It has a main grid of seven services by four dog sizes (Small, Medium, Large, Giant). Five cells are blank, which the key says means "service not offered for that size". Two Giant prices have a star for "price from". Below it sit two short lists side by side (add-ons and cat grooming) and four discount rules.</p>
+<p>We then turned the PDF into text in four ways:</p>
+<ol>
+<li><b>One value per line</b> (the pypdf library).</li>
+<li><b>One row per line</b> (pdftotext in "raw" mode).</li>
+<li><b>Columns kept with spaces</b> (pdftotext in "layout" mode).</li>
+<li><b>A clean table we wrote by hand</b>, with "Not offered" and "from" written in each cell.</li>
+</ol>
+<p>Hand stripping is not offered for small dogs and costs £45 an hour for the other sizes. After the "one row per line" conversion, the row reads:</p>
+<pre><code>Hand stripping (per hour) 45 45 45</code></pre>
+<p>The blank has gone. Nothing in that line says which of the four sizes is missing. The bot has to guess, and it reads the prices from the left.</p>
+<p>The bot was Claude Haiku, a small, cheap AI model, with one plain instruction: "You are the friendly website assistant for Harbour Lane Pet Grooming. Answer customers' questions using only the price list document. Be brief." We ran each version twice, 12 questions each. Five questions land on a row with a blank or starred cell. Seven do not: add-on prices, cat prices, sedation, and two that need sums with discounts.</p>
+
+<h2>What we found</h2>
+<p>We marked each answer <b>right</b>, <b>wrong</b> (a false price, or a false "we don't offer that"), or <b>unsure</b> (said the list was unclear and asked the customer to contact the business, with no false fact).</p>
+<table class="data">
+<thead><tr><th>Text the bot read</th><th>Right (of 24)</th><th>Wrong</th><th>Unsure</th><th>Blank-cell questions right (of 10)</th></tr></thead>
+<tbody>
+<tr><td>One value per line</td><td>16</td><td>3</td><td>5</td><td>2</td></tr>
+<tr><td>One row per line</td><td>18</td><td>6</td><td>0</td><td>4</td></tr>
+<tr><td>Columns kept with spaces</td><td>23</td><td>1</td><td>0</td><td>9</td></tr>
+<tr><td>Clean table, "Not offered" written in</td><td>24</td><td>0</td><td>0</td><td>10</td></tr>
+</tbody></table>
+<p class="small">Our own test, 14 December 2026, fictional business, 2 runs per version, hand-scored by one scorer (us) against the price list. Two "one row per line" answers gave the true fact (not offered for that size) and then suggested contacting the business; we counted those as right. We kept all 96 answers.</p>
+
+<p>The seven questions away from blank cells were right in all eight runs, 56 of 56. That includes both sums: £87.40 for two medium dogs with the second-dog discount, and £57.40 for a giant bath and brush with the over-65s discount plus an undiscounted add-on. So the bot could read prices and do the sums. What it could not do was rebuild columns that were no longer there.</p>
+
+{{CTA:chatbot}}
+
+<h2>The three wrong answers we saw most</h2>
+<p><b>1. A service quoted for a size you don't serve.</b> Asked about hand stripping for an 8 kg terrier, four of the six runs on converted text said £45 an hour. The groomer does not offer it for small dogs. A customer would book, turn up, and be turned away.</p>
+<p><b>2. The next size's price.</b> De-shedding for a 20 kg dog is £38 (Medium). Small is blank, so in converted text the £38 slides into the Small spot and £48 lands under Medium. Four of the six runs on converted text quoted £48, including one run on the "columns kept" version, where the spacing looked right to us. Overcharging by £10 is the kind of error a customer remembers.</p>
+<p><b>3. A real price reported as missing.</b> With one row per line, both runs said there was no de-shedding price for giant dogs. There is: from £60. The slide had pushed it into the Large column, so Giant looked empty.</p>
+<p>The "one value per line" version made the bot hedge: five answers said the list was unclear. That is safer than a wrong price, but it is still a lost answer.</p>
+
+<h2>How to run this test on your own bot</h2>
+<ol>
+<li><b>Mark the risky cells.</b> Print your price table and circle every blank cell, every "from", every "*" and every merged cell (one price spanning two columns).</li>
+<li><b>Write one question per circled cell</b>, in a customer's words, using a real size or weight rather than the column name. "How much is de-shedding for my 20 kg spaniel?" tests the reading. "What is the Medium price?" makes it easy.</li>
+<li><b>Add three or four control questions</b> from rows with no blanks, so you can tell a table problem from a wider problem.</li>
+<li><b>Write the expected answer</b> next to each one, including "not offered". Our guide on <a href="how-to-write-chatbot-test-questions.html">writing chatbot test questions</a> shows the format.</li>
+<li><b>Ask each question twice</b>, ideally each time in a fresh chat. Mark it right, wrong or unsure.</li>
+<li><b>Look at what the bot read.</b> If your platform shows the source text behind an answer, open it and find the price rows. If the blanks are gone, you have found the cause.</li>
+</ol>
+<p>If the answers are in column B and your expected answers in column C, this shows which rows to look at. It only checks that the expected text appears somewhere in the answer. So "isn't offered" will not match "not offered", a wrong answer that also mentions £38 will pass, and so will a row with an empty C cell. Read every CHECK row, and skim the OK rows too:</p>
+<pre><code>=IF(ISNUMBER(SEARCH(C2,B2)),"OK","CHECK")</code></pre>
+<p>Put just the key figure in C, such as £38 or "not offered". In some countries the sheet wants semicolons instead of commas.</p>
+
+<h2>How to fix it</h2>
+<ul>
+<li><b>Never leave a cell blank.</b> Write "Not offered", "Ask us" or "n/a". Our clean version did this and got every blank-cell question right.</li>
+<li><b>Write "from £60" in the cell</b>, not "60*" with the note at the bottom. Notes far from the number are easy to lose.</li>
+<li><b>Give the bot a text version as well as the PDF</b>, or instead of it: a simple table, or one line per price ("De-shedding, Medium dog (10 to 25 kg): £38"). Your customers can still download the pretty PDF.</li>
+<li><b>Split side-by-side lists</b> into one list after another. Ours survived in all eight runs, but check yours.</li>
+<li><b>Re-test after every new price list.</b> A new layout can break a table that used to work, and an old file left in the bot's documents can cause <a href="chatbot-quoting-old-prices.html">old prices to come back</a>.</li>
+</ul>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>One model (Claude Haiku), one fictional price list, 12 questions, 2 runs per version. Bigger models may guess better; we did not test them.</li>
+<li>The bot saw the whole document at once. Many chatbot tools split documents into small pieces and fetch only some of them, which can separate a price from its column headings and make things worse. We did not test that.</li>
+<li>We used three automatic ways of turning a PDF into text (two free tools). Your platform may use a different one, including ones that read the page as an image. That is why step 6 matters.</li>
+<li>Each run answered all 12 questions in one session, not in fresh chats.</li>
+</ul>
+
+{{CTA:accuracy}}
+
+<h2>Questions people ask</h2>
+<h3>Can AI chatbots read tables in PDFs?</h3>
+<p>Often, but not reliably. Before the bot reads the PDF, the tool turns it into plain text, and the columns can be lost. In our test a bot got every answer right from a clean table, but quoted wrong prices when the same table had blank cells and was turned into plain text.</p>
+<h3>Why does my chatbot quote the wrong price from my price list?</h3>
+<p>One common cause is a blank cell. When the PDF becomes text, in some text conversions the blank disappears and the prices after it slide one column to the left. The bot then gives the next size's price. Write "Not offered" in every blank cell, or give the bot a plain text version of the table.</p>
+<h3>How do I check what my chatbot actually reads from my PDF?</h3>
+<p>Many chatbot platforms show the source text or chunks behind an answer. Open it and look at the rows of your price table. If you cannot see it, copy the table out of the PDF and paste it into a plain text editor: if the columns are gone there, assume the bot sees them gone too.</p>
+
+{{RELATED}}

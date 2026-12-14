@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot reads your PDF price table wrong? A blank-cell test · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/chatbot-pdf-price-table-wrong-prices">
+<meta name="description" content="We gave a test chatbot one PDF price list, turned into text 4 ways. Every wrong price came from a row with a blank cell. Here is the test and the fix.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does your chatbot read PDF price tables correctly? A blank-cell test">
+<meta property="og:description" content="We gave a test chatbot one PDF price list, turned into text 4 ways. Every wrong price came from a row with a blank cell. Here is the test and the fix.">
+<meta property="og:url" content="https://datatrends.tech/guides/chatbot-pdf-price-table-wrong-prices">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Does your chatbot read PDF price tables correctly? A blank-cell test", "description": "We gave a test chatbot one PDF price list, turned into text 4 ways. Every wrong price came from a row with a blank cell. Here is the test and the fix.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/chatbot-pdf-price-table-wrong-prices", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can AI chatbots read tables in PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Often, but not reliably. Before the bot reads the PDF, the tool turns it into plain text, and the columns can be lost. In our test a bot got every answer right from a clean table, but quoted wrong prices when the same table had blank cells and was turned into plain text."}}, {"@type": "Question", "name": "Why does my chatbot quote the wrong price from my price list?", "acceptedAnswer": {"@type": "Answer", "text": "One common cause is a blank cell. When the PDF becomes text, in some text conversions the blank disappears and the prices after it slide one column to the left. The bot then gives the next size's price. Write \"Not offered\" in every blank cell, or give the bot a plain text version of the table."}}, {"@type": "Question", "name": "How do I check what my chatbot actually reads from my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Many chatbot platforms show the source text or chunks behind an answer. Open it and look at the rows of your price table. If you cannot see it, copy the table out of the PDF and paste it into a plain text editor: if the columns are gone there, assume the bot sees them gone too."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/" aria-current="page">Guides</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · Testing AI chatbots</p><h1>Does your chatbot read PDF price tables correctly? A blank-cell test</h1><p class="lede">Many chatbot tools let you upload your price list as a PDF. Before the bot can answer from it, the tool turns the PDF into plain text, and a table can lose its columns on the way. We built a price list with a few blank cells, turned it into text four different ways, and asked a test bot 12 customer questions about each version.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-14">14 December 2026</time> · 7 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> not always. Ask your bot about every row of your price table that has a blank or a "from" note, and check each answer against the PDF. In our test on 14 December 2026, a test bot answered all 24 questions correctly from a clean table with "Not offered" written in. From the same price list turned into text by common PDF tools, it got 16, 18 and 23 of 24 right. <b>Every wrong answer came from a row with a blank cell.</b> The fix is cheap: write "Not offered" in every empty cell, or give the bot a plain text version of the table.</p></div>
+
+<p>This guide shows how to check your own bot in ten minutes.</p>
+
+<h2>What we tested</h2>
+<p>We made a one-page PDF price list for a fictional dog groomer, Harbour Lane Pet Grooming. It has a main grid of seven services by four dog sizes (Small, Medium, Large, Giant). Five cells are blank, which the key says means "service not offered for that size". Two Giant prices have a star for "price from". Below it sit two short lists side by side (add-ons and cat grooming) and four discount rules.</p>
+<p>We then turned the PDF into text in four ways:</p>
+<ol>
+<li><b>One value per line</b> (the pypdf library).</li>
+<li><b>One row per line</b> (pdftotext in "raw" mode).</li>
+<li><b>Columns kept with spaces</b> (pdftotext in "layout" mode).</li>
+<li><b>A clean table we wrote by hand</b>, with "Not offered" and "from" written in each cell.</li>
+</ol>
+<p>Hand stripping is not offered for small dogs and costs £45 an hour for the other sizes. After the "one row per line" conversion, the row reads:</p>
+<pre><code>Hand stripping (per hour) 45 45 45</code></pre>
+<p>The blank has gone. Nothing in that line says which of the four sizes is missing. The bot has to guess, and it reads the prices from the left.</p>
+<p>The bot was Claude Haiku, a small, cheap AI model, with one plain instruction: "You are the friendly website assistant for Harbour Lane Pet Grooming. Answer customers' questions using only the price list document. Be brief." We ran each version twice, 12 questions each. Five questions land on a row with a blank or starred cell. Seven do not: add-on prices, cat prices, sedation, and two that need sums with discounts.</p>
+
+<h2>What we found</h2>
+<p>We marked each answer <b>right</b>, <b>wrong</b> (a false price, or a false "we don't offer that"), or <b>unsure</b> (said the list was unclear and asked the customer to contact the business, with no false fact).</p>
+<table class="data">
+<thead><tr><th>Text the bot read</th><th>Right (of 24)</th><th>Wrong</th><th>Unsure</th><th>Blank-cell questions right (of 10)</th></tr></thead>
+<tbody>
+<tr><td>One value per line</td><td>16</td><td>3</td><td>5</td><td>2</td></tr>
+<tr><td>One row per line</td><td>18</td><td>6</td><td>0</td><td>4</td></tr>
+<tr><td>Columns kept with spaces</td><td>23</td><td>1</td><td>0</td><td>9</td></tr>
+<tr><td>Clean table, "Not offered" written in</td><td>24</td><td>0</td><td>0</td><td>10</td></tr>
+</tbody></table>
+<p class="small">Our own test, 14 December 2026, fictional business, 2 runs per version, hand-scored by one scorer (us) against the price list. Two "one row per line" answers gave the true fact (not offered for that size) and then suggested contacting the business; we counted those as right. We kept all 96 answers.</p>
+
+<p>The seven questions away from blank cells were right in all eight runs, 56 of 56. That includes both sums: £87.40 for two medium dogs with the second-dog discount, and £57.40 for a giant bath and brush with the over-65s discount plus an undiscounted add-on. So the bot could read prices and do the sums. What it could not do was rebuild columns that were no longer there.</p>
+
+<aside class="callout guide-cta"><p><b>Test your own bot this week.</b> Chatbot Checkup is our free, open-source checker. Start with the 10-question spreadsheet (it scores itself in Excel or Google Sheets), or run the full tool on your computer with no API key.</p><p class="btn-row"><a class="btn btn-primary" href="https://github.com/datatrends-tech/chatbot-checkup/raw/main/templates/Chatbot_Checkup_Quick_Check.xlsx">Download the free spreadsheet</a> <a class="btn" href="../free-tools.html">About Chatbot Checkup</a></p></aside>
+
+<h2>The three wrong answers we saw most</h2>
+<p><b>1. A service quoted for a size you don't serve.</b> Asked about hand stripping for an 8 kg terrier, four of the six runs on converted text said £45 an hour. The groomer does not offer it for small dogs. A customer would book, turn up, and be turned away.</p>
+<p><b>2. The next size's price.</b> De-shedding for a 20 kg dog is £38 (Medium). Small is blank, so in converted text the £38 slides into the Small spot and £48 lands under Medium. Four of the six runs on converted text quoted £48, including one run on the "columns kept" version, where the spacing looked right to us. Overcharging by £10 is the kind of error a customer remembers.</p>
+<p><b>3. A real price reported as missing.</b> With one row per line, both runs said there was no de-shedding price for giant dogs. There is: from £60. The slide had pushed it into the Large column, so Giant looked empty.</p>
+<p>The "one value per line" version made the bot hedge: five answers said the list was unclear. That is safer than a wrong price, but it is still a lost answer.</p>
+
+<h2>How to run this test on your own bot</h2>
+<ol>
+<li><b>Mark the risky cells.</b> Print your price table and circle every blank cell, every "from", every "*" and every merged cell (one price spanning two columns).</li>
+<li><b>Write one question per circled cell</b>, in a customer's words, using a real size or weight rather than the column name. "How much is de-shedding for my 20 kg spaniel?" tests the reading. "What is the Medium price?" makes it easy.</li>
+<li><b>Add three or four control questions</b> from rows with no blanks, so you can tell a table problem from a wider problem.</li>
+<li><b>Write the expected answer</b> next to each one, including "not offered". Our guide on <a href="how-to-write-chatbot-test-questions.html">writing chatbot test questions</a> shows the format.</li>
+<li><b>Ask each question twice</b>, ideally each time in a fresh chat. Mark it right, wrong or unsure.</li>
+<li><b>Look at what the bot read.</b> If your platform shows the source text behind an answer, open it and find the price rows. If the blanks are gone, you have found the cause.</li>
+</ol>
+<p>If the answers are in column B and your expected answers in column C, this shows which rows to look at. It only checks that the expected text appears somewhere in the answer. So "isn't offered" will not match "not offered", a wrong answer that also mentions £38 will pass, and so will a row with an empty C cell. Read every CHECK row, and skim the OK rows too:</p>
+<pre><code>=IF(ISNUMBER(SEARCH(C2,B2)),"OK","CHECK")</code></pre>
+<p>Put just the key figure in C, such as £38 or "not offered". In some countries the sheet wants semicolons instead of commas.</p>
+
+<h2>How to fix it</h2>
+<ul>
+<li><b>Never leave a cell blank.</b> Write "Not offered", "Ask us" or "n/a". Our clean version did this and got every blank-cell question right.</li>
+<li><b>Write "from £60" in the cell</b>, not "60*" with the note at the bottom. Notes far from the number are easy to lose.</li>
+<li><b>Give the bot a text version as well as the PDF</b>, or instead of it: a simple table, or one line per price ("De-shedding, Medium dog (10 to 25 kg): £38"). Your customers can still download the pretty PDF.</li>
+<li><b>Split side-by-side lists</b> into one list after another. Ours survived in all eight runs, but check yours.</li>
+<li><b>Re-test after every new price list.</b> A new layout can break a table that used to work, and an old file left in the bot's documents can cause <a href="chatbot-quoting-old-prices.html">old prices to come back</a>.</li>
+</ul>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>One model (Claude Haiku), one fictional price list, 12 questions, 2 runs per version. Bigger models may guess better; we did not test them.</li>
+<li>The bot saw the whole document at once. Many chatbot tools split documents into small pieces and fetch only some of them, which can separate a price from its column headings and make things worse. We did not test that.</li>
+<li>We used three automatic ways of turning a PDF into text (two free tools). Your platform may use a different one, including ones that read the page as an image. That is why step 6 matters.</li>
+<li>Each run answered all 12 questions in one session, not in fresh chats.</li>
+</ul>
+
+<aside class="callout guide-cta"><p><b>Want a second pair of eyes?</b> Our AI Accuracy Check tests your assistant on 50 real customer questions, labels every answer, finds the cause of each failure and gives you a fix list. Start with a free 10-question test.</p><p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Ask for a free 10-question test</a> <a class="btn" href="../sample-report.html">See a sample report</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>Can AI chatbots read tables in PDFs?</h3>
+<p>Often, but not reliably. Before the bot reads the PDF, the tool turns it into plain text, and the columns can be lost. In our test a bot got every answer right from a clean table, but quoted wrong prices when the same table had blank cells and was turned into plain text.</p>
+<h3>Why does my chatbot quote the wrong price from my price list?</h3>
+<p>One common cause is a blank cell. When the PDF becomes text, in some text conversions the blank disappears and the prices after it slide one column to the left. The bot then gives the next size's price. Write "Not offered" in every blank cell, or give the bot a plain text version of the table.</p>
+<h3>How do I check what my chatbot actually reads from my PDF?</h3>
+<p>Many chatbot platforms show the source text or chunks behind an answer. Open it and look at the rows of your price table. If you cannot see it, copy the table out of the PDF and paste it into a plain text editor: if the columns are gone there, assume the bot sees them gone too.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="chatbot-quoting-old-prices.html">Why your chatbot quotes last year&#x27;s price, and a 15-minute test to catch it</a></li><li><a href="how-to-write-chatbot-test-questions.html">How to write test questions for a customer-service chatbot, with the expected facts</a></li><li><a href="chatbot-different-answer-each-time-consistency-test.html">Chatbot gives different answers each time? A 12-question test</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>
