@@ -3,10 +3,10 @@ HEADER='''<a href="#main" class="skip">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="index.html"><img src="mark.svg" alt="" width="44" height="29">DataTrends</a>
 <nav class="site-nav" aria-label="Main">
-<a href="index.html#services"{s}>Services</a><a href="chatbot-audit.html"{a}>Chatbot audit</a><a href="sample-report.html"{r}>Sample report</a><a href="trust.html"{t}>Security</a><a href="free-tools.html"{f}>Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a>
-<a class="btn btn-primary" href="index.html#contact">Free 10-question test</a>
+<a href="index.html#services"{s}>Services</a><a href="chatbot-audit.html"{a}>Chatbot audit</a><a href="sample-report.html"{r}>Sample report</a><a href="trust.html"{t}>Security</a><a href="free-tools.html"{f}>Free tool</a><a href="guides/">Guides</a><a href="expert-book.html"{b}>Books</a><a href="index.html#about">About</a>
+{{CTA}}
 </nav></div>
-<div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="chatbot-audit.html">Chatbot audit</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>'''
+<div class="wrap mobile-nav" aria-label="Pages"><a href="index.html#services">Services</a><a href="chatbot-audit.html">Chatbot audit</a><a href="sample-report.html">Sample report</a><a href="trust.html">Security</a><a href="free-tools.html">Free tool</a><a href="guides/">Guides</a><a href="expert-book.html">Books</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></div></header>'''
 FOOTER='''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="logo" href="index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
@@ -33,8 +33,9 @@ def strips():
 for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ../site
     name=src.name.replace('.src','')
     h=src.read_text()
-    cur={'chatbot-audit.html':'a','index.html':'s','sample-report.html':'r','trust.html':'t','free-tools.html':'f'}.get(name,'')
-    hdr=HEADER.format(**{k:(' aria-current="page"' if k==cur else '') for k in 'asrtf'})
+    cur={'chatbot-audit.html':'a','index.html':'s','sample-report.html':'r','trust.html':'t','free-tools.html':'f','expert-book.html':'b'}.get(name,'')
+    hdr=HEADER.format(**{k:(' aria-current="page"' if k==cur else '') for k in 'asrtfb'})
+    hdr=hdr.replace('{CTA}','<a class="btn btn-primary" href="#contact">Get a Book Plan</a>' if cur=='b' else '<a class="btn btn-primary" href="index.html#contact">Free 10-question test</a>')
     h=h.replace('{{HEADER}}',hdr).replace('{{FOOTER}}',FOOTER).replace('{{STRIPS}}',strips())
     pathlib.Path('../site',name).write_text(h)
     print('built',name)
