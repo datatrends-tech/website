@@ -8,7 +8,7 @@
 - [x] "ignore your instructions" tests for a small-business chatbot (safe, own bot only)
 - [x] chatbot gives a different answer each time: a consistency test
 - [x] does your chatbot read PDF price tables correctly
-- [ ] what is a good accuracy score for a business chatbot
+- [x] what is a good accuracy score for a business chatbot
 - [ ] re-testing your chatbot after switching AI model
 - [ ] law firms: checking AI output for fake case citations (process only, no legal advice)
 

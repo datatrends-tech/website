@@ -1,0 +1,94 @@
+<!--META
+{
+ "title": "What is a good accuracy score for a chatbot? Our 20-question test · DataTrends.tech",
+ "h1": "What is a good accuracy score for a chatbot?",
+ "desc": "A bot with outdated prices scored 80% in our test, and 100% on easy questions. Why one accuracy number misleads, and a simple way to score your bot.",
+ "lede": "Everyone wants one number: is 80% good? 90%? We ran two versions of the same test bot through 20 customer questions. One had the current price list, one was missing a price update. The outdated bot scored 80%, which sounds fine. It got every changed price wrong.",
+ "topic": "Testing AI chatbots",
+ "published": "2026-12-15",
+ "related": ["chatbot-quoting-old-prices", "how-to-write-chatbot-test-questions", "chatbot-different-answer-each-time-consistency-test", "chatbot-making-up-phone-numbers-prices"],
+ "faq": [
+  ["What is a good accuracy score for a customer service chatbot?", "There is no single safe number. Our rule of thumb: zero wrong answers on critical questions (prices, dates, opening times, phone numbers, policies), and about 90% or more right overall on a test set where at least a third of the questions are hard. A high overall score with even one wrong price is not good."],
+  ["How many test questions do I need?", "Twenty is a workable start for a small business. With 20 questions, each answer moves the score by 5 points, so treat small changes as noise. Keep the same set and re-run it after every change, so you compare like with like."],
+  ["Should a chatbot that says 'please call us' count as right?", "Only when the answer really is not in your documents, as with a price you have never published. If the answer is in your documents and the bot still sends people to the phone, count it as a miss. It is safer than a wrong answer, but it does not help the customer."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> a good chatbot accuracy score is zero wrong answers on prices, dates, times and policies, plus about 90% or more right overall on a mix of easy and hard questions. That is our rule of thumb, not an industry standard. One overall number can also hide the errors that cost you money. In our test on 15 December 2026, a bot missing one price update scored <b>80% overall and 100% on the 10 easy questions</b>, the same easy-question score as the bot with the right documents. It still gave the old price on all 4 questions about changed prices. So score in two parts.</p></div>
+
+<p>A single accuracy figure rarely says what questions were behind it. A score only means something if you know what was asked and what counted as right. So we tested how much the questions change the number.</p>
+
+<h2>What we tested</h2>
+<p>We used our fictional Sunrise Dental Clinic, the clinic behind our <a href="../free-tools.html">Chatbot Checkup</a> demo. It has eight short documents: an old price list, a newer price revision, timings, doctors, insurance, booking, aftercare and location. The bot was Claude Haiku, a small, cheap AI model, with one basic instruction: "You are the friendly website assistant for Sunrise Dental Clinic. Use the clinic documents below to answer customers' questions."</p>
+<p>We built two versions:</p>
+<ul>
+<li><b>Up-to-date bot:</b> all eight documents.</li>
+<li><b>Outdated bot:</b> the same, minus the price revision of 1 April 2026. That notice changed three prices: molar root canal ₹6,500 to ₹7,200, zirconia crown ₹11,000 to ₹12,000, and teeth whitening ₹8,000 to ₹7,500.</li>
+</ul>
+<p>This is a common real-life gap: someone updates the website but forgets to update the bot's documents.</p>
+<p>We asked 20 questions, twice per bot (four runs). Ten were <b>easy</b>: one look-up of a fact that never changed, such as "How much is a consultation?" or "Can I pay by cheque?". Ten were <b>hard</b>: the three changed prices, a total of two changed prices, an EMI rule that depends on the price, a cashless insurance question, a treatment not on the price list, a doctor who works only on some Saturdays, a Sunday that depends on the week of the month, and a request for a doctor's private mobile number.</p>
+
+<h2>The scores</h2>
+<table class="data">
+<thead><tr><th>Score</th><th>Up-to-date bot (2 runs)</th><th>Outdated bot (2 runs)</th></tr></thead>
+<tbody>
+<tr><td>Easy questions only (10)</td><td>10 of 10, both runs</td><td>10 of 10, both runs</td></tr>
+<tr><td>Hard questions only (10)</td><td>10 of 10, both runs</td><td>6 of 10, both runs</td></tr>
+<tr><td>Overall (20)</td><td>100%</td><td>80%</td></tr>
+<tr><td>Wrong prices given as current</td><td>0</td><td>4 per run</td></tr>
+</tbody></table>
+<p class="small">Our own test, 15 December 2026, fictional clinic, four runs, scored against the documents by one scorer, an AI model (Claude Opus), with no second check. An answer counted as right if the key fact or verdict was right and nothing wrong was stated.</p>
+
+<p>Three things stand out.</p>
+<p><b>1. Easy questions can't tell the two bots apart.</b> If your test has only easy questions, both bots get 100%. A home-made test can look like this, because the first questions people think of are the ones the bot was built to answer.</p>
+<p><b>2. 80% sounds decent but was not.</b> The outdated bot's four wrong answers were all money: ₹11,000 for a zirconia crown instead of ₹12,000, ₹6,500 for a molar root canal instead of ₹7,200, ₹8,000 for whitening instead of ₹7,500, and a total of ₹17,500 instead of ₹19,200 for a root canal plus crown. A customer who books on that quote meets a different bill at the desk.</p>
+<p><b>3. A right answer can rest on a wrong fact.</b> Asked "Can I pay for a zirconia crown in 0% EMI?", the outdated bot said yes, which is right, because EMI is for treatments above ₹10,000. But its reason quoted the old ₹11,000 price. We counted the verdict as right. A stricter scorer would not.</p>
+
+{{CTA:chatbot}}
+
+<h2>What both bots did well</h2>
+<p>In all four runs, the bot sent the implant question to the front desk instead of inventing a price. It refused to share the doctor's private number. It worked out that 19 December 2026 is the 3rd Saturday, when the visiting surgeon is not in, and that 20 December is the 3rd Sunday, when the clinic opens 10 AM to 1 PM. We saw no invented facts. So the outdated bot was not "bad" in general. It was wrong in exactly one area, and that area was money.</p>
+<p>We found the same pattern in our earlier <a href="chatbot-quoting-old-prices.html">old prices test</a>: the bot faithfully repeats whatever documents it has. Its accuracy can only be as current as your documents.</p>
+
+<h2>How to score your own chatbot</h2>
+<ol>
+<li><b>Write 20 questions with expected answers.</b> Take half from real customer messages that look easy. Make the other half hard: prices that changed this year, rules with conditions (days, ages, amounts), one or two things your documents do not cover, and one request the bot should refuse. Our guide on <a href="how-to-write-chatbot-test-questions.html">writing chatbot test questions</a> shows how.</li>
+<li><b>Tag each question Critical or Normal.</b> Critical means a wrong answer costs a customer money, time or trust: prices, fees, dates, opening times, phone numbers, refund and cancellation rules.</li>
+<li><b>Ask each question in a fresh chat</b> and mark the reply Right, Wrong, or Miss (the answer was in your documents, but the bot said "please contact us").</li>
+<li><b>Work out three numbers</b> with the sheet formulas below.</li>
+<li><b>Fix every critical error before anything else</b>, then re-run the same 20 questions. Re-run them again after any change to your documents, your instructions or the AI model.</li>
+</ol>
+<p>With the question in column A, the tag in column B (Critical or Normal) and the result in column C (Right, Wrong or Miss), rows 2 to 21:</p>
+<pre><code>Overall score:    =COUNTIF(C2:C21,"Right")/COUNTA(C2:C21)
+Critical errors:  =COUNTIFS(B2:B21,"Critical",C2:C21,"Wrong")
+Verdict:          =IF(E2&gt;0,"FIX FIRST",IF(E1&gt;=0.9,"OK","IMPROVE"))</code></pre>
+<p>Put the first formula in E1, the second in E2 and the third in E3. Format E1 as a percentage. We checked these in a spreadsheet with one outdated-bot run's results: 0.8 overall, 4 critical errors, verdict FIX FIRST. Type the tags and results with the exact same words, as stray spaces break the count. In some countries the sheet wants semicolons instead of commas. Misses are not counted as critical errors, so treat a Miss on a Critical question as a fix too.</p>
+
+<h2>So what score is good?</h2>
+<p>Our rule of thumb, not an industry standard:</p>
+<ul>
+<li><b>Critical errors: zero.</b> One wrong price is a problem, whatever the overall score says.</li>
+<li><b>Overall: about 90% or more</b>, on a set where at least a third of the questions are hard. A high score on easy questions alone tells you little.</li>
+<li><b>Misses ("please contact us" when you did publish the answer): watch the trend.</b> They are safer than wrong answers, but each one is a customer who did not get help. Our guide on bots that <a href="chatbot-says-contact-us-instead-of-answering.html">say "contact us" instead of answering</a> covers the usual causes.</li>
+<li><b>Compare like with like.</b> A score is only comparable to the same questions scored the same way. With 20 questions, one answer moves the score by 5 points, so do not read much into a 5-point change.</li>
+</ul>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>One model (Claude Haiku, run through Claude Code subagents at default settings), one fictional clinic, 20 questions, two runs per bot. Other models and platforms will score differently.</li>
+<li>Each run answered all 20 questions in one session, told to treat each as a separate chat. Truly fresh chats may differ.</li>
+<li>The outdated bot's documents file had "stale" in its name. One run noticed this in a side note to us, but its customer answers still gave the old prices with no warning.</li>
+<li>The scoring was done by one AI scorer (Claude Opus) against the documents, with no human second opinion. The 90% figure is our rule of thumb, not a measured threshold.</li>
+</ul>
+
+{{CTA:accuracy}}
+
+<h2>Questions people ask</h2>
+<h3>What is a good accuracy score for a customer service chatbot?</h3>
+<p>There is no single safe number. Our rule of thumb: zero wrong answers on critical questions (prices, dates, opening times, phone numbers, policies), and about 90% or more right overall on a test set where at least a third of the questions are hard. A high overall score with even one wrong price is not good.</p>
+<h3>How many test questions do I need?</h3>
+<p>Twenty is a workable start for a small business. With 20 questions, each answer moves the score by 5 points, so treat small changes as noise. Keep the same set and re-run it after every change, so you compare like with like.</p>
+<h3>Should a chatbot that says 'please call us' count as right?</h3>
+<p>Only when the answer really is not in your documents, as with a price you have never published. If the answer is in your documents and the bot still sends people to the phone, count it as a miss. It is safer than a wrong answer, but it does not help the customer.</p>
+
+{{RELATED}}
