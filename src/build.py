@@ -10,7 +10,7 @@ HEADER='''<a href="#main" class="skip">Skip to content</a>
 FOOTER='''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="logo" href="index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
-<div><h3>Services</h3><ul><li><a href="chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="index.html#services">Client Document Autopilot</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="index.html#contact">Free 10-question test</a></li><li><a href="free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="guides/">Guides</a></li><li><a href="books.html">DataTrends Books</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="index.html#services">Client Document Autopilot</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="index.html#contact">Free 10-question test</a></li><li><a href="free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="guides/">Guides</a></li><li><a href="books.html">DataTrends Books</a></li><li><a href="expert-book.html">Expert Book Service</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="index.html#about">About</a></li><li><a href="trust.html">Security and trust</a></li><li><a href="privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
 </div>
 <div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
@@ -42,7 +42,7 @@ for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ..
 W=pathlib.Path('../site')
 W.joinpath('robots.txt').write_text("User-agent: *\nAllow: /\n\nSitemap: https://datatrends.tech/sitemap.xml\n")
 import datetime; today=datetime.date.today().isoformat()
-urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','chatbot-audit','chatbot-checklist','sample-report','trust','free-tools','statement-converter','books','privacy'])
+urls=''.join(f"  <url><loc>https://datatrends.tech/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ['','chatbot-audit','chatbot-checklist','sample-report','trust','free-tools','statement-converter','books','expert-book','privacy'])
 W.joinpath('sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 W.joinpath('llms.txt').write_text("""# DataTrends
 > DataTrends (datatrends.tech) is run by Dr Kanthi Kiran Sirra (PhD in AI). We test AI assistants and chatbots for accuracy before a firm's clients rely on them, and we build document automation for accounting and bookkeeping firms. Work is remote, for firms worldwide.
@@ -55,6 +55,7 @@ W.joinpath('llms.txt').write_text("""# DataTrends
 - [Chatbot Checkup](https://datatrends.tech/free-tools): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
 - [Private bank statement converter](https://datatrends.tech/statement-converter): free PDF bank and credit card statement to Excel/CSV converter that runs in the browser and uploads nothing, with six built-in accuracy checks (typed PDFs only)
 - [DataTrends Books](https://datatrends.tech/books): puzzle books, printables, keepsakes and free activity packs from the publishing side of DataTrends
+- [Expert Book Service](https://datatrends.tech/expert-book): done-for-you nonfiction book for experts from DataTrends Books: Book Plan $295 (title options, chapter list, chapter 1, cover), Short Book $950, Full Book $1,950; AI-assisted drafting stated openly, the client approves every chapter and publishes in their own Amazon KDP account
 - [Privacy notice](https://datatrends.tech/privacy)
 """)
 print('built robots.txt, sitemap.xml, llms.txt')

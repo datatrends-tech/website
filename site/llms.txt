@@ -9,6 +9,7 @@
 - [Chatbot Checkup](https://datatrends.tech/free-tools): free, open-source chatbot accuracy checker (github.com/datatrends-tech/chatbot-checkup)
 - [Private bank statement converter](https://datatrends.tech/statement-converter): free PDF bank and credit card statement to Excel/CSV converter that runs in the browser and uploads nothing, with six built-in accuracy checks (typed PDFs only)
 - [DataTrends Books](https://datatrends.tech/books): puzzle books, printables, keepsakes and free activity packs from the publishing side of DataTrends
+- [Expert Book Service](https://datatrends.tech/expert-book): done-for-you nonfiction book for experts from DataTrends Books: Book Plan $295 (title options, chapter list, chapter 1, cover), Short Book $950, Full Book $1,950; AI-assisted drafting stated openly, the client approves every chapter and publishes in their own Amazon KDP account
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
