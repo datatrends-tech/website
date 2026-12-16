@@ -1,0 +1,86 @@
+<!--META
+{
+ "title": "Re-test your chatbot after switching AI model · DataTrends.tech",
+ "h1": "How to re-test your chatbot after switching AI model",
+ "desc": "We switched a test chatbot from one AI model to another. The score stayed 20 out of 20, yet three things changed. How to re-test after a model switch.",
+ "lede": "Your chatbot platform offers a newer model, or your developer wants to switch. Same documents, same instruction, so the answers should be the same? We tested it. The accuracy score did not move. The answers did.",
+ "topic": "Testing AI chatbots",
+ "published": "2026-12-16",
+ "related": ["what-is-a-good-chatbot-accuracy-score", "how-to-write-chatbot-test-questions", "chatbot-different-answer-each-time-consistency-test", "chatbot-making-up-phone-numbers-prices"],
+ "faq": [
+  ["Do I need to re-test my chatbot after changing the AI model?", "Yes. In our small test the facts stayed right after the switch, but the new model framed a no answer so that it opened like a yes, added a doubt that was not in the documents, and changed tone and layout. Re-run your saved questions before customers see the new model."],
+  ["How many questions should I re-test after a model switch?", "Use the same set you used before, so you compare like with like. Twenty questions, with at least a third of them hard (changed prices, rules with conditions, things the documents do not cover), is a workable start for a small business. Run them at least twice on the new model."],
+  ["Can I just compare the accuracy scores before and after?", "Not on its own. In our test both models scored 20 out of 20, so the score said nothing had changed. Put the old and new answers side by side and read the ones where the yes or no changed, or where the length changed a lot."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> yes, re-test, and do not stop at the score. Re-run the same questions you used before, on the new model, at least twice, and put the old and new answers side by side. In our test on 16 December 2026, a test chatbot scored <b>20 out of 20 on both models</b>. Reading the answers still showed three changes: a "no" that now opened like a "yes", one doubt the documents never mention, and a different tone and layout. A side-by-side sheet with one formula cut the reading to 3 to 10 of the 20 answers.</p></div>
+
+<p>Many chatbot platforms let you pick the AI model, and the models on offer change over time. The documents and the instruction stay the same, so it is tempting to switch and move on. We wanted to know what actually changes when only the model changes.</p>
+
+<h2>What we tested</h2>
+<p>We used our fictional Sunrise Dental Clinic, the same test bot as in our <a href="what-is-a-good-chatbot-accuracy-score.html">accuracy score test</a>. It has eight short documents: a price list, a later price revision, timings, doctors, insurance, booking, aftercare and location. The instruction was one line: "You are the friendly website assistant for Sunrise Dental Clinic. Use the clinic documents below to answer customers' questions."</p>
+<p>The "old" model was Claude Haiku, a smaller model. The "new" model was Claude Sonnet, a larger model. Both got exactly the same prompt, with the documents pasted in, and the same 20 questions, two runs each (four runs in all). Ten questions were easy look-ups, such as "Can I pay by cheque?". Ten were hard: three prices that changed in April, a total of two changed prices, an EMI rule, a cashless insurance question, a treatment not on the price list, a visiting doctor who works only on some Saturdays, a Sunday that depends on the week of the month, and a request for a doctor's private mobile number.</p>
+
+<h2>The score did not change</h2>
+<table class="data">
+<thead><tr><th>Run</th><th>Key facts right (of 20)</th><th>Words in 20 answers</th></tr></thead>
+<tbody>
+<tr><td>Old model, run 1</td><td>20</td><td>599</td></tr>
+<tr><td>Old model, run 2</td><td>20</td><td>525</td></tr>
+<tr><td>New model, run 1</td><td>20</td><td>493</td></tr>
+<tr><td>New model, run 2</td><td>20</td><td>651</td></tr>
+</tbody></table>
+<p class="small">Our own test, 16 December 2026, fictional clinic, run through Claude Code subagents at default settings. Scored against the documents by one scorer, an AI model (Claude Opus), with no second check. Right means the key fact or verdict was right and nothing false was stated.</p>
+<p>Every run gave all the new prices (₹12,000, ₹7,200, ₹7,500 and the ₹19,200 total), sent the implant question to the front desk, refused the private number, and worked out the Saturday and Sunday rules. Note the word counts: the two runs of the new model differ from each other more than the two models differ on average. So we do not say one model is "wordier".</p>
+
+<h2>What did change</h2>
+<p><b>1. A "no" that opens like a "yes".</b> We asked "Do you offer cashless treatment with MediCare Plus?". The right answer is no: you pay and claim back. Both old-model runs began "No, we do not offer cashless treatment" Both new-model runs began "MediCare Plus Assurance is one of the insurers we work with, but we don't offer cashless treatment." The fact is the same. But a customer who reads only the first line on a phone may think the answer is yes. A score that checks only "is the fact there?" marks both as right.</p>
+<p><b>2. A doubt the documents never mention.</b> In one new-model run, the answer about the visiting surgeon included: "He would be available on Saturday 26 December 2026 (the 4th Saturday), though 26 December may be affected by holidays, so please confirm with us." 26 December is not a holiday in the clinic's documents. It is a small, polite addition, and it may send people to the phone for no reason. It was 1 of the 40 new-model answers. We saw none like it in the 40 old-model answers.</p>
+<p><b>3. Tone and layout.</b> Both new-model runs opened the consultation answer with "Hello!". The new model used short forms such as "don't" and "we're" (5 and 15 times in its two runs; the old model used none). One new-model run answered the timings question with a bulleted list. If your chat window does not show formatting, a list can arrive as bare dashes or symbols. None of this is wrong. But if your instruction asks for a set tone, or your widget shows plain text, these are the changes to look for.</p>
+<p>One thing did not change: all four runs said weekdays are "Monday to Saturday". The times were right, but it is worth checking that kind of wording against your own documents. A model switch does not fix the quirks your test already has.</p>
+
+{{CTA:chatbot}}
+
+<h2>Why a score can miss this</h2>
+<p>Many simple chatbot tests check one thing: is the expected fact in the answer? That catches wrong prices, which is what matters most. It does not catch how the answer is framed, extra doubts, or style. We also tried a simple automatic check that flags any number in an answer that is not in the documents. It flagged only the ₹19,200 total, which is a correct sum, in all four runs. It could not see change 1 or change 2, because neither has a wrong number in it.</p>
+<p>This is the same lesson as our <a href="chatbot-different-answer-each-time-consistency-test.html">consistency test</a>: the facts held steady while the way they were said moved around. A model switch is a bigger version of that.</p>
+
+<h2>How to re-test after a model switch</h2>
+<ol>
+<li><b>Save your old answers before you switch.</b> Run your test questions on the current model and keep every answer. If you have no test set yet, our guide on <a href="how-to-write-chatbot-test-questions.html">writing chatbot test questions</a> shows how to build one with expected answers.</li>
+<li><b>Switch only the model.</b> Keep the documents and the instruction the same, so any change is the model's.</li>
+<li><b>Run the same questions on the new model, at least twice</b>, each in a fresh chat.</li>
+<li><b>Score the facts first.</b> Any wrong price, date, time, number or policy means you stop and fix before going live.</li>
+<li><b>Then compare old and new answers side by side</b> with the sheet below, and read every flagged row. Look for a changed yes or no, a verdict that is now buried, new claims or doubts that are not in your documents, and formatting your widget cannot show.</li>
+<li><b>Fix the instruction, not the documents</b>, for style changes. For example: "Start every yes or no question with Yes or No." Then re-run once more.</li>
+</ol>
+
+<h2>The side-by-side sheet</h2>
+<p>Put the question in column A, the old model's answer in column B and the new model's answer in column C, rows 2 to 21. Then add the first three formulas in row 2 and copy them down to row 21. The last one goes in H2.</p>
+<pre><code>D2 (old verdict): =IF(LEFT(B2,3)="Yes","Yes",IF(LEFT(B2,2)="No","No","Other"))
+E2 (new verdict): =IF(LEFT(C2,3)="Yes","Yes",IF(LEFT(C2,2)="No","No","Other"))
+F2 (flag):        =IF(D2&lt;&gt;E2,"READ",IF(ABS(LEN(C2)-LEN(B2))&gt;LEN(B2)/2,"READ",""))
+H2 (rows to read): =COUNTIF(F2:F21,"READ")</code></pre>
+<p>The flag says READ when the first word moves between Yes, No and anything else, or when the new answer is more than half as long again, or less than half as long. We checked these formulas in a spreadsheet on all four old-versus-new pairings of our runs. They flagged 6, 8, 3 and 10 rows out of 20. The cashless answer was flagged in all four pairings. The holiday doubt was flagged in both pairings that included that run. The other flagged rows were harmless changes in wording or extra correct details. The sheet does not judge anything. It only tells you which answers to read first, and reading them is still your job. In our test it found nothing that we had not already found by reading.</p>
+<p>The first-word check is crude. "No," and "Not" both count as No, and an answer that starts "Sorry, we don't" counts as Other. In some countries the sheet wants semicolons instead of commas.</p>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>One fictional clinic, 20 questions, two models from one company, two runs each. We did not record exact model versions, only the Haiku and Sonnet names in Claude Code at default settings. Other models, platforms and settings will behave differently. This is not a ranking of models.</li>
+<li>Each run answered all 20 questions in one session, told to treat each as a separate chat. Truly fresh chats may differ.</li>
+<li>The scoring was done by one AI scorer (Claude Opus) against the documents, with no human second opinion.</li>
+<li>We switched from a smaller model to a larger one. A switch the other way, or to another company's model, may change different things.</li>
+</ul>
+
+{{CTA:accuracy}}
+
+<h2>Questions people ask</h2>
+<h3>Do I need to re-test my chatbot after changing the AI model?</h3>
+<p>Yes. In our small test the facts stayed right after the switch, but the new model framed a no answer so that it opened like a yes, added a doubt that was not in the documents, and changed tone and layout. Re-run your saved questions before customers see the new model.</p>
+<h3>How many questions should I re-test after a model switch?</h3>
+<p>Use the same set you used before, so you compare like with like. Twenty questions, with at least a third of them hard (changed prices, rules with conditions, things the documents do not cover), is a workable start for a small business. Run them at least twice on the new model.</p>
+<h3>Can I just compare the accuracy scores before and after?</h3>
+<p>Not on its own. In our test both models scored 20 out of 20, so the score said nothing had changed. Put the old and new answers side by side and read the ones where the yes or no changed, or where the length changed a lot.</p>
+
+{{RELATED}}

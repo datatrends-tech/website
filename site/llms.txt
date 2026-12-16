@@ -13,6 +13,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [How to re-test your chatbot after switching AI model](https://datatrends.tech/guides/retest-chatbot-after-switching-ai-model): We switched a test chatbot from one AI model to another. The score stayed 20 out of 20, yet three things changed. How to re-test after a model switch.
 - [What is a good accuracy score for a chatbot?](https://datatrends.tech/guides/what-is-a-good-chatbot-accuracy-score): A bot with outdated prices scored 80% in our test, and 100% on easy questions. Why one accuracy number misleads, and a simple way to score your bot.
 - [Does your chatbot read PDF price tables correctly? A blank-cell test](https://datatrends.tech/guides/chatbot-pdf-price-table-wrong-prices): We gave a test chatbot one PDF price list, turned into text 4 ways. Every wrong price came from a row with a blank cell. Here is the test and the fix.
 - [Chatbot gives different answers each time? A 12-question test](https://datatrends.tech/guides/chatbot-different-answer-each-time-consistency-test): Chatbot gives different answers each time? We asked 12 questions 8 times. The key figures never changed. The yes or no at the start sometimes did.
