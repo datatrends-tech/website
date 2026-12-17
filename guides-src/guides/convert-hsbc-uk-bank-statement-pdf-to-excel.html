@@ -1,0 +1,94 @@
+<!--META
+{
+ "title": "HSBC UK Statement PDF to Excel or CSV · DataTrends.tech",
+ "h1": "How to convert an HSBC UK bank statement PDF to Excel or CSV without the date trap",
+ "desc": "Convert a UK bank statement PDF to Excel or CSV without date errors. Tested on a made-up statement, with one formula to check every row.",
+ "lede": "Some UK statements print the date on each row as day and month only, like 03 Jan. The year sits once, in the heading. Lose that heading, or open the file with the wrong date setting, and your dates go wrong while every amount still adds up. We tested this on a made-up statement that crosses New Year and counted the wrong dates.",
+ "topic": "AI for bookkeeping firms",
+ "published": "2026-12-17",
+ "related": ["convert-chase-bank-statement-pdf-to-excel", "check-ai-bank-statement-conversion", "is-it-safe-to-upload-bank-statements-online-converter"],
+ "faq": [
+  ["Why does Excel turn 03/01/2025 into 1 March?", "Spreadsheets can read a date typed as text using your computer's regional setting. In our LibreOffice Calc test with a US (month first) setting, 03/01/2025 became 1 March 2025, and a date like 20/12/2024, which is not a valid month-first date, stayed as text. Set the import to UK day-month order, or use dates written as 2025-01-03, which read the same under any setting."],
+  ["How do I add the year to bank statement rows that only show day and month?", "Take it from the statement period printed in the heading. If the period crosses New Year, December rows belong to the earlier year and January rows to the later one. Avoid letting a tool guess the year from today's date."],
+  ["Can I download my HSBC UK statement as CSV instead of PDF?", "Some banks offer a CSV download of recent transactions in online banking. We have not checked what HSBC UK offers, so look at its help pages, including how far back it goes. Whatever the source, run the date check and the balance check before you use the file."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> in our test on a made-up 48-row UK statement (statement period 15 December to 14 January), an AI model reading the full PDF and our own free converter both got every date and amount right. The errors came later. (1) When only the pasted rows were given to an AI, with no heading, it guessed the year: 48 of 48 dates were a year out for an older statement. (2) When a correct DD/MM/YYYY file was opened in LibreOffice Calc with US date settings, 15 dates swapped day and month and 32 stayed as text. Only 1 was right. Amounts were never wrong, so the balance check passed every time. One date check, shown below, flagged every bad row in our test files.</p></div>
+
+<p>You have a client's HSBC UK statement as a PDF and you need it in Excel, or as a CSV for Xero or QuickBooks. Getting rows out of the PDF is only half the job, whether you want Excel or a bank statement PDF to CSV conversion. The dates can still go wrong afterwards, and you can catch that in a minute.</p>
+
+<p class="small">DataTrends.tech is not connected with HSBC. We have no real HSBC statements and never test on real client data. Everything below was run on a synthetic statement we made in a general UK current-account layout. Your bank's statement may differ in detail, so look at yours. We did not copy HSBC's layout, so check yours against the four features below. This is a guide to checking data, not accounting advice.</p>
+
+<h2>Why UK statement dates go wrong</h2>
+<p>Our test statement has four features we chose to test. We have not checked them against real HSBC statements:</p>
+<ol>
+<li><b>No year on the rows.</b> Each row shows "15 Dec" or "03 Jan". The year appears once, in "Your Statement 15 December 2024 to 14 January 2025".</li>
+<li><b>The date is printed once per day.</b> Later rows on the same day have a blank date cell.</li>
+<li><b>The balance is printed only on the last row of each day.</b></li>
+<li><b>"Balance brought forward" and "balance carried forward" lines</b> at the top and bottom of pages. They look like rows but are not transactions.</li>
+</ol>
+<p>If your statement prints a year on each row, problem one goes away, but the spreadsheet setting problem below still applies.</p>
+
+<h2>What we tested</h2>
+<p>We made a 2-page statement for a fictional business: 48 transactions from 15 December to 13 January, 35 payments out and 13 payments in. Every page says it is synthetic. We made two copies with the same rows, one for December 2024 to January 2025 and one a year later, so we could see what happens when a tool has to guess the year. We knew the true date and amount of every row and scored each one.</p>
+
+<table class="data">
+<thead><tr><th>Method</th><th>Rows with the right date and amount</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>AI model (Claude Haiku, given the PDF file) reading the full statement, plain prompt</td><td>48 of 48 in all 6 runs</td><td>It took the year from the heading and split it at New Year correctly. It skipped the brought and carried forward lines.</td></tr>
+<tr><td>Our free in-browser converter (same code, run offline)</td><td>48 of 48 on both copies</td><td>Same. Its period check confirmed every date sat inside the statement period.</td></tr>
+<tr><td>AI model given only the pasted rows, no heading, 3 runs</td><td>48 of 48 for the 2025 to 2026 copy; 0 of 48 for the 2024 to 2025 copy</td><td>All 3 runs guessed December 2025 and January 2026, the most recent December to January before today. The pasted text is identical for both copies, so no tool could know the right year.</td></tr>
+</tbody></table>
+
+<p>The AI runs used one small model on one clean, typed, synthetic file. The first 3 full-PDF runs were on a third copy dated December 2026 to January 2027 and used a slightly different prompt; they also scored 48 of 48. That is encouraging, not a promise. A scanned statement, a much longer one, or a different tool can go wrong. Sending a client's statement to an AI chat also sends it to that AI company. Read <a href="is-it-safe-to-upload-bank-statements-online-converter.html">is it safe to upload bank statements</a> first.</p>
+<p>The pasted-rows result is the one to remember. The AI did tell us, in its chat reply, that it had assumed the year. But the CSV file itself carried no warning. Someone doing a catch-up job on last year's statements, who copies only the table into a chat, gets a neat file that is one year out on every row. The amounts are all correct, so the balance check passes.</p>
+
+{{CTA:checklist}}
+
+<h2>The second trap: opening the CSV in Excel</h2>
+<p>Next we took a correct CSV with dates written as DD/MM/YYYY (the format UK bookkeepers usually ask for) and opened it in a spreadsheet twice. We used LibreOffice Calc as a stand-in for Excel, once with UK date settings and once with US settings.</p>
+<table class="data">
+<thead><tr><th>File and setting</th><th>Right</th><th>Wrong date</th><th>Left as text</th></tr></thead>
+<tbody>
+<tr><td>DD/MM/YYYY, UK setting</td><td>48</td><td>0</td><td>0</td></tr>
+<tr><td>DD/MM/YYYY, US setting</td><td>1</td><td>15</td><td>32</td></tr>
+<tr><td>YYYY-MM-DD, either setting</td><td>48</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>With the US setting, every January date up to the 12th flipped: 03/01/2025 became 1 March 2025. The only date that survived was 01/01, which reads the same both ways. Every December date, and 13 January, could not be read month-first, so it stayed as text that looks like a date but will not sort or filter as one. This can happen when a laptop or cloud account is set to US English. We did not run Excel itself; its import steps differ, so check the date order it uses. Dates written as YYYY-MM-DD were read correctly under both settings.</p>
+
+<h2>Step by step: convert, then check the dates</h2>
+<ol>
+<li><b>Look for a CSV download first.</b> Some banks offer one for recent transactions in online banking. Check your bank's help pages. If it covers your period, use it, then run the checks below anyway.</li>
+<li><b>Give your tool the whole PDF</b>, or at least the page with the statement period. Avoid pasting only the table rows.</li>
+<li><b>If you must paste rows, add the period yourself:</b> "This statement runs from 15 December 2024 to 14 January 2025. December rows are 2024, January rows are 2025."</li>
+<li><b>Ask for dates as YYYY-MM-DD.</b> They read the same under any regional setting. You can change the display format in Excel afterwards.</li>
+<li><b>Drop the brought forward and carried forward lines</b> if they came through as rows.</li>
+<li><b>Fill in blank dates.</b> A row with no date belongs to the last date above it.</li>
+</ol>
+
+<h2>One formula that flagged every bad row in our test</h2>
+<p>Put the dates in column A with a header in row 1. Type the statement's first and last dates in H1 and H2 as real dates. Then put this in F2 and fill it down:</p>
+<pre><code>=IF(NOT(ISNUMBER(A2)),"NOT A DATE",IF(AND(A2&gt;=$H$1,A2&lt;=$H$2),"OK","OUTSIDE PERIOD"))</code></pre>
+<p>A real date in a spreadsheet is a number underneath, so ISNUMBER finds dates stuck as text. The period test finds wrong years. It also found the swapped dates in our file, because they fell outside the period. On other statements a swapped date can land inside the period and pass. We tested it in LibreOffice Calc on our three files:</p>
+<ul>
+<li>Correct file: 48 OK.</li>
+<li>Pasted rows with the guessed year: 48 OUTSIDE PERIOD.</li>
+<li>DD/MM/YYYY opened with US settings: 32 NOT A DATE, 15 OUTSIDE PERIOD, 1 OK (the 1 January row, which was right).</li>
+</ul>
+<p>Count the problems with <code>=COUNTIF(F:F,"OK")</code> and compare with your row count. Anything short means some dates need fixing.</p>
+<p>This check has limits. A date that moves to another day inside the period, such as 05 Jan read as 06 Jan, still shows OK. So keep two more habits. First, check that opening balance plus money in minus money out equals the closing balance, which catches missing rows and wrong amounts. Our <a href="check-ai-bank-statement-conversion.html">guide to checking an AI bank statement conversion</a> has the formulas. Second, spot-check 5 rows against the PDF, including the first row after New Year.</p>
+<p>In our test the amounts never went wrong, so a balance check alone would have passed every bad file. A wrong year can put rows in the wrong period; ask your accountant how that affects your records.</p>
+<p>For a statement grouped into sections with no minus signs, see <a href="convert-chase-bank-statement-pdf-to-excel.html">how to convert a Chase-style statement</a>.</p>
+
+{{CTA:converter}}
+
+<h2>Questions people ask</h2>
+<h3>Why does Excel turn 03/01/2025 into 1 March?</h3>
+<p>Spreadsheets can read a date typed as text using your computer's regional setting. In our LibreOffice Calc test with a US (month first) setting, 03/01/2025 became 1 March 2025, and a date like 20/12/2024, which is not a valid month-first date, stayed as text. Set the import to UK day-month order, or use dates written as 2025-01-03, which read the same under any setting.</p>
+<h3>How do I add the year to bank statement rows that only show day and month?</h3>
+<p>Take it from the statement period printed in the heading. If the period crosses New Year, December rows belong to the earlier year and January rows to the later one. Avoid letting a tool guess the year from today's date.</p>
+<h3>Can I download my HSBC UK statement as CSV instead of PDF?</h3>
+<p>Some banks offer a CSV download of recent transactions in online banking. We have not checked what HSBC UK offers, so look at its help pages, including how far back it goes. Whatever the source, run the date check and the balance check before you use the file.</p>
+
+{{RELATED}}

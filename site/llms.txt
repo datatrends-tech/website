@@ -13,6 +13,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [How to convert an HSBC UK bank statement PDF to Excel or CSV without the date trap](https://datatrends.tech/guides/convert-hsbc-uk-bank-statement-pdf-to-excel): Convert a UK bank statement PDF to Excel or CSV without date errors. Tested on a made-up statement, with one formula to check every row.
 - [How to re-test your chatbot after switching AI model](https://datatrends.tech/guides/retest-chatbot-after-switching-ai-model): We switched a test chatbot from one AI model to another. The score stayed 20 out of 20, yet three things changed. How to re-test after a model switch.
 - [What is a good accuracy score for a chatbot?](https://datatrends.tech/guides/what-is-a-good-chatbot-accuracy-score): A bot with outdated prices scored 80% in our test, and 100% on easy questions. Why one accuracy number misleads, and a simple way to score your bot.
 - [Does your chatbot read PDF price tables correctly? A blank-cell test](https://datatrends.tech/guides/chatbot-pdf-price-table-wrong-prices): We gave a test chatbot one PDF price list, turned into text 4 ways. Every wrong price came from a row with a blank cell. Here is the test and the fix.
