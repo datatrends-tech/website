@@ -8,6 +8,7 @@ Goal: publish ONE high-quality guide on datatrends.tech/guides/ that targets a s
 - Plain British-leaning English, short sentences, no em dashes, no hype. 900 to 1,600 words. Answer box at the top, FAQ at the end (3 items, also in META "faq").
 - CTAs: use the markers {{CTA:chatbot}}, {{CTA:accuracy}}, {{CTA:checklist}}, {{CTA:playbook}}, {{CTA:converter}} (one mid-article where readers drop off, one at the end). End with {{RELATED}}.
 - Weekly mix: Mon/Wed chatbot testing, Tue/Thu bookkeeping AI, Fri either (kids/teachers AI from week 3, linking the $9 What Is AI pack https://booktrend.gumroad.com/l/what-is-ai-kids).
+- CRA test lane (his yes 18 Dec 2026): on Fri 25 Dec, Fri 1 Jan and Fri 8 Jan the Friday guide comes from the "Cyber Resilience Act test lane" in TOPICS.md (in that order), not the kids lane. After the third, tell the coordinator and go back to the normal mix.
 - Commits authored as Kanthi Kiran Sirra <175076774+kanthi-datatrends@users.noreply.github.com>, with NO Claude co-author or session trailers.
 
 ## Statement converter (live and free since 5 Dec 2026; demand test runs to 2 Feb 2027)

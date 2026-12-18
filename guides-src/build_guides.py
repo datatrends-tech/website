@@ -6,7 +6,7 @@ Usage: python3 build_guides.py <site_src_dir> <out_dir>
 
 Each guide is src/guides/<slug>.html: a JSON block between <!--META and META-->,
 then the article body (HTML). CTA blocks: {{CTA:chatbot}}, {{CTA:checklist}},
-{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}, {{CTA:kids}}, {{CTA:kidsend}}. Related links: {{RELATED}}.
+{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}, {{CTA:kids}}, {{CTA:kidsend}}, {{CTA:cra}}. Related links: {{RELATED}}.
 """
 import json, re, sys, pathlib, datetime, html
 
@@ -75,6 +75,11 @@ def cta(kind, slug):
         return (f'<aside class="callout guide-cta"><p><b>Keep going after the monster cards.</b> The What Is AI? Activity Pack turns the next steps into 16 printable, '
                 f'screen-free activities: how AI learns, why it can sound sure and still be wrong, unfair examples, and what never to type into a chatbot.</p>'
                 f'<p class="btn-row"><a class="btn btn-primary" href="{KIDS}?{u}">Get the printable pack</a></p></aside>')
+    if kind == 'cra':
+        return ('<aside class="callout guide-cta"><p><b>Make devices, firmware or apps that sell into the EU?</b> We are collecting real questions from small makers, '
+                'especially in India, to build a free plain-English Cyber Resilience Act starter checklist. Send us yours and tell us what you make. '
+                'This is not legal advice and we do not certify products.</p>'
+                '<p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Send your CRA question</a></p></aside>')
     raise ValueError(kind)
 
 AUTHOR = {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD",
