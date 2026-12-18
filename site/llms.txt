@@ -13,6 +13,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [How to explain AI to kids aged 8 to 12, without a screen](https://datatrends.tech/guides/explain-ai-to-kids-without-screens): A tested, screen-free way to explain AI to kids 8 to 12: a 14-card monster game that shows how AI learns from examples and why it gets things wrong.
 - [How to convert an HSBC UK bank statement PDF to Excel or CSV without the date trap](https://datatrends.tech/guides/convert-hsbc-uk-bank-statement-pdf-to-excel): Convert a UK bank statement PDF to Excel or CSV without date errors. Tested on a made-up statement, with one formula to check every row.
 - [How to re-test your chatbot after switching AI model](https://datatrends.tech/guides/retest-chatbot-after-switching-ai-model): We switched a test chatbot from one AI model to another. The score stayed 20 out of 20, yet three things changed. How to re-test after a model switch.
 - [What is a good accuracy score for a chatbot?](https://datatrends.tech/guides/what-is-a-good-chatbot-accuracy-score): A bot with outdated prices scored 80% in our test, and 100% on easy questions. Why one accuracy number misleads, and a simple way to score your bot.

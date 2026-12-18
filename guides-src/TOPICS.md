@@ -28,5 +28,5 @@
 - [ ] a 20-question test before your firm adopts an AI tool
 
 ## Kids and teachers AI (from week 3; What Is AI pack, Big Bundle)
-- [ ] how to explain AI to kids 8-12 without screens
+- [x] how to explain AI to kids 8-12 without screens
 - [ ] unplugged coding activities for a classroom

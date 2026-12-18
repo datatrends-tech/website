@@ -6,7 +6,7 @@ Usage: python3 build_guides.py <site_src_dir> <out_dir>
 
 Each guide is src/guides/<slug>.html: a JSON block between <!--META and META-->,
 then the article body (HTML). CTA blocks: {{CTA:chatbot}}, {{CTA:checklist}},
-{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}. Related links: {{RELATED}}.
+{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}, {{CTA:kids}}, {{CTA:kidsend}}. Related links: {{RELATED}}.
 """
 import json, re, sys, pathlib, datetime, html
 
@@ -39,6 +39,7 @@ CHECKLIST = 'https://preview.mailerlite.io/forms/2838072/205665639486981354/shar
 PLAYBOOK = 'https://booktrend.gumroad.com/l/bookkeepers-ai-playbook'
 REPO = 'https://github.com/datatrends-tech/chatbot-checkup'
 SHEET = REPO + '/raw/main/templates/Chatbot_Checkup_Quick_Check.xlsx'
+KIDS = 'https://booktrend.gumroad.com/l/what-is-ai-kids'
 
 def cta(kind, slug):
     u = UTM.format(slug=slug)
@@ -66,6 +67,14 @@ def cta(kind, slug):
                 'inside your browser, so the statement stays on your computer, and it runs the balance check and five more checks for you. '
                 'Typed PDFs only; no sign-up.</p>'
                 '<p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Open the free converter</a></p></aside>')
+    if kind == 'kids':
+        return (f'<aside class="callout guide-cta"><p><b>Want this as a printable?</b> The What Is AI? Activity Pack has 16 screen-free activities for ages 8 to 12 '
+                f'(sort it, be the AI, spot the mistake, fair or unfair and more), a fact-check poster and a quiz. 24 pages, PDF, US Letter and A4.</p>'
+                f'<p class="btn-row"><a class="btn btn-primary" href="{KIDS}?{u}">See the activity pack</a></p></aside>')
+    if kind == 'kidsend':
+        return (f'<aside class="callout guide-cta"><p><b>Keep going after the monster cards.</b> The What Is AI? Activity Pack turns the next steps into 16 printable, '
+                f'screen-free activities: how AI learns, why it can sound sure and still be wrong, unfair examples, and what never to type into a chatbot.</p>'
+                f'<p class="btn-row"><a class="btn btn-primary" href="{KIDS}?{u}">Get the printable pack</a></p></aside>')
     raise ValueError(kind)
 
 AUTHOR = {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD",
