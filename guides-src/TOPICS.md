@@ -30,3 +30,10 @@
 ## Kids and teachers AI (from week 3; What Is AI pack, Big Bundle)
 - [x] how to explain AI to kids 8-12 without screens
 - [ ] unplugged coding activities for a classroom
+
+## Cyber Resilience Act test lane (his yes 18 Dec 2026; 3 guides only, then stop and report)
+Publish on the next three Fridays (25 Dec, 1 Jan, 8 Jan) in place of the kids lane, one each. Audience: small device, firmware and installed-software makers (especially Indian) who sell into the EU. CTAs: {{CTA:cra}} mid and end. Never legal advice, never "compliant" claims, never name or shame a company (report counts only). Cite official EU/UK pages for every date. Background and sources: /mnt/project-files/cyber-resilience/CRA_VERDICT_2026-12-18.md.
+- [ ] CRA for Indian device and software exporters: what changes for EU sales by Dec 2027 (own data: GitHub survey via gh api of public repos of 30+ Indian hardware/IoT/software COMPANY orgs (skip student clubs and colleges): how many have a SECURITY.md or any way to report a security bug; counts only, no names; save list to tests/<slug>/)
+- [ ] CRA 24-hour reporting since 11 Sep 2026: what a small maker must have ready (own data: timed mock drill on a fictional smart-plug maker; Haiku plays the on-call engineer with only our one-page runbook; count which of the 24h / 72h / 14-day report fields it could fill)
+- [ ] UK PSTI: the 3 rules for connected products and a 10-minute self-check (own data: re-use the GitHub survey list, count how many state a support period or security-update end date; plus our one-page self-check tested by Haiku on 3 fictional product pages)
+
