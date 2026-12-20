@@ -488,6 +488,42 @@ def in_sbi_nohdr():
     d.save(truth(rows, op, cl, ['2026-06-01', '2026-07-31']))
 
 
-for fn in [us_bank, uk_bank, au_bank, in_bank, de_bank, ca_bank, card_us, ie_bank, za_bank, scanned, in_sbi, in_icici, in_axis, in_kotak, in_pnb, in_sbi_nohdr]:
+# NZ layout A: "DD Mon" dates with no year, period crosses New Year, Withdrawals/Deposits/Balance, NZ$ in summary.
+def nz_dmon():
+    d = Doc('nz_dmon')
+    op = 1450.00
+    rows = txns(21, 34, dt.date(2026, 12, 10), 40, op)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'Example Kiwi Bank Ltd  (made-up NZ bank)', 12, True)
+    d.text(40, 782, 'Statement period 10 December 2026 to 18 January 2027')
+    d.text(40, 768, 'Opening balance NZ$' + money(op) + '    Closing balance NZ$' + money(cl))
+    cols = [('Date', 40, False), ('Transaction details', 100, False), ('Withdrawals', 400, True), ('Deposits', 480, True), ('Balance', 555, True)]
+    d.text(100, 728, 'Opening balance', 9, True); d.text(555, 728, money(op), right=True)
+    def f(r):
+        return [dt.date.fromisoformat(r['date']).strftime('%d %b'), r['desc'], money(r['out']) if r['out'] else '', money(r['in']) if r['in'] else '', money(r['bal'])]
+    table(d, rows, cols, 745, fmt_row=f, per_page=40, first_gap=14)
+    d.save(truth(rows, op, cl, ['2026-12-10', '2027-01-18']))
+
+
+# NZ layout B: DD/MM/YY, Particulars / Code / Reference columns (NZ payment fields), one signed Amount column.
+def nz_pcr():
+    d = Doc('nz_pcr')
+    op = 3200.00
+    rows = txns(22, 30, dt.date(2026, 11, 1), 30, op)
+    cl = rows[-1]['bal']
+    d.text(40, 800, 'Example Harbour Bank NZ  (made-up)', 12, True)
+    d.text(40, 782, 'Statement from 01/11/26 to 30/11/26')
+    cols = [('Date', 30, False), ('Details', 80, False), ('Particulars', 230, False), ('Code', 300, False), ('Reference', 350, False), ('Amount', 490, True), ('Balance', 565, True)]
+    d.text(80, 728, 'OPENING BALANCE', 9, True); d.text(565, 728, money(op), right=True)
+    def f(r):
+        i = rows.index(r)
+        amt = -r['out'] if r['out'] else r['in']
+        return [dt.date.fromisoformat(r['date']).strftime('%d/%m/%y'), r['desc'][:22], 'INV' + str(100 + i), 'C' + str(i % 7), 'REF' + str(5000 + i), sm(amt), money(r['bal'])]
+    table(d, rows, cols, 745, fmt_row=f, per_page=40, first_gap=14)
+    d.text(80, 110, 'CLOSING BALANCE', 9, True); d.text(565, 110, money(cl), right=True)
+    d.save(truth(rows, op, cl, ['2026-11-01', '2026-11-30']))
+
+
+for fn in [us_bank, uk_bank, au_bank, in_bank, de_bank, ca_bank, card_us, ie_bank, za_bank, scanned, in_sbi, in_icici, in_axis, in_kotak, in_pnb, in_sbi_nohdr, nz_dmon, nz_pcr]:
     fn()
 print('made', len(os.listdir(OUT)) // 2, 'statements in', OUT)
