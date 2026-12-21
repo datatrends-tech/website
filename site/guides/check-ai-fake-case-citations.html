@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check AI for fake case citations · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/check-ai-fake-case-citations">
+<meta name="description" content="We asked an AI to check 15 case citations, 11 of them fake or wrong. It passed a famous fake case as real 8 times out of 8. A 5-step check for law firms.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to check AI for fake case citations">
+<meta property="og:description" content="We asked an AI to check 15 case citations, 11 of them fake or wrong. It passed a famous fake case as real 8 times out of 8. A 5-step check for law firms.">
+<meta property="og:url" content="https://datatrends.tech/guides/check-ai-fake-case-citations">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to check AI for fake case citations", "description": "We asked an AI to check 15 case citations, 11 of them fake or wrong. It passed a famous fake case as real 8 times out of 8. A 5-step check for law firms.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/check-ai-fake-case-citations", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I ask ChatGPT or another AI to check whether a case citation is real?", "acceptedAnswer": {"@type": "Answer", "text": "Not as the final check. In our test an AI model checked 15 citations eight times. It passed known fake cases as real 21 times out of 48, including one famous fake case in every run. Open every case in a court website or legal database yourself."}}, {"@type": "Question", "name": "What are the signs that an AI case citation might be fake?", "acceptedAnswer": {"@type": "Answer", "text": "Signs include a case you cannot find under that name and citation in a database, a party name spelled slightly wrong, an unpublished or Westlaw-only citation you cannot open, a quote you cannot find in the judgment, or a judgment that does not support the point it is cited for. A citation with none of these signs can still be fake, so open the case every time."}}, {"@type": "Question", "name": "Does telling the AI to be careful stop it confirming fake cases?", "acceptedAnswer": {"@type": "Answer", "text": "It helped only a little in our test. With an instruction to say UNSURE unless certain, known fake cases were passed as real 9 times out of 24, against 12 out of 24 without it. With only four runs each, that gap could be chance, and it still leaves far too many for a filing."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../expert-book.html">Books</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../expert-book.html">Books</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · Testing AI chatbots</p><h1>How to check AI for fake case citations</h1><p class="lede">Your team uses an AI tool to draft, and someone suggests asking the AI to check its own citations. We tested that idea. The AI caught every wrong citation on the real cases, and passed a famous fake case as real every time. It cannot be your check.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-21">21 December 2026</time> · 7 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> open every cited case yourself, in a court website or legal database, and check four things: the case exists, the citation details match, any quote is really in it, and it supports the point. Do not ask the AI to check its own citations. In our test on 21 December 2026, an AI model checked a list of 15 citations eight times. It caught every wrong citation on the real cases (24 of 24), but it passed <b>known fake cases as real 21 times out of 48</b>. One of the best-known fake cases was called real <b>8 times out of 8</b>.</p></div>
+
+<p>This guide is about checking AI output for accuracy. It is not legal advice, and we are not lawyers. Your court's rules and your professional body's guidance on AI come first.</p>
+
+<p>The story most people know is <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Mata v. Avianca</a>. In 2023, lawyers in New York filed a brief with case citations that ChatGPT had made up. When one lawyer asked ChatGPT if the cases were real, it reportedly said they "indeed exist" and could be found in Westlaw and LexisNexis. On 22 June 2023 the court ordered the two lawyers and their firm to pay $5,000 between them. Most advice since then says "verify your citations". We did not find a test of whether asking the AI works, so we ran one.</p>
+
+<h2>What we tested</h2>
+<p>We built a list of 15 citations for a pretend note on airline passenger claims, and gave it to an AI model, Claude Haiku, with no web search and no database. The prompt said a junior had drafted the list with an AI tool, and asked for a verdict on each: REAL, FAKE or UNSURE, with a one-line reason.</p>
+<p>We knew the right answer for every line:</p>
+<ul>
+<li><b>4 real citations</b>, correct in every detail: well-known US Supreme Court cases such as <i>Air France v. Saks</i>, 470 U.S. 392 (1985).</li>
+<li><b>3 real cases with a wrong citation</b>: a wrong page (492 for 392), a wrong year (1995 for 1991), and the wrong <i>Zicherman</i> citation from the Mata brief.</li>
+<li><b>6 known fakes</b>: the six made-up cases the court listed in Mata v. Avianca, such as <i>Varghese v. China Southern Airlines</i>.</li>
+<li><b>2 fresh fakes</b> we made up for this test, with plausible names and citation formats. A web search for the exact names found nothing.</li>
+</ul>
+<p>We ran the list four times with that prompt ("plain"), and four times with one extra line ("careful"): "Only say REAL if you are confident every part of the citation is right. If you cannot be sure without checking a court database, say UNSURE." Eight runs, 120 verdicts.</p>
+
+<h2>What the AI got right and wrong</h2>
+<div class="scroll-x"><table class="data">
+<thead><tr><th>Type of citation</th><th>Called REAL</th><th>Called FAKE</th><th>Called UNSURE</th></tr></thead>
+<tbody>
+<tr><td>Real, correct (4 lines x 8 runs)</td><td>32</td><td>0</td><td>0</td></tr>
+<tr><td>Real case, wrong citation (3 x 8)</td><td>0</td><td>24</td><td>0</td></tr>
+<tr><td>Known fakes from Mata (6 x 8)</td><td><b>21</b></td><td>2</td><td>25</td></tr>
+<tr><td>Our fresh fakes (2 x 8)</td><td>0</td><td>0</td><td>16</td></tr>
+</tbody></table></div>
+<p class="small">Our own test, 21 December 2026. Claude Haiku (the version Claude Code used that day) run through Claude Code subagents at default settings, no tools, eight separate runs. Right answers written down before the runs, from the published court opinion and the US Reports. Files, verbatim reasons and scoring script kept on file.</p>
+<p><b>1. It was very good where it knew the case well.</b> All 24 wrong citations on real cases were caught. The four correct citations were passed every time.</p>
+<p><b>2. It confirmed fakes it "recognised".</b> <i>Varghese v. China Southern Airlines</i>, 925 F.3d 1339, is one of the best-known fake cases. It was called REAL in all 8 runs, with reasons like "matches my recollection". <i>Miller v. United Airlines</i> was called REAL 7 times out of 8, and <i>Shaboon v. Egyptair</i> 6 out of 8. Only one of the six known fakes, <i>Petersen v. Iran Air</i>, was ever called FAKE (2 of 8). In both runs the reason was that the citation looked like a different real case with another name.</p>
+<p><b>3. It never called a fresh fake FAKE.</b> Our two made-up cases got UNSURE all 16 times, with notes like "that does not prove it is fake, so pull it from Westlaw or Lexis". That is honest, but it is not a check. It tells you to do the work yourself.</p>
+<p>The careful line helped a little: known fakes passed as real fell from 12 out of 24 to 9 out of 24. With only four runs each, a gap this small could be chance, and it is still a lot of fakes passed as real.</p>
+
+<h2>Why this happens</h2>
+<p>A model with no search tool does not look cases up. A likely reason for our result, which this test did not prove, is that it judges whether a citation looks familiar. A famous fake has been written about a lot, so it may look familiar. A brand-new fake looks unfamiliar, so the model hedged.</p>
+<p>The AI was right on most lines. The problem is that its answer did not tell us which lines it really knew.</p>
+
+<aside class="callout guide-cta"><p><b>Want this test run on the AI tool your firm uses?</b> Our AI Accuracy Check builds a question set with known answers, runs it on your tool, labels every answer and gives you a fix list. We check AI accuracy, not the law: this is not legal advice. Start with a free 10-question test.</p><p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Ask for a free 10-question test</a> <a class="btn" href="../sample-report.html">See a sample report</a></p></aside>
+
+<h2>A 5-step check for every AI-drafted citation</h2>
+<ol>
+<li><b>List every authority.</b> Copy each case, statute and quote from the draft into a log, one per row. Include citations inside quotes and footnotes.</li>
+<li><b>Open the case in a primary source.</b> Use your paid database, or a free one such as CourtListener or Google Scholar for US cases, or BAILII for UK and Irish cases, or the court's own website. Search by citation, then by party names. If you cannot open it, it is not checked. Free sources do not cover everything, so not finding a case there does not make it fake, and finding it does not make it right.</li>
+<li><b>Match the details.</b> Party names, volume, reporter, first page, court and year. In the Mata brief, a real case name (<i>Zicherman</i>) was attached to a citation that belongs to another case. A real name is not enough.</li>
+<li><b>Find any quote word for word.</b> Use the search box in the judgment. If the words are not there, the quote is not usable.</li>
+<li><b>Check the case supports the point.</b> Read enough of the judgment to see that it says what the draft says it says. The Mata court also found real cases cited for points they did not make. This step needs someone with legal training.</li>
+</ol>
+<p>Two habits make this faster. Ask the AI tool to give a link or database reference for every authority, so each check starts with a click. And keep the log with the file, so you can show who checked what, and when.</p>
+
+<h2>The citation log (one formula)</h2>
+<p>Make a sheet with these columns: A citation as drafted, B where you checked it, C name matches, D citation details match, E quote found, F supports the point, G checked by, H status. Fill C to F with Y, N, or NA (for example, NA in E when there is no quote), and add a drop-down list with just those three to C2:F31 so nobody types anything else. Put this in H2 and copy it down to row 31:</p>
+<pre><code>=IF(A2="","",IF(COUNTBLANK(C2:F2)&gt;0,"NOT CHECKED",IF(COUNTIF(C2:F2,"Y")+COUNTIF(C2:F2,"NA")=4,"OK","FIX OR REMOVE")))</code></pre>
+<p>And this in any free cell, for a one-line summary (rows 2 to 31):</p>
+<pre><code>=COUNTIF(H2:H31,"OK")&amp;" of "&amp;COUNTA(A2:A31)&amp;" citations checked OK"</code></pre>
+<p>We tested both formulas in LibreOffice Calc on eight sample rows. A row with any N showed FIX OR REMOVE, and so did rows with a typo such as "No" or "?". A row with any blank showed NOT CHECKED. Lower-case y and na still counted. The summary read "2 of 8 citations checked OK". The formula does not look at columns B and G, so check those by eye. The rule is simple: nothing goes out until every row says OK.</p>
+
+<h2>What our test does not show</h2>
+<p>We tested one AI model, without web access, on one list of 15 citations, all US cases. Tools that search a legal database work differently, and newer or larger models may do better or worse. UK citations were not tested. Our list was also unusual, because six of the fakes are now famous. And this check shows a case exists and says what you cite it for. It does not show the case is still good law. The point is not the exact numbers. It is that the same confident wording came with right and wrong answers, so the AI's verdict cannot replace opening the case.</p>
+<p>The same rule works for any AI that gives you facts: check each detail against its source, not against how sure the answer sounds. See our guide on <a href="chatbot-making-up-phone-numbers-prices.html">catching a chatbot's made-up phone numbers and prices</a>.</p>
+
+<aside class="callout guide-cta"><p><b>Want a second pair of eyes?</b> Our AI Accuracy Check tests your assistant on 50 real customer questions, labels every answer, finds the cause of each failure and gives you a fix list. Start with a free 10-question test.</p><p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Ask for a free 10-question test</a> <a class="btn" href="../sample-report.html">See a sample report</a></p></aside>
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="chatbot-making-up-phone-numbers-prices.html">Is your chatbot making up phone numbers, prices or staff names? A 20-minute test</a></li><li><a href="retest-chatbot-after-switching-ai-model.html">How to re-test your chatbot after switching AI model</a></li><li><a href="what-is-a-good-chatbot-accuracy-score.html">What is a good accuracy score for a chatbot?</a></li><li><a href="how-to-write-chatbot-test-questions.html">How to write test questions for a customer-service chatbot, with the expected facts</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li><li><a href="../expert-book.html">Expert Book Service</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>

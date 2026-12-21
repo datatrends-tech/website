@@ -6,7 +6,7 @@ Usage: python3 build_guides.py <site_src_dir> <out_dir>
 
 Each guide is src/guides/<slug>.html: a JSON block between <!--META and META-->,
 then the article body (HTML). CTA blocks: {{CTA:chatbot}}, {{CTA:checklist}},
-{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}, {{CTA:kids}}, {{CTA:kidsend}}, {{CTA:cra}}. Related links: {{RELATED}}.
+{{CTA:playbook}}, {{CTA:accuracy}}, {{CTA:converter}}, {{CTA:kids}}, {{CTA:kidsend}}, {{CTA:cra}}, {{CTA:legalai}}. Related links: {{RELATED}}.
 """
 import json, re, sys, pathlib, datetime, html
 
@@ -80,6 +80,12 @@ def cta(kind, slug):
                 'especially in India, to build a free plain-English Cyber Resilience Act starter checklist. Send us yours and tell us what you make. '
                 'This is not legal advice and we do not certify products.</p>'
                 '<p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Send your CRA question</a></p></aside>')
+    if kind == 'legalai':
+        return ('<aside class="callout guide-cta"><p><b>Want this test run on the AI tool your firm uses?</b> Our AI Accuracy Check builds a question set with known answers, '
+                'runs it on your tool, labels every answer and gives you a fix list. We check AI accuracy, not the law: this is not legal advice. '
+                'Start with a free 10-question test.</p>'
+                '<p class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Ask for a free 10-question test</a> '
+                '<a class="btn" href="../sample-report.html">See a sample report</a></p></aside>')
     raise ValueError(kind)
 
 AUTHOR = {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD",

@@ -10,7 +10,7 @@
 - [x] does your chatbot read PDF price tables correctly
 - [x] what is a good accuracy score for a business chatbot
 - [x] re-testing your chatbot after switching AI model
-- [ ] law firms: checking AI output for fake case citations (process only, no legal advice)
+- [x] law firms: checking AI output for fake case citations (process only, no legal advice)
 
 ## Bookkeeping AI (Playbook $47, free checklist)
 - [x] check an AI bank statement to Excel conversion
