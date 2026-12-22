@@ -1,0 +1,110 @@
+<!--META
+{
+ "title": "Scanned Bank Statement to Excel: Totals Don't Match? · DataTrends.tech",
+ "h1": "Scanned bank statement to Excel: why the totals go wrong, and the check that finds the row",
+ "desc": "Scanned bank statement to Excel and the totals don't match? See the misreads from our test, and a balance formula that finds rows with wrong figures.",
+ "lede": "A scanned statement is a picture. Software has to guess every digit, and one bad guess can throw the total out. We made a fake 60-row statement, turned it into scan-like images at three quality levels in software, converted it two ways and counted the errors. Then we tested a formula that shows you which row to look at.",
+ "topic": "AI for bookkeeping firms",
+ "published": "2026-12-22",
+ "related": ["check-ai-bank-statement-conversion", "convert-hsbc-uk-bank-statement-pdf-to-excel", "is-it-safe-to-upload-bank-statements-online-converter"],
+ "faq": [
+  ["Why don't my totals match after converting a scanned bank statement to Excel?", "Usually because a digit was misread, a row was missed, an amount landed in the wrong column, or a number came through as text. SUM skips text without a warning. Check each row against the running balance to find the row, then compare it with the scan."],
+  ["How do I know if a PDF bank statement is scanned?", "Open it and try to select one amount with your mouse. If you can highlight the digits, the PDF has a text layer. If you can only draw a box or select the whole page, it is a picture. Some scans have a hidden text layer added by scanning software, so selectable text can still contain misread digits."],
+  ["Can AI read a scanned bank statement?", "In our small test, yes, mostly. Claude Haiku read 359 of 360 rows correctly across six runs on made-up scans. The one error was a wrong date, which no balance check can catch. Treat the result as a draft, check every row against the running balance and look over the dates."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> totals go wrong when a digit is misread, a row is missed, an amount lands in the wrong column, or a number comes through as text, which SUM skips without telling you. Don't hunt through the total. Check each row against the running balance: previous balance, plus paid in, minus paid out, should equal this row's balance. On the OCR output from our clean scan, that one formula flagged all 11 rows with a misread number, plus 6 rows that followed a bad balance. It cannot catch a wrong date, so check those by eye.</p></div>
+
+<p>First, make sure you really have a scan. Open the PDF and try to select one amount with your mouse. If you can only draw a box, it is a picture. If the digits highlight, there is a text layer, but some scanning software adds one to a scan, and it can contain misread digits. If the bank or the client can send the original PDF or a CSV download instead, take that. Then nothing has to read digits from a picture.</p>
+
+<p class="small">We have no real bank statements and never test on client data. Everything here was run on a made-up statement from a made-up bank, with scan effects added by software. Real scans have creases, stamps and handwriting that ours did not. This is a guide to checking data, not accounting advice.</p>
+
+<h2>What we tested</h2>
+<p>We made a 2-page statement with 60 transactions and a balance printed on every row. We turned it into pictures at three quality levels:</p>
+<ul>
+<li><b>Clean:</b> 300 dots per inch (DPI), straight, very little noise.</li>
+<li><b>Average:</b> 150 DPI, slightly tilted, some noise and shading.</li>
+<li><b>Poor:</b> 100 DPI, more tilt, blurry, dark down one side.</li>
+</ul>
+<p>We converted each one two ways. The first was Tesseract, a free open-source OCR (text recognition) engine, with a short script of ours to sort the words into columns. The second was an AI model, Claude Haiku, looking at the page images, twice per scan. We knew every true value, so we could score each row on date, amount and balance.</p>
+
+<table class="data">
+<thead><tr><th>Scan</th><th>OCR engine: rows fully right</th><th>AI model: rows fully right</th></tr></thead>
+<tbody>
+<tr><td>Clean, 300 DPI</td><td>49 of 60</td><td>60 and 60 of 60</td></tr>
+<tr><td>Average, 150 DPI</td><td>60 of 60</td><td>60 and 60 of 60</td></tr>
+<tr><td>Poor, 100 DPI</td><td>0 of 60 (only 40 rows came out, none usable)</td><td>60 and 59 of 60</td></tr>
+</tbody></table>
+
+<p>Look at the first two rows. The OCR engine got every date and figure right on the average scan, but made 11 mistakes on the cleaner one. We did not expect that, and one test cannot tell you why. The lesson is practical: <b>a scan that looks perfect to you is not proof that the numbers are right.</b> Check every file.</p>
+<p>The AI model did better here, but this was one small model on neat, made-up pages. It also misreported its own work: one run said it had written 61 rows when its file had 60. Check the file, not the chat reply. Using an AI chat also means sending the statement to that AI company, so read <a href="is-it-safe-to-upload-bank-statements-online-converter.html">is it safe to upload bank statements</a> first.</p>
+
+<h2>Why the totals go wrong</h2>
+<p>These are real misreads from the clean scan. We opened the file in LibreOffice Calc, as a stand-in for Excel, with UK settings.</p>
+<table class="data">
+<thead><tr><th>On the statement</th><th>What came out</th><th>What the spreadsheet did</th></tr></thead>
+<tbody>
+<tr><td>1,270.51 paid in</td><td>1270/51</td><td>Kept it as text. SUM skipped it.</td></tr>
+<tr><td>375.16 paid out</td><td>3/5716</td><td>Kept it as text. SUM skipped it.</td></tr>
+<tr><td>173.39 paid out</td><td>1573:39</td><td>Read it as a length of time and added 65.57 to the total.</td></tr>
+<tr><td>7,827.25 balance</td><td>1,826.25</td><td>Accepted it as a normal number.</td></tr>
+</tbody></table>
+<p>There was no error message for any of them. The paid in column came to 9,345.67 instead of 10,616.18. Paid out came to 12,916.09 instead of 13,399.07. So opening balance plus paid in, minus paid out, gave 5,246.16. That is 787.53 short of the 6,033.69 closing balance on the statement. The gap is several mistakes mixed together, so searching the statement for 787.53 would get you nowhere.</p>
+
+{{CTA:checklist}}
+
+<h2>The formula that finds the row</h2>
+<p>This works when your statement prints a balance on every row. Put the rows oldest first, and type any overdrawn balance with a minus sign. Set the sheet up like this:</p>
+<ol>
+<li>Columns: A Date, B Details, C Paid out, D Paid in, E Balance. Headers in row 1.</li>
+<li>Row 2: type "Opening balance" in B2 and the opening balance from the scan in E2.</li>
+<li>Transactions start in row 3. Leave the unused paid in or paid out cell empty. Do not fill it with 0 or a dash.</li>
+<li>Put this in F3 and fill it down to the last row:</li>
+</ol>
+<pre><code>=IF(COUNT(C3:E3)&lt;&gt;2,"NOT A NUMBER",IF(NOT(ISNUMBER(E2)),"CHECK ROW ABOVE",IF(ABS(E2+N(D3)-N(C3)-E3)&lt;0.005,"OK","DOES NOT ADD UP")))</code></pre>
+<p>COUNT only counts real numbers, so it finds amounts stuck as text. It also flags a row with too many or too few numbers. The last part does the running balance sum.</p>
+<p>On the clean scan's OCR file it flagged 17 of 60 rows. All 11 rows with a misread number were among them. The other 6 were rows just after a bad balance, and they clear once that balance is fixed. So work from the top down, and look again after each fix. A row marked CHECK ROW ABOVE has not been tested yet. One of ours had its own wrong amount.</p>
+
+<p>We then broke a correct file on purpose, one error at a time. "Out by" means the gap between the printed closing balance and opening balance plus paid in, minus paid out.</p>
+<table class="data">
+<thead><tr><th>Error we planted</th><th>Rows flagged</th><th>Column totals out by</th></tr></thead>
+<tbody>
+<tr><td>Deleted a 148.79 payment</td><td>1 (the row after the gap)</td><td>148.79</td></tr>
+<tr><td>Changed 451.65 to 951.65</td><td>1</td><td>500.00</td></tr>
+<tr><td>Moved a 148.79 payment to paid in</td><td>1</td><td>297.58</td></tr>
+</tbody></table>
+<p>When only one thing is wrong, the size of that gap is a clue. If it equals one amount on the statement, look for a missing or repeated row, or an amount stuck as text. If it is exactly double an amount, look for one in the wrong column. If it is a round figure such as 500, look for a misread digit. These are hints, not proof. A misread balance leaves the gap unchanged, so use the row formula to find it.</p>
+
+<h2>What the formula cannot catch</h2>
+<ul>
+<li><b>Wrong dates.</b> The AI model's only mistake was reading 15 Nov as 14 Nov on the poor scan. Every balance still added up and all 60 rows said OK. The date was inside the statement period and in order, so simple date checks would pass too. Compare the date column with the scan by eye.</li>
+<li><b>Wrong names.</b> Payee text does not affect the balance.</li>
+<li><b>Missing rows at the very end.</b> If the last rows are cut off, every remaining row can still say OK. Check that your last balance equals the closing balance printed on the statement.</li>
+<li><b>Statements with one balance per day.</b> This formula does not work on them. Rows with no balance say NOT A NUMBER, and the row after says CHECK ROW ABOVE. Check each day's total by hand, or use the opening and closing balance check in our <a href="check-ai-bank-statement-conversion.html">guide to checking an AI conversion</a>.</li>
+</ul>
+
+<h2>Step by step</h2>
+<ol>
+<li><b>Ask for a better file.</b> An original PDF or a CSV beats any scan.</li>
+<li><b>If you must scan,</b> lay the page flat and straight, and include every page. Our poor scan (100 DPI, tilted, blurred and shaded) gave the OCR engine nothing usable with our simple script.</li>
+<li><b>Convert it,</b> and keep the balance column. Without it you lose the best check you have.</li>
+<li><b>Count the rows</b> on each page of the scan and compare with the file.</li>
+<li><b>Run the row formula.</b> Fix flagged rows from the top, reading the figure from the scan. Do not just type whatever makes the sum work.</li>
+<li><b>Check the totals</b> against the paid in, paid out and closing figures printed on the statement.</li>
+<li><b>Read down the dates</b> against the scan.</li>
+</ol>
+
+<p>If you have the bank's own typed PDF, not a scan of a printout, you can skip reading digits from a picture. Our free converter is for those files only. It does not read pictures of pages. Do not use it on a scan, even one with selectable text.</p>
+
+{{CTA:converter}}
+
+<h2>Questions people ask</h2>
+<h3>Why don't my totals match after converting a scanned bank statement to Excel?</h3>
+<p>Usually because a digit was misread, a row was missed, an amount landed in the wrong column, or a number came through as text. SUM skips text without a warning. Check each row against the running balance to find the row, then compare it with the scan.</p>
+<h3>How do I know if a PDF bank statement is scanned?</h3>
+<p>Open it and try to select one amount with your mouse. If you can highlight the digits, the PDF has a text layer. If you can only draw a box or select the whole page, it is a picture. Some scans have a hidden text layer added by scanning software, so selectable text can still contain misread digits.</p>
+<h3>Can AI read a scanned bank statement?</h3>
+<p>In our small test, yes, mostly. Claude Haiku read 359 of 360 rows correctly across six runs on made-up scans. The one error was a wrong date, which no balance check can catch. Treat the result as a draft, check every row against the running balance and look over the dates.</p>
+
+{{RELATED}}

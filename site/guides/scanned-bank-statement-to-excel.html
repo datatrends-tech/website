@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanned Bank Statement to Excel: Totals Don&#x27;t Match? · DataTrends.tech</title>
+<link rel="canonical" href="https://datatrends.tech/guides/scanned-bank-statement-to-excel">
+<meta name="description" content="Scanned bank statement to Excel and the totals don&#x27;t match? See the misreads from our test, and a balance formula that finds rows with wrong figures.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scanned bank statement to Excel: why the totals go wrong, and the check that finds the row">
+<meta property="og:description" content="Scanned bank statement to Excel and the totals don&#x27;t match? See the misreads from our test, and a balance formula that finds rows with wrong figures.">
+<meta property="og:url" content="https://datatrends.tech/guides/scanned-bank-statement-to-excel">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Scanned bank statement to Excel: why the totals go wrong, and the check that finds the row", "description": "Scanned bank statement to Excel and the totals don't match? See the misreads from our test, and a balance formula that finds rows with wrong figures.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/scanned-bank-statement-to-excel", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why don't my totals match after converting a scanned bank statement to Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because a digit was misread, a row was missed, an amount landed in the wrong column, or a number came through as text. SUM skips text without a warning. Check each row against the running balance to find the row, then compare it with the scan."}}, {"@type": "Question", "name": "How do I know if a PDF bank statement is scanned?", "acceptedAnswer": {"@type": "Answer", "text": "Open it and try to select one amount with your mouse. If you can highlight the digits, the PDF has a text layer. If you can only draw a box or select the whole page, it is a picture. Some scans have a hidden text layer added by scanning software, so selectable text can still contain misread digits."}}, {"@type": "Question", "name": "Can AI read a scanned bank statement?", "acceptedAnswer": {"@type": "Answer", "text": "In our small test, yes, mostly. Claude Haiku read 359 of 360 rows correctly across six runs on made-up scans. The one error was a wrong date, which no balance check can catch. Treat the result as a draft, check every row against the running balance and look over the dates."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../expert-book.html">Books</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../expert-book.html">Books</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · AI for bookkeeping firms</p><h1>Scanned bank statement to Excel: why the totals go wrong, and the check that finds the row</h1><p class="lede">A scanned statement is a picture. Software has to guess every digit, and one bad guess can throw the total out. We made a fake 60-row statement, turned it into scan-like images at three quality levels in software, converted it two ways and counted the errors. Then we tested a formula that shows you which row to look at.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-22">22 December 2026</time> · 8 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> totals go wrong when a digit is misread, a row is missed, an amount lands in the wrong column, or a number comes through as text, which SUM skips without telling you. Don't hunt through the total. Check each row against the running balance: previous balance, plus paid in, minus paid out, should equal this row's balance. On the OCR output from our clean scan, that one formula flagged all 11 rows with a misread number, plus 6 rows that followed a bad balance. It cannot catch a wrong date, so check those by eye.</p></div>
+
+<p>First, make sure you really have a scan. Open the PDF and try to select one amount with your mouse. If you can only draw a box, it is a picture. If the digits highlight, there is a text layer, but some scanning software adds one to a scan, and it can contain misread digits. If the bank or the client can send the original PDF or a CSV download instead, take that. Then nothing has to read digits from a picture.</p>
+
+<p class="small">We have no real bank statements and never test on client data. Everything here was run on a made-up statement from a made-up bank, with scan effects added by software. Real scans have creases, stamps and handwriting that ours did not. This is a guide to checking data, not accounting advice.</p>
+
+<h2>What we tested</h2>
+<p>We made a 2-page statement with 60 transactions and a balance printed on every row. We turned it into pictures at three quality levels:</p>
+<ul>
+<li><b>Clean:</b> 300 dots per inch (DPI), straight, very little noise.</li>
+<li><b>Average:</b> 150 DPI, slightly tilted, some noise and shading.</li>
+<li><b>Poor:</b> 100 DPI, more tilt, blurry, dark down one side.</li>
+</ul>
+<p>We converted each one two ways. The first was Tesseract, a free open-source OCR (text recognition) engine, with a short script of ours to sort the words into columns. The second was an AI model, Claude Haiku, looking at the page images, twice per scan. We knew every true value, so we could score each row on date, amount and balance.</p>
+
+<table class="data">
+<thead><tr><th>Scan</th><th>OCR engine: rows fully right</th><th>AI model: rows fully right</th></tr></thead>
+<tbody>
+<tr><td>Clean, 300 DPI</td><td>49 of 60</td><td>60 and 60 of 60</td></tr>
+<tr><td>Average, 150 DPI</td><td>60 of 60</td><td>60 and 60 of 60</td></tr>
+<tr><td>Poor, 100 DPI</td><td>0 of 60 (only 40 rows came out, none usable)</td><td>60 and 59 of 60</td></tr>
+</tbody></table>
+
+<p>Look at the first two rows. The OCR engine got every date and figure right on the average scan, but made 11 mistakes on the cleaner one. We did not expect that, and one test cannot tell you why. The lesson is practical: <b>a scan that looks perfect to you is not proof that the numbers are right.</b> Check every file.</p>
+<p>The AI model did better here, but this was one small model on neat, made-up pages. It also misreported its own work: one run said it had written 61 rows when its file had 60. Check the file, not the chat reply. Using an AI chat also means sending the statement to that AI company, so read <a href="is-it-safe-to-upload-bank-statements-online-converter.html">is it safe to upload bank statements</a> first.</p>
+
+<h2>Why the totals go wrong</h2>
+<p>These are real misreads from the clean scan. We opened the file in LibreOffice Calc, as a stand-in for Excel, with UK settings.</p>
+<table class="data">
+<thead><tr><th>On the statement</th><th>What came out</th><th>What the spreadsheet did</th></tr></thead>
+<tbody>
+<tr><td>1,270.51 paid in</td><td>1270/51</td><td>Kept it as text. SUM skipped it.</td></tr>
+<tr><td>375.16 paid out</td><td>3/5716</td><td>Kept it as text. SUM skipped it.</td></tr>
+<tr><td>173.39 paid out</td><td>1573:39</td><td>Read it as a length of time and added 65.57 to the total.</td></tr>
+<tr><td>7,827.25 balance</td><td>1,826.25</td><td>Accepted it as a normal number.</td></tr>
+</tbody></table>
+<p>There was no error message for any of them. The paid in column came to 9,345.67 instead of 10,616.18. Paid out came to 12,916.09 instead of 13,399.07. So opening balance plus paid in, minus paid out, gave 5,246.16. That is 787.53 short of the 6,033.69 closing balance on the statement. The gap is several mistakes mixed together, so searching the statement for 787.53 would get you nowhere.</p>
+
+<aside class="callout guide-cta"><p><b>Free: the Client-Data AI Safety Checklist.</b> One page for bookkeeping and accounting firms: which AI plan to use, what never to paste, and how to handle client documents.</p><p class="btn-row"><a class="btn btn-primary" href="https://preview.mailerlite.io/forms/2838072/205665639486981354/share?utm_source=datatrends.tech&utm_medium=guide&utm_campaign=scanned-bank-statement-to-excel">Get the free checklist</a></p></aside>
+
+<h2>The formula that finds the row</h2>
+<p>This works when your statement prints a balance on every row. Put the rows oldest first, and type any overdrawn balance with a minus sign. Set the sheet up like this:</p>
+<ol>
+<li>Columns: A Date, B Details, C Paid out, D Paid in, E Balance. Headers in row 1.</li>
+<li>Row 2: type "Opening balance" in B2 and the opening balance from the scan in E2.</li>
+<li>Transactions start in row 3. Leave the unused paid in or paid out cell empty. Do not fill it with 0 or a dash.</li>
+<li>Put this in F3 and fill it down to the last row:</li>
+</ol>
+<pre><code>=IF(COUNT(C3:E3)&lt;&gt;2,"NOT A NUMBER",IF(NOT(ISNUMBER(E2)),"CHECK ROW ABOVE",IF(ABS(E2+N(D3)-N(C3)-E3)&lt;0.005,"OK","DOES NOT ADD UP")))</code></pre>
+<p>COUNT only counts real numbers, so it finds amounts stuck as text. It also flags a row with too many or too few numbers. The last part does the running balance sum.</p>
+<p>On the clean scan's OCR file it flagged 17 of 60 rows. All 11 rows with a misread number were among them. The other 6 were rows just after a bad balance, and they clear once that balance is fixed. So work from the top down, and look again after each fix. A row marked CHECK ROW ABOVE has not been tested yet. One of ours had its own wrong amount.</p>
+
+<p>We then broke a correct file on purpose, one error at a time. "Out by" means the gap between the printed closing balance and opening balance plus paid in, minus paid out.</p>
+<table class="data">
+<thead><tr><th>Error we planted</th><th>Rows flagged</th><th>Column totals out by</th></tr></thead>
+<tbody>
+<tr><td>Deleted a 148.79 payment</td><td>1 (the row after the gap)</td><td>148.79</td></tr>
+<tr><td>Changed 451.65 to 951.65</td><td>1</td><td>500.00</td></tr>
+<tr><td>Moved a 148.79 payment to paid in</td><td>1</td><td>297.58</td></tr>
+</tbody></table>
+<p>When only one thing is wrong, the size of that gap is a clue. If it equals one amount on the statement, look for a missing or repeated row, or an amount stuck as text. If it is exactly double an amount, look for one in the wrong column. If it is a round figure such as 500, look for a misread digit. These are hints, not proof. A misread balance leaves the gap unchanged, so use the row formula to find it.</p>
+
+<h2>What the formula cannot catch</h2>
+<ul>
+<li><b>Wrong dates.</b> The AI model's only mistake was reading 15 Nov as 14 Nov on the poor scan. Every balance still added up and all 60 rows said OK. The date was inside the statement period and in order, so simple date checks would pass too. Compare the date column with the scan by eye.</li>
+<li><b>Wrong names.</b> Payee text does not affect the balance.</li>
+<li><b>Missing rows at the very end.</b> If the last rows are cut off, every remaining row can still say OK. Check that your last balance equals the closing balance printed on the statement.</li>
+<li><b>Statements with one balance per day.</b> This formula does not work on them. Rows with no balance say NOT A NUMBER, and the row after says CHECK ROW ABOVE. Check each day's total by hand, or use the opening and closing balance check in our <a href="check-ai-bank-statement-conversion.html">guide to checking an AI conversion</a>.</li>
+</ul>
+
+<h2>Step by step</h2>
+<ol>
+<li><b>Ask for a better file.</b> An original PDF or a CSV beats any scan.</li>
+<li><b>If you must scan,</b> lay the page flat and straight, and include every page. Our poor scan (100 DPI, tilted, blurred and shaded) gave the OCR engine nothing usable with our simple script.</li>
+<li><b>Convert it,</b> and keep the balance column. Without it you lose the best check you have.</li>
+<li><b>Count the rows</b> on each page of the scan and compare with the file.</li>
+<li><b>Run the row formula.</b> Fix flagged rows from the top, reading the figure from the scan. Do not just type whatever makes the sum work.</li>
+<li><b>Check the totals</b> against the paid in, paid out and closing figures printed on the statement.</li>
+<li><b>Read down the dates</b> against the scan.</li>
+</ol>
+
+<p>If you have the bank's own typed PDF, not a scan of a printout, you can skip reading digits from a picture. Our free converter is for those files only. It does not read pictures of pages. Do not use it on a scan, even one with selectable text.</p>
+
+<aside class="callout guide-cta"><p><b>Free: convert a PDF statement to Excel without uploading it.</b> Our converter runs inside your browser, so the statement stays on your computer, and it runs the balance check and five more checks for you. Typed PDFs only; no sign-up.</p><p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Open the free converter</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>Why don't my totals match after converting a scanned bank statement to Excel?</h3>
+<p>Usually because a digit was misread, a row was missed, an amount landed in the wrong column, or a number came through as text. SUM skips text without a warning. Check each row against the running balance to find the row, then compare it with the scan.</p>
+<h3>How do I know if a PDF bank statement is scanned?</h3>
+<p>Open it and try to select one amount with your mouse. If you can highlight the digits, the PDF has a text layer. If you can only draw a box or select the whole page, it is a picture. Some scans have a hidden text layer added by scanning software, so selectable text can still contain misread digits.</p>
+<h3>Can AI read a scanned bank statement?</h3>
+<p>In our small test, yes, mostly. Claude Haiku read 359 of 360 rows correctly across six runs on made-up scans. The one error was a wrong date, which no balance check can catch. Treat the result as a draft, check every row against the running balance and look over the dates.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="check-ai-bank-statement-conversion.html">How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance</a></li><li><a href="convert-hsbc-uk-bank-statement-pdf-to-excel.html">How to convert an HSBC UK bank statement PDF to Excel or CSV without the date trap</a></li><li><a href="is-it-safe-to-upload-bank-statements-online-converter.html">Is it safe to upload client bank statements to an online converter?</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li><li><a href="../expert-book.html">Expert Book Service</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>
