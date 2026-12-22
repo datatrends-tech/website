@@ -33,7 +33,7 @@ SECTIONS=[
 ]),
 ('puzzles','Puzzle books for adults',[
  card('Dead Giveaway: A Murder Mystery Word Search','5 original murder cases told in 50 word searches. The leftover letters give the clues; you name the killer.',[('Paperback $11.99',A+'B0HT7YG93Y'),('Hardcover $19.99',A+'B0HTJ5KTRG')],'',img='dg'),
- card('Dead Giveaway: 120 Cold Cases (Book 2)','120 one-page murder cases in three levels. Every case leaves a confession letter, and all 120 name the mastermind.',[('Hardcover $19.99',A+'B0HX33DGRK')],'New',img='dg2'),
+ card('Dead Giveaway: 120 Cold Cases (Book 2)','120 one-page murder cases in three levels. Every case leaves a confession letter, and all 120 name the mastermind.',[('Paperback $11.99',A+'B0HX8XMRK8'),('Hardcover $19.99',A+'B0HX33DGRK')],'New',img='dg2'),
  card('Simpler Times Word Search','72 large-print word searches of everyday American life in the 1950s, 60s and 70s, with a Memory Lane question on every page. Big 22 pt letters, for seniors.',[('Paperback $9.99',A+'B0HV2GJ77L'),('Hardcover $19.99',A+'B0HV2MZ1BK')],img='simpler'),
  card('Simpler Times Word Search: British Edition','72 large-print word searches of British life in the 1950s, 60s and 70s, with a Memory Lane question on every page.',[('Paperback £7.99',UK+'B0HX12GBHS')],'New',img='simpler_uk'),
  card('Large Print Puzzle Book: Gardens & Birds','Large-print word puzzles on gardens and birds.',[('Paperback $9.99',A+'B0HRR1TDMF'),('Printable PDF $6',G+'aqzpb')],img='gardens'),
@@ -46,7 +46,11 @@ SECTIONS=[
  card('2027 Vision Board Clip Art Book','324 photo-style pictures of women and men of every background, plus words, affirmations and quotes to cut out for your vision board. Full color.',[('Paperback $12.99',A+'B0HV7JV7GC')],img='visionboard'),
  card('On Record: The 12-Week Perimenopause Symptom Tracker','One page a day for flashes, cycle, sleep, mood and fog, laid out to take to your doctor. Undated. Not medical advice.',[('Hardcover $22.99',A+'B0HVY7NN4B')],img='onrecord'),
  card('Guess vs Real: ADHD Planner','A 12-week planner that compares how long you think a task takes with how long it really takes.',[('Kindle $3.99',A+'B0HTKTTJKY'),('Printable pages free',G+'guess-vs-real-pages')],'New',img='guess_kindle'),
+ card('Solid Sleep: A 6-Week Sleep Diary and Workbook','A six-week sleep diary and workbook for adults with insomnia, built on CBT-I. Not medical advice.',[('Kindle $3.99',A+'B0HW4FQT11'),('Printable pages free',G+'solid-sleep-pages')],'New',img='sleep_kindle'),
  card('What Remains: A 12-Week Grief Journal','A gentle 12-week guided journal built on grief research. Not a substitute for professional support.',[('Hardcover $24.99',A+'8118438252'),('Printable PDF $9',G+'orzhar')],img='whatremains'),
+]),
+('reading','Books to read',[
+ card('Wait, That Really Happened? Vol 1','40 strange true stories from history: hoaxes, absurd wars and schemes that backfired, every one checked and sourced. For adults and teens 14+.',[('Kindle $3.99',A+'B0HX192MG1'),('Hardcover $21.99',A+'B0HX1BSHK3')],'New',img='wtrh1'),
 ]),
 ('work','For professionals',[
  card('The Bookkeeper\'s AI Playbook','12 tested AI workflows for small bookkeeping firms.',[('Guide $47',G+'bookkeepers-ai-playbook')],img='playbook'),
