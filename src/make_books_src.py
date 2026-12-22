@@ -2,7 +2,9 @@
 import html
 G='https://books.datatrends.tech/l/'; A='https://www.amazon.com/dp/'; UK='https://www.amazon.co.uk/dp/'
 FREE_PACK='https://preview.mailerlite.io/forms/2838072/205656802957723646/share'
+ITEMS=[]
 def card(title,blurb,links,tag='',img=''):
+    ITEMS.append((title,blurb,links,img))
     ls=''.join(f'<a class="btn{" btn-primary" if i==0 else ""}" href="{u}" aria-label="{html.escape(title)}: {html.escape(t)}">{html.escape(t)}</a>' for i,(t,u) in enumerate(links))
     tg=f'<span class="bk-tag">{tag}</span>' if tag else ''
     cov=f'<a class="bk-cover" href="{links[0][1]}" tabindex="-1" aria-hidden="true"><img src="covers/{img}.webp" alt="" loading="lazy" width="120" height="160"></a>' if img else ''
@@ -16,6 +18,8 @@ SECTIONS=[
 ]),
 ('kids','For curious kids and families',[
  card('Steady: AI, Robots and Your Child\'s Future','What the evidence actually says about AI and children, plus 52 things to do together. Ages 5 to 15.',[('Paperback $16.99',A+'8118438228'),('Hardcover $24.99',A+'8118438244'),('Kindle $7.99',A+'B0HRR4HT5B')],img='steady'),
+ card('Coding Without a Computer, Ages 6-8','80 screen-free coding puzzles in logic, problem-solving and step-by-step thinking, with a grown-up note on each.',[('Paperback $9.99',A+'8118438279'),('Hardcover $19.99',A+'B0HVX5GTNX')],img='coding68'),
+ card('Cursive Handwriting Workbook with Jokes','Tracing practice for ages 8 to 12: cursive letters, words and funny jokes to write out.',[('Paperback $9.99',A+'B0HVX1C945')],img='cursivejokes'),
  card('Coding Without a Computer: all 6 packs','120 screen-free coding puzzles on sequences, loops, if-then rules, patterns and debugging. Ages 8 to 10.',[('Printable PDF $19',G+'vqkmrm')],img='cwc'),
  card('What Is AI? Activity Pack','16 hands-on activities that explain AI, from patterns to spotting AI picture glitches. Ages 8 to 12.',[('Printable PDF $12',G+'what-is-ai-kids')],img='whatisai'),
  card('Big Bundle: What Is AI? + all 6 coding packs','The AI pack and all 120 coding puzzles together.',[('Printable PDF $26',G+'yhpewf')],img='bigbundle'),
@@ -28,7 +32,10 @@ SECTIONS=[
  card('11+ Non-Verbal Reasoning Practice Tests','10 timed mock tests for ages 10 to 11. Independent; not affiliated with any exam board.',[('Paperback £8.99',UK+'811843821X'),('Printable PDF $7',G+'wjhurz')],img='nvr_tests'),
 ]),
 ('puzzles','Puzzle books for adults',[
- card('Dead Giveaway: A Murder Mystery Word Search','5 original murder cases told in 50 word searches. The leftover letters give the clues; you name the killer.',[('Paperback $11.99',A+'B0HT7YG93Y'),('Hardcover $19.99',A+'B0HTJ5KTRG')],'New',img='dg'),
+ card('Dead Giveaway: A Murder Mystery Word Search','5 original murder cases told in 50 word searches. The leftover letters give the clues; you name the killer.',[('Paperback $11.99',A+'B0HT7YG93Y'),('Hardcover $19.99',A+'B0HTJ5KTRG')],'',img='dg'),
+ card('Dead Giveaway: 120 Cold Cases (Book 2)','120 one-page murder cases in three levels. Every case leaves a confession letter, and all 120 name the mastermind.',[('Hardcover $19.99',A+'B0HX33DGRK')],'New',img='dg2'),
+ card('Simpler Times Word Search','72 large-print word searches of everyday American life in the 1950s, 60s and 70s, with a Memory Lane question on every page. Big 22 pt letters, for seniors.',[('Paperback $9.99',A+'B0HV2GJ77L'),('Hardcover $19.99',A+'B0HV2MZ1BK')],img='simpler'),
+ card('Simpler Times Word Search: British Edition','72 large-print word searches of British life in the 1950s, 60s and 70s, with a Memory Lane question on every page.',[('Paperback £7.99',UK+'B0HX12GBHS')],'New',img='simpler_uk'),
  card('Large Print Puzzle Book: Gardens & Birds','Large-print word puzzles on gardens and birds.',[('Paperback $9.99',A+'B0HRR1TDMF'),('Printable PDF $6',G+'aqzpb')],img='gardens'),
  card('Large Print Cryptograms: 120 Famous Quotations','Crack the letter code to reveal lines from Shakespeare, Austen, Twain and more.',[('Paperback $10.99',A+'B0HRR27981'),('Printable PDF $6',G+'pttnl')],img='crypto'),
  card('Binary Puzzles for Adults','120 logic puzzles from easy to expert.',[('Paperback $9.99',A+'B0HRNCCDP1'),('Printable PDF $5',G+'cjeqjm')],img='binary'),
@@ -36,13 +43,28 @@ SECTIONS=[
 ]),
 ('gifts','Keepsakes and journals',[
  card('What I Love About You, My Daughter','A fill-in keepsake from Mom, Dad or both: 71 prompts, 8 "open when" letters and pages for photos.',[('Hardcover $16.99',A+'B0HTSXX3CL')],'New',img='daughter'),
+ card('2027 Vision Board Clip Art Book','324 photo-style pictures of women and men of every background, plus words, affirmations and quotes to cut out for your vision board. Full color.',[('Paperback $12.99',A+'B0HV7JV7GC')],img='visionboard'),
+ card('On Record: The 12-Week Perimenopause Symptom Tracker','One page a day for flashes, cycle, sleep, mood and fog, laid out to take to your doctor. Undated. Not medical advice.',[('Hardcover $22.99',A+'B0HVY7NN4B')],img='onrecord'),
+ card('Guess vs Real: ADHD Planner','A 12-week planner that compares how long you think a task takes with how long it really takes.',[('Kindle $3.99',A+'B0HTKTTJKY'),('Printable pages free',G+'guess-vs-real-pages')],'New',img='guess_kindle'),
  card('What Remains: A 12-Week Grief Journal','A gentle 12-week guided journal built on grief research. Not a substitute for professional support.',[('Hardcover $24.99',A+'8118438252'),('Printable PDF $9',G+'orzhar')],img='whatremains'),
 ]),
 ('work','For professionals',[
  card('The Bookkeeper\'s AI Playbook','12 tested AI workflows for small bookkeeping firms.',[('Guide $47',G+'bookkeepers-ai-playbook')],img='playbook'),
 ]),
 ]
-SOON=[('Cursive Handwriting Workbook with Jokes','Paperback','December 2026'),('Vision Board 2027 Clip Art Book','Paperback','December 2026'),('Dead Giveaway Mysteries, Book 2','Paperback and hardcover','January 2027'),('What I Love About You, My Daughter','Paperback','January 2027')]
+SOON=[('Guess vs Real and Solid Sleep','Paperback and hardcover','January 2027'),('What I Love About You, My Daughter','Paperback','January 2027'),('Dead Giveaway Mysteries, Book 3','Paperback and hardcover','January 2027')]
+import json,re as _re
+def _price(t):
+    m=_re.search(r'([$£])(\d+(?:\.\d+)?)',t)
+    return (m.group(2),'GBP' if m.group(1)=='£' else 'USD') if m else (('0','USD') if 'free' in t.lower() else None)
+_list=[]
+for _t,_b,_ls,_img in ITEMS:
+    _offers=[{'@type':'Offer','url':u,'price':p[0],'priceCurrency':p[1],'availability':'https://schema.org/InStock'} for (lt,u) in _ls for p in [_price(lt)] if p]
+    _it={'@type':'Product','name':_t,'description':_b,'brand':{'@type':'Brand','name':'DataTrends Books'},'url':_ls[0][1]}
+    if _img: _it['image']=f'https://datatrends.tech/covers/{_img}.webp'
+    if _offers: _it['offers']=_offers[0] if len(_offers)==1 else _offers
+    _list.append({'@type':'ListItem','position':len(_list)+1,'item':_it})
+LDJSON=json.dumps({'@context':'https://schema.org','@type':'ItemList','name':'DataTrends Books: books and printables','url':'https://datatrends.tech/books','numberOfItems':len(_list),'itemListElement':_list},ensure_ascii=False).replace('</','<\\/')
 nav=''.join(f'<a href="#{k}">{html.escape(t)}</a>' for k,t,_ in SECTIONS)+'<a href="#soon">Coming soon</a>'
 body=''.join(f'<section class="band-tight bk-sec" id="{k}"><div class="wrap"><h2>{html.escape(t)}</h2><div class="bk-grid">{"".join(cs)}</div></div></section>' for k,t,cs in SECTIONS)
 soon=''.join(f'<li><b>{html.escape(t)}</b><span>{f} · {w}</span></li>' for t,f,w in SOON)
@@ -62,6 +84,7 @@ page=f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{LDJSON}</script>
 <style>
 .bk-jump{{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:700}}
 .bk-sec{{padding:36px 0}}
