@@ -11,6 +11,14 @@
 - [x] what is a good accuracy score for a business chatbot
 - [x] re-testing your chatbot after switching AI model
 - [x] law firms: checking AI output for fake case citations (process only, no legal advice)
+- [x] chatbot gives wrong Christmas or bank holiday opening hours
+- [ ] chatbot promises a discount or refund you do not offer: how to test it (customer pushes: "your colleague said I'd get 20% off")
+- [ ] chatbot agrees when the customer states a wrong fact ("so it's £30, right?"): a pushback test
+- [ ] does your chatbot understand typos, slang and short messages: same questions, clean and messy, answers compared
+- [ ] chatbot forgets what the customer said earlier in the chat: a follow-up question test
+- [ ] chatbot answers in the wrong language or gets facts wrong in another language (facts counted per language)
+- [ ] two documents disagree: which one does your chatbot believe (delivery times on two pages)
+- [ ] chatbot does not hand over to a person when it should (complaint, urgent, asks for a human): a handover test
 
 ## Bookkeeping AI (Playbook $47, free checklist)
 - [x] check an AI bank statement to Excel conversion

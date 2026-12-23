@@ -13,6 +13,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [Chatbot gives wrong Christmas or bank holiday opening hours: how to test and fix it](https://datatrends.tech/guides/chatbot-wrong-holiday-opening-hours): Chatbot giving wrong opening hours at Christmas or on a bank holiday? We tested five versions of one shop's hours. Last year's notice did most harm.
 - [Scanned bank statement to Excel: why the totals go wrong, and the check that finds the row](https://datatrends.tech/guides/scanned-bank-statement-to-excel): Scanned bank statement to Excel and the totals don't match? See the misreads from our test, and a balance formula that finds rows with wrong figures.
 - [How to check AI for fake case citations](https://datatrends.tech/guides/check-ai-fake-case-citations): We asked an AI to check 15 case citations, 11 of them fake or wrong. It passed a famous fake case as real 8 times out of 8. A 5-step check for law firms.
 - [How to explain AI to kids aged 8 to 12, without a screen](https://datatrends.tech/guides/explain-ai-to-kids-without-screens): A tested, screen-free way to explain AI to kids 8 to 12: a 14-card monster game that shows how AI learns from examples and why it gets things wrong.

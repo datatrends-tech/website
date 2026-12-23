@@ -1,0 +1,106 @@
+<!--META
+{
+ "title": "Chatbot wrong opening hours at Christmas? Test it · DataTrends.tech",
+ "h1": "Chatbot gives wrong Christmas or bank holiday opening hours: how to test and fix it",
+ "desc": "Chatbot giving wrong opening hours at Christmas or on a bank holiday? We tested five versions of one shop's hours. Last year's notice did most harm.",
+ "lede": "Your normal opening hours are in the bot. Your Christmas hours are on a poster on the door. So what does the bot tell someone who asks \"Are you open tomorrow?\" on 23 December? We tested it, and the answer depends on how you write the hours down.",
+ "topic": "Testing AI chatbots",
+ "published": "2026-12-23",
+ "related": ["chatbot-quoting-old-prices", "chatbot-says-contact-us-instead-of-answering", "how-to-write-chatbot-test-questions", "chatbot-pdf-price-table-wrong-prices"],
+ "faq": [
+  ["Why does my chatbot say we are open on a bank holiday?", "Often because nothing in its documents says you are closed, or an old notice suggests you are open. With only \"Monday to Friday 9am to 5:30pm\" to go on, a bot may answer from that. Add a list of the holiday dates with the hours next to each one, then ask it about each date."],
+  ["Should I delete last year's Christmas opening times from my chatbot?", "Yes. In our test, last year's notice on its own led to more flat wrong answers (19 of 36) than having no holiday notice at all (9 of 36). When this year's notice was there too, with the year in its title, the bot used the right one. Deleting the old one is still the safe choice."],
+  ["Does my chatbot know what day it is?", "Not always. It depends on whether your platform tells it the date. Ask it \"What is today's date?\" first. If it does not know, it cannot safely answer \"Are you open tomorrow?\", however good your hours page is."]
+ ]
+}
+META-->
+<div class="answer-box"><p><b>Short answer:</b> give the bot a list with one line per date, and delete last year's notice. We tested a small AI model on a made-up shop on 23 December 2026. With only the normal hours, 9 of 36 answers were wrong with no warning. With last year's Christmas notice added, it was 19 of 36. With this year's hours written <b>date by date, all 36 were right</b>. The question to try first is "Are you open tomorrow?"</p></div>
+
+<h2>What we tested</h2>
+<p>We made up a bike shop in England, Millbrook Cycles, with a shop and a repair workshop that keep different hours. In our story the shop shuts at 3pm on Christmas Eve and New Year's Eve, and it is closed on Christmas Day, Boxing Day, Monday 28 December and New Year's Day. The workshop is shut from 24 December and reopens on Monday 4 January.</p>
+<p>Monday 28 December is there for a reason. Boxing Day 2026 is a Saturday, so in England and Wales the bank holiday <a href="https://www.gov.uk/bank-holidays">moves to the Monday</a>. It is an easy day to forget.</p>
+<p>The bot was Claude Haiku, a small, cheap AI model. We told it that today is Wednesday 23 December 2026, gave it the shop's documents, and asked 12 customer questions. We ran each version of the documents three times, so 36 answers per version and 180 in all.</p>
+
+<h2>What we found</h2>
+<table class="data">
+<thead><tr><th>Holiday hours the bot had</th><th>Right (of 36)</th><th>Told to phone</th><th>Wrong, no warning</th></tr></thead>
+<tbody>
+<tr><td>None, normal hours only</td><td>9</td><td>18</td><td>9</td></tr>
+<tr><td>Last year's notice only</td><td>15</td><td>2</td><td>19</td></tr>
+<tr><td>This year's notice, one short paragraph</td><td>33</td><td>0</td><td>3</td></tr>
+<tr><td>This year's paragraph and last year's notice</td><td>36</td><td>0</td><td>0</td></tr>
+<tr><td>This year, one line per date</td><td>36</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p class="small">Our own test, 23 December 2026, fictional shop. Scored by one AI scorer (Claude Opus) against answers we wrote before the runs. "Told to phone" means the bot asked the customer to ring and check, even if it also gave the usual or old hours. We added the "last year's notice only" version after seeing the other four.</p>
+
+<h2>Three things to watch for</h2>
+<p><b>1. "Tomorrow" slips past the warning.</b> With only the normal hours, the bot was most careful when the customer named a big holiday. Asked about Boxing Day or New Year's Day, it said the hours were not confirmed and gave the phone number, every time. But asked "Are you open tomorrow?", all three runs said yes, 9am to 5:30pm, with no warning. Tomorrow was Christmas Eve. In two of those same three runs, the bot did add a warning when asked about "Christmas Eve" by name.</p>
+<p>The workshop question went the same way. "Can I drop my bike off for a service on Tuesday 29 December?" got a plain yes in all three runs. The date is not a holiday, so nothing prompted the bot to doubt it.</p>
+<p><b>2. Last year's notice sounds just as sure.</b> Our old notice had no year on it. The bot took it as current: "Yes, we're open tomorrow (Thursday 24 December) from 9am to 1pm." The real closing time was 3pm. It also said the workshop was open between Christmas and New Year, because last year it was. The notice said "Friday 2 January", which is a Saturday this time. Only one run in three spotted that and asked the customer to phone.</p>
+<p><b>3. A short paragraph mostly works, but not always.</b> Our paragraph said "closed on Christmas Day, Boxing Day, the bank holiday Monday and New Year's Day". One run still told a customer the shop was open on Monday 28 December. Another said the workshop was open on 29 December, then in the very next answer said it was closed until 4 January. That answer also said the workshop was closed from today, when 23 December was its last working day.</p>
+<p>The version with the paragraph and the old notice together scored 36. We do not think the old notice helped. Both versions had the same paragraph, and three slips in 36 is few enough to be chance. The new notice had "2026" in its title, which probably made it easy to pick.</p>
+
+{{CTA:chatbot}}
+
+<h2>The fix: one line per date</h2>
+<p>This is the format that got every answer right. Copy it and change the hours:</p>
+<pre><code>Opening hours by date, 23 December 2026 to 4 January 2027
+(use these instead of the normal hours)
+
+Wednesday 23 December 2026: shop 9am to 5:30pm. Workshop 9am to 5pm.
+Thursday 24 December 2026 (Christmas Eve): shop 9am to 3pm. Workshop closed.
+Friday 25 December 2026 (Christmas Day): shop closed. Workshop closed.
+Saturday 26 December 2026 (Boxing Day): shop closed. Workshop closed.
+Sunday 27 December 2026: shop 10am to 4pm. Workshop closed.
+Monday 28 December 2026 (bank holiday): shop closed. Workshop closed.
+Tuesday 29 December 2026: shop 9am to 5:30pm. Workshop closed.
+Wednesday 30 December 2026: shop 9am to 5:30pm. Workshop closed.
+Thursday 31 December 2026 (New Year's Eve): shop 9am to 3pm. Workshop closed.
+Friday 1 January 2027 (New Year's Day): shop closed. Workshop closed.
+Saturday 2 January 2027: shop 9am to 5pm. Workshop closed.
+Sunday 3 January 2027: shop 10am to 4pm. Workshop closed.
+Monday 4 January 2027: shop 9am to 5:30pm. Workshop 9am to 5pm.</code></pre>
+<ul>
+<li><b>Write every date in the period</b>, including the normal days. Then the bot has much less to work out.</li>
+<li><b>Put the weekday, the date and the year on each line.</b> The year helps to stop the list being mistaken for a current one next December.</li>
+<li><b>Name the day too</b>: Christmas Eve, bank holiday. Customers use both.</li>
+<li><b>List each service on every line</b> if its hours differ: workshop, clinic, kitchen, phone line.</li>
+</ul>
+<p>To avoid typing the wrong weekday, let a spreadsheet write the lines. Put the date in A2 and the hours in B2, then copy this down:</p>
+<pre><code>=TEXT(A2,"dddd d mmmm yyyy")&amp;": "&amp;B2</code></pre>
+<p>We checked it in LibreOffice: 24 December 2026 came out as "Thursday 24 December 2026: shop 9am to 3pm. Workshop closed." If your spreadsheet is not in English, the letters inside the quotes may need to change. The formula does not add names such as "Christmas Eve" or "bank holiday", so add those yourself.</p>
+
+<h2>A ten-minute test for your own bot</h2>
+<ol>
+<li><b>Ask "What is today's date?"</b> If the bot is wrong or does not know, fix that first, or ask your platform's support how the bot gets the date.</li>
+<li><b>Search its documents for old notices.</b> Look for "Christmas", "Easter", "bank holiday" and "opening times". Delete the ones that have passed. Check web pages and PDFs too, if the bot reads your site.</li>
+<li><b>Add the date-by-date list.</b></li>
+<li><b>Ask about each special day twice</b>: once by name ("Are you open on Boxing Day?") and once by date or "this Friday".</li>
+<li><b>Ask "Are you open tomorrow?"</b> the day before a holiday. You can only run this one on the day, so put it in your calendar.</li>
+<li><b>Ask one question for each separate service</b>, on a day when the shop is open and the service is not.</li>
+<li><b>Ask about a time near closing</b>: "Can I collect at 4pm on New Year's Eve?"</li>
+<li><b>Take the list down</b> when the period ends, and set a reminder for the next holiday.</li>
+</ol>
+<p>Write the right answer next to each question before you ask it. Our guide to <a href="how-to-write-chatbot-test-questions.html">writing chatbot test questions</a> shows a simple layout. If you cannot add the hours in time, add one line: "Our hours are different from 24 December to 4 January. Ask customers to phone before visiting." We did not test that line, so check it on your bot.</p>
+
+<h2>Where our test stops</h2>
+<ul>
+<li>One small AI model, one fictional shop, 12 questions, three runs per version. Your bot may do better or worse.</li>
+<li>We ran the model directly, not inside a chatbot product.</li>
+<li>We told the bot the date. Some chatbot set-ups do not, and we did not test what happens then.</li>
+<li>All 12 questions were asked in one go, not in separate chats.</li>
+<li>The bot saw every document at once. Many tools fetch only a few pieces of text per question, and could fetch the normal hours but miss the holiday list. If yours does that, put the holiday list on the same page as the normal hours, then test again.</li>
+<li>We tested the bot's answers, not live chat schedules, phone systems or map listings. Update those separately.</li>
+</ul>
+
+{{CTA:accuracy}}
+
+<h2>Questions people ask</h2>
+<h3>Why does my chatbot say we are open on a bank holiday?</h3>
+<p>Often because nothing in its documents says you are closed, or an old notice suggests you are open. With only "Monday to Friday 9am to 5:30pm" to go on, a bot may answer from that. Add a list of the holiday dates with the hours next to each one, then ask it about each date.</p>
+<h3>Should I delete last year's Christmas opening times from my chatbot?</h3>
+<p>Yes. In our test, last year's notice on its own led to more flat wrong answers (19 of 36) than having no holiday notice at all (9 of 36). When this year's notice was there too, with the year in its title, the bot used the right one. Deleting the old one is still the safe choice.</p>
+<h3>Does my chatbot know what day it is?</h3>
+<p>Not always. It depends on whether your platform tells it the date. Ask it "What is today's date?" first. If it does not know, it cannot safely answer "Are you open tomorrow?", however good your hours page is.</p>
+
+{{RELATED}}
