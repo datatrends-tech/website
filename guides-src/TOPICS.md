@@ -26,7 +26,7 @@
 - [x] converter test: convert a Chase bank statement PDF to Excel (synthetic statement in that layout, AI vs copy-paste, errors counted)
 - [x] converter test: convert an HSBC UK bank statement PDF to Excel or CSV (no year on rows, the date trap)
 - [x] converter test: scanned bank statement to Excel, why totals go wrong and the checks that catch it
-- [ ] converter test: Barclays statement PDF to CSV for Xero or QuickBooks import (column order, money in and out)
+- [x] converter test: Barclays statement PDF to CSV for Xero or QuickBooks import (column order, money in and out)
 - [ ] converter test: Bank of America statement PDF to Excel (multi-page, rows split at page breaks)
 - [ ] redact a PDF bank statement properly before using AI (a black box hides nothing)
 - [ ] AI receipt reading: tips, discounts, mixed VAT/GST receipts to flag

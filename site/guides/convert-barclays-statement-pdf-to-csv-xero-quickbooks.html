@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barclays Statement PDF to CSV for Xero or QuickBooks</title>
+<link rel="canonical" href="https://datatrends.tech/guides/convert-barclays-statement-pdf-to-csv-xero-quickbooks">
+<meta name="description" content="Turn a Barclays statement PDF into a CSV for Xero or QuickBooks. Why Credit and Debit columns can flip money in and out, and a formula that catches it.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to convert a Barclays statement PDF to CSV for Xero or QuickBooks without flipping money in and out">
+<meta property="og:description" content="Turn a Barclays statement PDF into a CSV for Xero or QuickBooks. Why Credit and Debit columns can flip money in and out, and a formula that catches it.">
+<meta property="og:url" content="https://datatrends.tech/guides/convert-barclays-statement-pdf-to-csv-xero-quickbooks">
+<meta property="og:image" content="https://datatrends.tech/og-image.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide-meta{color:var(--ink-2);font-size:.95rem;margin-top:14px}
+.answer-box{border-left:4px solid var(--ink);padding:14px 20px;margin:8px 0 28px;background:#fff}
+.answer-box p{margin:0}
+.prose ol{padding-left:22px;display:grid;gap:8px;margin-top:10px}
+.prose pre{white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:14px 16px;font-size:.92rem;margin:14px 0;overflow-x:auto}
+.prose code{font-size:.92em;background:#f4f1ea;padding:1px 5px;border-radius:4px}
+.prose pre code{background:none;padding:0}
+.prose table.data{margin:18px 0}
+.guide-cta .btn-row{margin-top:12px}
+.related{margin-top:40px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to convert a Barclays statement PDF to CSV for Xero or QuickBooks without flipping money in and out", "description": "Turn a Barclays statement PDF into a CSV for Xero or QuickBooks. Why Credit and Debit columns can flip money in and out, and a formula that catches it.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Kanthi Kiran Sirra, PhD", "url": "https://datatrends.tech/#about", "sameAs": ["https://www.linkedin.com/in/kanthi-kiran-sirra/", "https://www.youtube.com/@KanthiKiranAI"]}, "publisher": {"@type": "Organization", "name": "DataTrends.tech", "url": "https://datatrends.tech/"}, "mainEntityOfPage": "https://datatrends.tech/guides/convert-barclays-statement-pdf-to-csv-xero-quickbooks", "image": "https://datatrends.tech/og-image.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is money in a credit or a debit in a QuickBooks CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Do not rely on the names. Bank statements use Credit for money in, but Intuit's help page shows an example with a payment under Credit and a deposit under Debit, and does not explain it. Use the 3-column file with one Amount column, where money out is negative. If you must use 4 columns, check the import preview against a payment you know."}}, {"@type": "Question", "name": "Can I import a PDF bank statement straight into Xero or QuickBooks?", "acceptedAnswer": {"@type": "Answer", "text": "This guide covers the CSV route only. Features differ by country and plan and they change, so check the import screen in your own account. If a PDF option is offered, the opening and closing balance check on this page is still worth doing."}}, {"@type": "Question", "name": "Can I download a CSV from Barclays instead of converting the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "You may be able to. Barclays' help page says you can select an account in Online Banking, choose Export above the transactions, and pick a format that works in spreadsheets such as Excel. Try that first. The PDF route is for when you only have the statement, or the period you need is not offered."}}]}]</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="44" height="29">DataTrends</a>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../expert-book.html">Books</a><a href="../index.html#about">About</a>
+<a class="btn btn-primary" href="../index.html#contact">Free 10-question test</a>
+</nav></div>
+<div class="wrap mobile-nav" aria-label="Pages"><a href="../index.html#services">Services</a><a href="../chatbot-audit.html">Chatbot audit</a><a href="../sample-report.html">Sample report</a><a href="../trust.html">Security</a><a href="../free-tools.html">Free tool</a><a href="../guides/">Guides</a><a href="../expert-book.html">Books</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></div></header>
+<main id="main">
+<article>
+<section class="page-head"><div class="wrap prose"><p class="small"><a href="./">Guides</a> · AI for bookkeeping firms</p><h1>How to convert a Barclays statement PDF to CSV for Xero or QuickBooks without flipping money in and out</h1><p class="lede">The statement has Money out and Money in. A QuickBooks file can use Credit and Debit, or one Amount column with minus signs, which also suits Xero. Pick the Amount column. When we asked an AI for Credit and Debit, five runs put money in under Credit and one put it under Debit. Intuit's own example does it the second way.</p>
+<p class="guide-meta">By <a href="../index.html#about">Kanthi Kiran Sirra, PhD</a> (PhD in AI, founder of DataTrends.tech) · Updated <time datetime="2026-12-24">24 December 2026</time> · 7 min read</p></div></section>
+<section class="band-tight" style="padding-top:0"><div class="wrap prose">
+<div class="answer-box"><p><b>Short answer:</b> for both Xero and QuickBooks, make a file with three columns: Date, Description and one Amount, with money out as a minus. Then check that opening balance plus the sum of Amount equals the closing balance. In our test on a made-up 50-row statement, an AI model got all 50 rows right in 6 out of 6 runs that way. When we asked for separate Credit and Debit columns, the amounts were still right, but 1 run in 6 used the two columns the other way round from the rest.</p></div>
+
+<p class="small">DataTrends.tech is not connected with Barclays, Xero or Intuit. We have no real Barclays statements and never test on client data. We used a synthetic statement in a general UK layout with Money out, Money in and Balance columns, so compare it with yours. We checked the files, but did not import them into a live Xero or QuickBooks account. This is a guide to checking data, not accounting advice.</p>
+
+<h2>First, see if you need the PDF at all</h2>
+<p>Barclays' <a href="https://barclays.co.uk/help/online-banking/using-online-banking/export-data">help page on exporting data</a> says you can select an account in Online Banking and choose Export above the transactions. A direct export skips the PDF step. If a client has only sent you the PDF, or the period you need is not offered, read on.</p>
+
+<h2>What each program wants</h2>
+<table class="data">
+<thead><tr><th>File</th><th>Columns</th><th>How money out is shown</th></tr></thead>
+<tbody>
+<tr><td>Your statement (our test layout)</td><td>Date, Description, Money out, Money in, Balance</td><td>Its own column</td></tr>
+<tr><td>QuickBooks, 3 columns</td><td>Date, Description, Amount</td><td>Minus sign</td></tr>
+<tr><td>QuickBooks, 4 columns</td><td>Date, Description, Credit, Debit</td><td>Unclear, see below</td></tr>
+<tr><td>Xero</td><td>Date and Amount, plus Description if you have it</td><td>Minus sign</td></tr>
+</tbody></table>
+<p>The two QuickBooks layouts come from <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/bank-transactions/prepare-csv-file-bank-upload-quickbooks/L4BjLWckq_GB_en_GB">Intuit's UK help page</a>. It also recommends dates as dd/mm/yyyy, asks you to leave a cell blank instead of typing 0, and tells you to remove special characters.</p>
+<p>The 4-column file is the trap. On a bank statement, a credit is money coming in. In a bookkeeping ledger, money coming into the bank account is a debit. <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-transactions/format-csv-files-excel-bank-transactions-quickbooks/L4BjLWckq_US_en_US">Intuit's US version of the page</a> gives an example with the payment under Credit and the deposit under Debit, and does not explain why. Other guides say the opposite. We have not tested which way QuickBooks reads it, so we would avoid the question and use the 3-column file.</p>
+<p>For Xero, we could not open its own help article as text, so that row comes from third-party guides. They do not fully agree: one also describes separate debit and credit columns. Compare your file with the template on Xero's import screen.</p>
+
+<h2>What we tested</h2>
+<p>We made a 2-page statement with 50 transactions: 19 in, 31 out. Ten rows showed only a name, such as "J Patel", with nothing to say which way the money went. We gave it to Claude Haiku, a small AI model, in a fresh session each time and scored each row on date, amount and direction.</p>
+<table class="data">
+<thead><tr><th>What the AI got</th><th>What we asked for</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>The PDF</td><td>Xero: Date, Description, Amount</td><td>3 of 3 runs fully right</td></tr>
+<tr><td>Text extracted from the PDF, with the columns lost</td><td>Xero: Date, Description, Amount</td><td>3 of 3 runs fully right</td></tr>
+<tr><td>The PDF</td><td>QuickBooks: Date, Description, Credit, Debit</td><td>5 runs: Credit is money in. <b>1 run: Credit is money out.</b></td></tr>
+<tr><td>The PDF</td><td>The same, plus one line saying Credit is the Money in column</td><td>3 of 3 runs did as told</td></tr>
+</tbody></table>
+<p>The extracted text surprised us. We expected mistakes on the bare names, but every direction was right, and the AI said it had used the running balance. Our statement prints a balance at the end of each day, which helps.</p>
+<p>The odd run out is the lesson. The prompt was the same as in the other five. It read all 50 rows correctly, then put money out under Credit and money in under Debit, on every row. In its reply it called this "the convention for a bank account's own ledger". Intuit's example does the same. But if you convert January and February in two chats, you could get two files that point in opposite directions, with the same headings.</p>
+<p>It did say to check the columns before importing, and so did some of the other five. But that warning was in the chat, not in the file. It also said the money in and money out totals matched the statement, and they did, so matching totals will not show you the problem.</p>
+<p>One more thing to ignore: the AI's own row count. In 4 of the 14 replies that gave one, it was wrong (49, 49, 51 and 58). Every file had exactly 50 rows. Count the rows in the file yourself.</p>
+<p>These are small numbers from one model on one clean, typed file.</p>
+
+<aside class="callout guide-cta"><p><b>Free: the Client-Data AI Safety Checklist.</b> One page for bookkeeping and accounting firms: which AI plan to use, what never to paste, and how to handle client documents.</p><p class="btn-row"><a class="btn btn-primary" href="https://preview.mailerlite.io/forms/2838072/205665639486981354/share?utm_source=datatrends.tech&utm_medium=guide&utm_campaign=convert-barclays-statement-pdf-to-csv-xero-quickbooks">Get the free checklist</a></p></aside>
+
+<h2>Step by step</h2>
+<ol>
+<li><b>Get the rows out of the PDF.</b> Our free converter runs in your browser and reads typed PDFs, not scans. It read all 50 rows of this test statement correctly, with Money out and Money in kept apart. If you use an AI chat, read <a href="is-it-safe-to-upload-bank-statements-online-converter.html">is it safe to upload bank statements</a> first, and ask for one Amount column with money out as a minus.</li>
+<li><b>Keep a copy,</b> then work on a second file with only Date, Description, Money out and Money in, in columns A to D. Delete any other columns (in our converter's CSV these are Balance, Date as printed, Page and Notes), and any start balance row.</li>
+<li><b>Make the Amount column.</b> Type Amount in E1, put this in E2 and fill down to the last row: <pre><code>=N(D2)-N(C2)</code></pre></li>
+<li><b>Turn it into plain numbers.</b> Copy column E and paste it back as values. Then delete columns C and D, so Amount moves to column C. If you skip the paste, the formula breaks when its columns go.</li>
+<li><b>Set the dates to dd/mm/yyyy,</b> adding the year if the rows have none.</li>
+<li><b>Run the check below.</b> Then clear H1 to H3 and save as CSV.</li>
+</ol>
+
+<h2>One formula that tells you if the signs are flipped</h2>
+<p>Type the statement's opening balance in H1 and its closing balance in H2. With Amount in column C, put this in H3:</p>
+<pre><code>=IF(ROUND(H1+SUM(C2:C500)-H2,2)=0,"OK",IF(ROUND(H1-SUM(C2:C500)-H2,2)=0,"SIGNS FLIPPED","CHECK ROWS"))</code></pre>
+<p>Raise 500 if you have more rows. We ran these in LibreOffice Calc on files we had broken on purpose:</p>
+<table class="data">
+<thead><tr><th>File</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Correct file</td><td>OK</td></tr>
+<tr><td>Every sign the wrong way round</td><td>SIGNS FLIPPED</td></tr>
+<tr><td>Every amount positive</td><td>CHECK ROWS</td></tr>
+<tr><td>One £333.68 payment with the wrong sign</td><td>CHECK ROWS</td></tr>
+<tr><td>One £150.00 payment missing</td><td>CHECK ROWS</td></tr>
+</tbody></table>
+<p>If you get CHECK ROWS, work out the gap with <code>=ROUND(H1+SUM(C2:C500)-H2,2)</code>. A missing row leaves a gap equal to its amount (£150.00 in our test). A single wrong sign leaves a gap of twice its amount: £667.36 for the £333.68 payment. So look for the gap, then for half the gap.</p>
+<p>Already have a 4-column file, with Credit in C and Debit in D? This version tells you which way round it is. It said CREDIT IS MONEY OUT for the odd AI file and CREDIT IS MONEY IN for a file built the other way:</p>
+<pre><code>=IF(ROUND(H1+SUM(C2:C500)-SUM(D2:D500)-H2,2)=0,"CREDIT IS MONEY IN",IF(ROUND(H1-SUM(C2:C500)+SUM(D2:D500)-H2,2)=0,"CREDIT IS MONEY OUT","CHECK ROWS"))</code></pre>
+<p>These checks have limits. They cannot see a wrong date or a wrong name, and two errors can cancel out. Our <a href="check-ai-bank-statement-conversion.html">guide to checking an AI bank statement conversion</a> covers dates and duplicates, and the <a href="convert-hsbc-uk-bank-statement-pdf-to-excel.html">HSBC UK guide</a> covers rows with no year.</p>
+
+<h2>Before you press import</h2>
+<ul>
+<li>Look at one row you know, such as a rent payment. Is it going out in the preview?</li>
+<li>Check that the period is not already in the software from a bank feed, or you may get duplicates.</li>
+</ul>
+
+<aside class="callout guide-cta"><p><b>Free: convert a PDF statement to Excel without uploading it.</b> Our converter runs inside your browser, so the statement stays on your computer, and it runs the balance check and five more checks for you. Typed PDFs only; no sign-up.</p><p class="btn-row"><a class="btn btn-primary" href="../statement-converter.html">Open the free converter</a></p></aside>
+
+<h2>Questions people ask</h2>
+<h3>Is money in a credit or a debit in a QuickBooks CSV?</h3>
+<p>Do not rely on the names. Bank statements use Credit for money in, but Intuit's help page shows an example with a payment under Credit and a deposit under Debit, and does not explain it. Use the 3-column file with one Amount column, where money out is negative. If you must use 4 columns, check the import preview against a payment you know.</p>
+<h3>Can I import a PDF bank statement straight into Xero or QuickBooks?</h3>
+<p>This guide covers the CSV route only. Features differ by country and plan and they change, so check the import screen in your own account. If a PDF option is offered, the opening and closing balance check on this page is still worth doing.</p>
+<h3>Can I download a CSV from Barclays instead of converting the PDF?</h3>
+<p>You may be able to. Barclays' help page says you can select an account in Online Banking, choose Export above the transactions, and pick a format that works in spreadsheets such as Excel. Try that first. The PDF route is for when you only have the statement, or the period you need is not offered.</p>
+
+<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="convert-hsbc-uk-bank-statement-pdf-to-excel.html">How to convert an HSBC UK bank statement PDF to Excel or CSV without the date trap</a></li><li><a href="check-ai-bank-statement-conversion.html">How to check an AI bank statement to Excel conversion: six checks that catch the errors that still balance</a></li><li><a href="convert-chase-bank-statement-pdf-to-excel.html">How to convert a Chase bank statement PDF to Excel without losing rows</a></li><li><a href="is-it-safe-to-upload-bank-statements-online-converter.html">Is it safe to upload client bank statements to an online converter?</a></li></ul></nav>
+</div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="../index.html" style="color:#fff">DataTrends</a><p style="margin-top:12px;max-width:36ch">AI, tested properly. Accuracy testing, fixes and document automation for professional firms. Led by Kanthi Kiran Sirra, PhD.</p></div>
+<div><h3>Services</h3><ul><li><a href="../chatbot-audit.html">Chatbot Accuracy Audit</a></li><li><a href="../index.html#services">Client Document Autopilot</a></li><li><a href="../sample-report.html">Sample report</a></li><li><a href="../index.html#contact">Free 10-question test</a></li><li><a href="../free-tools.html">Chatbot Checkup (free tool)</a></li><li><a href="../guides/">Guides</a></li><li><a href="../books.html">DataTrends Books</a></li><li><a href="../expert-book.html">Expert Book Service</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="../index.html#about">About</a></li><li><a href="../trust.html">Security and trust</a></li><li><a href="../privacy.html">Privacy notice</a></li><li><a href="https://www.linkedin.com/in/kanthi-kiran-sirra/">LinkedIn</a></li><li><a href="https://www.youtube.com/@KanthiKiranAI">YouTube</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 DataTrends</span><span><a href="mailto:hello@datatrends.tech">hello@datatrends.tech</a></span></div>
+</div></footer>
+</body>
+</html>
