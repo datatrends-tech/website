@@ -13,6 +13,7 @@
 - [Privacy notice](https://datatrends.tech/privacy)
 
 ## Guides
+- [Cyber Resilience Act for Indian exporters: is your product covered, and what changes by December 2027?](https://datatrends.tech/guides/cyber-resilience-act-indian-exporters): Six example products sorted under the EU Cyber Resilience Act, from a smart meter to a card terminal and SaaS, with a one-page scope checklist.
 - [How to convert a Barclays statement PDF to CSV for Xero or QuickBooks without flipping money in and out](https://datatrends.tech/guides/convert-barclays-statement-pdf-to-csv-xero-quickbooks): Turn a Barclays statement PDF into a CSV for Xero or QuickBooks. Why Credit and Debit columns can flip money in and out, and a formula that catches it.
 - [Chatbot gives wrong Christmas or bank holiday opening hours: how to test and fix it](https://datatrends.tech/guides/chatbot-wrong-holiday-opening-hours): Chatbot giving wrong opening hours at Christmas or on a bank holiday? We tested five versions of one shop's hours. Last year's notice did most harm.
 - [Scanned bank statement to Excel: why the totals go wrong, and the check that finds the row](https://datatrends.tech/guides/scanned-bank-statement-to-excel): Scanned bank statement to Excel and the totals don't match? See the misreads from our test, and a balance formula that finds rows with wrong figures.
