@@ -13,5 +13,6 @@ Source of https://datatrends.tech. Netlify publishes the `site/` folder as it is
 - `functions/api/receptionist/`: `chat`, `calls`, `message`. Uses the existing `FORMS` and `MAILER` bindings.
 - Cloudflare Pages settings: secret `ANTHROPIC_API_KEY`. Optional: `RECEPTIONIST_MODEL`, `RECEPTIONIST_EFFORT`. Without the key the chat says it is taking a break, and call booking and messages still work. Delete the key to switch the chat off.
 - Limits (in `lib/receptionist/http.js`): 150 chat messages a day, 40 per visitor. Set a monthly spend limit on the key's workspace in the Claude Console as the hard stop.
+- `lib/vendor/anthropic.js`: the official Claude SDK as one file, built by `tools/vendor-claude/build.sh` (Cloudflare does not install packages here).
 - To show the chat button on more pages, add them to `RECEPTIONIST_PAGES` in `src/build.py`.
 - Tests: `node lib/doc-answers/test.mjs`, `node tools/receptionist-tests/run.mjs`, and 36 questions with `node tools/receptionist-tests/score.mjs --live https://datatrends.tech` (needs the key in place).

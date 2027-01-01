@@ -1,5 +1,5 @@
 // POST { question, history: [{ role, content }] } -> { reply, pages, show }
-import Anthropic from '@anthropic-ai/sdk';
+import Anthropic from '../../../lib/vendor/anthropic.js';
 import { reply } from '../../../lib/receptionist/chat.js';
 import { claudeModel } from '../../../lib/receptionist/claude.js';
 import { json, readPost, useOne, LIMITS } from '../../../lib/receptionist/http.js';
