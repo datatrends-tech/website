@@ -30,6 +30,9 @@ def strips():
         cs=''.join(f'<i class="{c}" style="animation-delay:{0.04*k:.2f}s"></i>' if c else f'<i style="animation-delay:{0.04*k:.2f}s"></i>' for k,c in enumerate(cells))
         out.append(f'<div class="strip-row"><span class="strip-lab">{lab}</span><div class="strip" style="grid-template-columns:repeat(40,1fr)" role="img" aria-label="{lab}: {pct}% correct">{cs}</div><span class="strip-pct" style="color:{col}">{pct}%</span></div>')
     out.append('</div>'); return '\n'.join(out)
+# Pages with the AI receptionist's chat button. Start with its own page; add others here to switch it on there.
+# Never add statement-converter.html: that page promises that nothing is sent anywhere.
+RECEPTIONIST_PAGES={'receptionist.html'}
 for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ../site
     name=src.name.replace('.src','')
     h=src.read_text()
@@ -38,6 +41,7 @@ for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ..
     cta='<a class="btn btn-primary" href="#contact">Get a Book Plan</a>' if cur=='b' else ('<a class="btn btn-primary" href="#contact">Free Lead Leak Check</a>' if name=='automations.html' else '<a class="btn btn-primary" href="#contact">Get a video ad</a>' if name=='video-ads.html' else '<a class="btn btn-primary" href="index.html#contact">Free 10-question test</a>')
     hdr=hdr.replace('{CTA}',cta)
     h=h.replace('{{HEADER}}',hdr).replace('{{FOOTER}}',FOOTER).replace('{{STRIPS}}',strips())
+    if name in RECEPTIONIST_PAGES: h=h.replace('</body>','<script src="receptionist.js" defer></script>\n</body>')
     pathlib.Path('../site',name).write_text(h)
     print('built',name)
 # crawl files (added 30 Nov 2026 after the site check)
