@@ -30,9 +30,9 @@ def strips():
         cs=''.join(f'<i class="{c}" style="animation-delay:{0.04*k:.2f}s"></i>' if c else f'<i style="animation-delay:{0.04*k:.2f}s"></i>' for k,c in enumerate(cells))
         out.append(f'<div class="strip-row"><span class="strip-lab">{lab}</span><div class="strip" style="grid-template-columns:repeat(40,1fr)" role="img" aria-label="{lab}: {pct}% correct">{cs}</div><span class="strip-pct" style="color:{col}">{pct}%</span></div>')
     out.append('</div>'); return '\n'.join(out)
-# Pages with the AI receptionist's chat button. Start with its own page; add others here to switch it on there.
+# Pages with the AI receptionist's chat button (its own page shows the chat in the page).
 # Never add statement-converter.html: that page promises that nothing is sent anywhere.
-RECEPTIONIST_PAGES={'receptionist.html'}
+RECEPTIONIST_PAGES={'receptionist.html','index.html','chatbot-audit.html','trust.html','expert-book.html','video-ads.html'}
 for src in pathlib.Path('.').glob('*.src.html'):  # run from src/, outputs to ../site
     name=src.name.replace('.src','')
     h=src.read_text()
